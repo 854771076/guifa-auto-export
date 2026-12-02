@@ -281,5 +281,22 @@
   "All rights reserved": "保留所有权利",
   "Terms of Service": "服务条款",
   "Privacy Policy": "隐私政策",
-  "Cookie Policy": "Cookie政策"
+  "Cookie Policy": "Cookie政策",
+  "Select a vehicle": "选择车辆",
+  "Remove vehicle": "取消关联车辆",
+  "Change vehicle": "更换车辆",
+  "Search vehicles": "搜索车辆",
+  "Brand, model or vehicle ID": "输入品牌、车型或车辆编号",
+  "Loading vehicles…": "正在查找车辆…",
+  "Unable to load vehicles": "车辆加载失败",
+  "Retry": "重试",
+  "Search by model or ID to find a specific vehicle.": "可输入车型或车辆编号精确查找。",
+  "Cancel": "取消",
+  "Your contact details": "您的联系方式",
+  "Leave your email and a short message. We will take it from there.": "留下邮箱和简短需求，我们会与您联系。",
+  "Ask about availability, shipping or a quote…": "咨询车辆库存、运输或报价…",
+  "At least 10 characters. Include your destination if you need shipping.": "至少 10 个字符；如需运输，请注明目的地。",
+  "Vehicle inquiry": "车辆询盘",
+  "Close inquiry": "关闭询盘",
+  "This vehicle is no longer available. Please choose another vehicle.": "该车辆已下架，请选择其他车辆。"
 }

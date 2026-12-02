@@ -1671,62 +1671,6 @@ details p {
 .quick-links svg {
   color: var(--pine);
 }
-.inquiry-board {
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  min-height: 540px;
-}
-.inquiry-list {
-  border-right: 1px solid var(--line);
-  max-height: 720px;
-  overflow: auto;
-}
-.inquiry-list button {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 20px;
-  text-align: left;
-}
-.inquiry-list button.selected {
-  background: #f0f6e9;
-  border-left: 3px solid var(--pine);
-}
-.inquiry-list strong {
-  font-size: 13px;
-}
-.inquiry-list small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 4px;
-}
-.inquiry-detail {
-  padding: 30px;
-}
-.inquiry-detail h2 {
-  font-size: 23px;
-}
-.inquiry-detail pre {
-  font-family: inherit;
-  white-space: pre-wrap;
-  line-height: 1.8;
-  background: var(--soft);
-  padding: 20px;
-  border-radius: 10px;
-}
-.inquiry-detail label {
-  font-size: 12px;
-  margin-block: 15px;
-}
-.inquiry-detail .form-grid {
-  margin-top: 25px;
-}
-.inquiry-detail .social {
-  color: var(--brand);
-}
 @media (min-width: 1600px) {
   .container {
     max-width: 1340px;

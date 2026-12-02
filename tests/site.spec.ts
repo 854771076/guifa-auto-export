@@ -449,7 +449,9 @@ test("public pages, category filtering, gallery and mobile layout", async ({
     .fill("Camry");
   await expect(page.locator(".car-card").first()).toContainText("Camry");
   await page.locator(".car-card").first().click();
-  await expect(page.getByRole("link", { name: "Place Order" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Send an Inquiry", exact: true }).first(),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Enlarge vehicle photo" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -568,7 +570,12 @@ test("administrator publishes vehicle, buyer filters and inquires, administrator
       "/api/admin/categories?id=" + category,
     );
     expect(deniedDelete.status()).toBe(400);
-    const buyer = await browser.newContext();
+    const ip = Date.now() % 65536;
+    const buyer = await browser.newContext({
+      extraHTTPHeaders: {
+        "x-forwarded-for": `198.18.${Math.floor(ip / 256)}.${ip % 256}`,
+      },
+    });
     const publicPage = await buyer.newPage();
     await publicPage.goto(
       (process.env.TEST_BASE_URL || "http://localhost:3000") +
@@ -576,16 +583,24 @@ test("administrator publishes vehicle, buyer filters and inquires, administrator
         category,
     );
     await expect(publicPage.locator(".car-card")).toHaveCount(1);
+    await publicPage.getByLabel("Language", { exact: true }).selectOption("zh");
+    await expect(publicPage.locator(".page-head h1")).toContainText("E2E 分类");
+    await expect(publicPage.locator(".car-card")).toHaveCount(1);
+    await publicPage.getByLabel("Language", { exact: true }).selectOption("en");
     await publicPage.locator(".car-card").click();
-    await publicPage.getByRole("link", { name: "Place Order" }).click();
-    await expect(publicPage).toHaveURL(/\/inquiry\?/);
+    await publicPage
+      .getByRole("button", { name: "Send an Inquiry", exact: true })
+      .first()
+      .click();
+    await expect(publicPage.getByRole("dialog")).toBeVisible();
+    await expect(publicPage).toHaveURL(new RegExp("/cars/" + vehicle + "$"));
     await expect(publicPage.locator(".inquiry-form")).toHaveAttribute(
       "data-ready",
       "true",
     );
-    await expect(publicPage.getByLabel("Vehicle", { exact: true })).toHaveValue(
-      "E2EBrand Roadster " + suffix + " 2026",
-    );
+    await expect(
+      publicPage.getByRole("dialog").locator(".inquiry-vehicle-card"),
+    ).toContainText("E2EBrand Roadster " + suffix + " 2026");
     await publicPage.getByLabel("Your Name").fill("Integration Buyer");
     await publicPage
       .getByLabel("Email Address")
@@ -614,6 +629,9 @@ test("administrator publishes vehicle, buyer filters and inquires, administrator
       .contains("data", { email: "e2e-" + suffix + "@example.com" })
       .single();
     inquiry = inq!.id;
+    expect(inq!.vehicle_id).toBe(vehicle);
+    expect(inq!.data.vehicleSnapshot.id).toBe(vehicle);
+    expect(inq!.data.vehicleSnapshot.title).toContain("Roadster " + suffix);
     expect(inq!.data.status).toBe("quoted");
     expect(inq!.data.notes).toBe("E2E quote confirmed");
   } finally {
@@ -756,4 +774,195 @@ test("navigation retains the same public header and footer", async ({
   );
   await expect(page.locator("header.site-header")).toHaveCount(1);
   await expect(page.locator("footer")).toHaveCount(1);
+});
+
+test("inquiry picker and modal preserve drafts, focus and mobile layout", async ({
+  page,
+}) => {
+  await page.goto("/inquiry");
+  await page
+    .getByRole("button", { name: "Select a vehicle", exact: true })
+    .click();
+  await page.getByRole("searchbox", { name: "Search vehicles" }).fill("519");
+  await page.locator(".vehicle-picker-results > button").first().click();
+  await expect(page.locator(".vehicle-picker-selected")).toContainText("519");
+  await page.goto("/inquiry?carId=519");
+  await expect(page.locator(".vehicle-picker-selected")).toContainText("519");
+  await page.goto("/cars/519");
+  const trigger = page
+    .getByRole("button", { name: "Send an Inquiry", exact: true })
+    .first();
+  await trigger.click();
+  const dialog = page.getByRole("dialog");
+  await page.getByLabel("Your Name").fill("Draft buyer");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await expect(page.getByLabel("Your Name")).toHaveValue("Draft buyer");
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 812, height: 375 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const size = await dialog.evaluate((element) => ({
+      width: element.clientWidth,
+      scroll: element.scrollWidth,
+    }));
+    expect(size.scroll).toBeLessThanOrEqual(size.width + 1);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(dialog).toHaveCSS("animation-name", "none");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.screenshot({ path: "reports/inquiry-mobile.png" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.screenshot({ path: "reports/inquiry-modal.png" });
+});
+
+test("inquiry APIs reject unavailable vehicles and admin associations retain history", async ({
+  page,
+  context,
+  request,
+}) => {
+  await login(context);
+  const suffix = Date.now().toString();
+  let id = "";
+  const vehicles: string[] = [];
+  try {
+    for (const enabled of [true, false]) {
+      const result = await service
+        .from("vehicles")
+        .insert({
+          data: {
+            brand: "InquiryTest",
+            model: "Tourer " + suffix,
+            year: "2026",
+            images: [],
+          },
+          category_id: "used",
+          enabled,
+        })
+        .select("id")
+        .single();
+      if (result.error) throw result.error;
+      vehicles.push(result.data.id);
+    }
+    for (const carId of ["does-not-exist-" + suffix, vehicles[1]]) {
+      const result = await request.post("/api/inquiry", {
+        data: {
+          email: "unavailable@example.com",
+          message: "Please quote this vehicle for export.",
+          carId,
+          idempotencyKey: crypto.randomUUID(),
+        },
+      });
+      expect(result.status()).toBe(400);
+    }
+    await page.goto("/admin/inquiries");
+    await page.getByRole("button", { name: "新增询盘", exact: true }).click();
+    const editor = page.getByRole("dialog");
+    await expect(editor.getByText("发布与排序")).toHaveCount(0);
+    await editor
+      .getByLabel("姓名", { exact: true })
+      .fill("CRM Buyer " + suffix);
+    await editor.getByLabel("邮箱").fill(`crm-${suffix}@example.com`);
+    await editor.getByLabel("WhatsApp").fill("+12025550123");
+    await editor
+      .getByRole("button", { name: "搜索并选择车辆", exact: true })
+      .click();
+    await editor.getByRole("searchbox", { name: "搜索车辆" }).fill(vehicles[0]);
+    await editor.locator(".vehicle-picker-results > button").first().click();
+    await editor
+      .getByLabel("询盘内容")
+      .fill("Please provide a shipping quote for this vehicle.");
+    await editor.getByRole("button", { name: "保存询盘" }).click();
+    await expect(editor).toHaveCount(0);
+    const original = await service
+      .from("inquiries")
+      .select("*")
+      .contains("data", { email: `crm-${suffix}@example.com` })
+      .single();
+    if (original.error) throw original.error;
+    id = original.data.id;
+    expect(original.data.vehicle_id).toBe(vehicles[0]);
+    expect(original.data.data.vehicleSnapshot.title).toContain("InquiryTest");
+    await page
+      .locator(".inquiry-queue > button")
+      .filter({ hasText: "CRM Buyer " + suffix })
+      .click();
+    await expect(page.getByRole("link", { name: "查看车辆" })).toHaveAttribute(
+      "href",
+      "/cars/" + vehicles[0],
+    );
+    await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+      "href",
+      "https://wa.me/12025550123",
+    );
+    await page.getByLabel("跟进状态").selectOption("quoted");
+    await page
+      .getByLabel("内部跟进记录")
+      .fill("Shipping quote sent, awaiting customer response.");
+    await page.getByRole("button", { name: "保存跟进" }).click();
+    await expect(page.getByRole("status")).toContainText("跟进记录已保存");
+    const filtered = page.waitForResponse(
+      (r) =>
+        r.url().includes("/api/admin/inquiries?") &&
+        r.url().includes("status=quoted"),
+    );
+    await page.getByLabel("询盘状态筛选").selectOption("quoted");
+    await filtered;
+    await expect(page.locator(".inquiry-queue")).toContainText(
+      "CRM Buyer " + suffix,
+    );
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: "reports/inquiry-admin.png",
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.getByRole("button", { name: "返回询盘列表" }).click();
+    await page
+      .locator(".inquiry-queue > button")
+      .filter({ hasText: "CRM Buyer " + suffix })
+      .click();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await expect(
+      page.getByRole("button", { name: "返回询盘列表" }),
+    ).toBeVisible();
+    await page.screenshot({ path: "reports/inquiry-admin-mobile.png" });
+    const removed = await service
+      .from("vehicles")
+      .delete()
+      .eq("id", vehicles[0]);
+    expect(removed.error).toBeNull();
+    const history = await context.request.get("/api/admin/inquiries?id=" + id);
+    const row = (await history.json()).data[0];
+    expect(row.vehicle_id).toBeNull();
+    expect(row.data.vehicleSnapshot.title).toContain("InquiryTest");
+    const followup = await context.request.patch(
+      "/api/admin/inquiries?id=" + id,
+      {
+        data: {
+          ...row,
+          data: {
+            ...row.data,
+            notes: "Vehicle removed, offered an alternative.",
+          },
+        },
+      },
+    );
+    expect(followup.ok()).toBeTruthy();
+  } finally {
+    if (id) await service.from("inquiries").delete().eq("id", id);
+    await service
+      .from("inquiries")
+      .delete()
+      .contains("data", { email: `crm-${suffix}@example.com` });
+    if (vehicles.length)
+      await service.from("vehicles").delete().in("id", vehicles);
+  }
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteMetadata, siteUrl, previewSite } from "@/lib/site-metadata";
 import "./globals.css";
+import "./inquiries.css";
 export async function generateMetadata(): Promise<Metadata> {
   const { site, seo } = await siteMetadata();
   return {

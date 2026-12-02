@@ -51,4 +51,5 @@ export type RecordRow = {
   updated_at?: string;
   is_public?: boolean;
   privatePrice?: number;
+  vehicle_id?: string | null;
 };

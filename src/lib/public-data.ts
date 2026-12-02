@@ -87,6 +87,8 @@ export async function publicData(
     }),
   );
   let initialCatalog: { items: RecordRow[]; total: number } | null = null;
+  if (page === "inquiry" && search.carId)
+    data.vehicles = await publicRows("vehicles", search.carId.slice(0, 100));
   if (page === "home") data.vehicles = await vehicleSummaries();
   if (page === "cars") {
     if (
@@ -117,7 +119,7 @@ export const catalogData = unstable_cache(
     if (error) throw new Error("Unable to load inventory");
     return data;
   },
-  ["catalog-v2", schema],
+  ["catalog-v3", schema],
   { revalidate: 60, tags: [publicTag] },
 );
 

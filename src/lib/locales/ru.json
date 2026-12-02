@@ -282,5 +282,22 @@
   "All rights reserved": "Все права защищены",
   "Terms of Service": "Условия использования",
   "Privacy Policy": "Политика конфиденциальности",
-  "Cookie Policy": "Политика cookie"
+  "Cookie Policy": "Политика cookie",
+  "Select a vehicle": "Выбрать автомобиль",
+  "Remove vehicle": "Убрать автомобиль",
+  "Change vehicle": "Изменить автомобиль",
+  "Search vehicles": "Поиск автомобиля",
+  "Brand, model or vehicle ID": "Марка, модель или номер",
+  "Loading vehicles…": "Загрузка автомобилей…",
+  "Unable to load vehicles": "Не удалось загрузить автомобили",
+  "Retry": "Повторить",
+  "Search by model or ID to find a specific vehicle.": "Уточните модель или номер автомобиля.",
+  "Cancel": "Отмена",
+  "Your contact details": "Ваши контакты",
+  "Leave your email and a short message. We will take it from there.": "Укажите почту и кратко опишите запрос. Мы свяжемся с вами.",
+  "Ask about availability, shipping or a quote…": "Спросите о наличии, доставке или цене…",
+  "At least 10 characters. Include your destination if you need shipping.": "Не менее 10 символов. Для доставки укажите пункт назначения.",
+  "Vehicle inquiry": "Запрос об автомобиле",
+  "Close inquiry": "Закрыть запрос",
+  "This vehicle is no longer available. Please choose another vehicle.": "Этот автомобиль больше недоступен. Выберите другой."
 }

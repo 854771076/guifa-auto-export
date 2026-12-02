@@ -4,6 +4,7 @@ import { resources } from "@/lib/resources";
 import { publishMedia } from "@/lib/media";
 import { invalidatePublicData } from "@/lib/public-data";
 import { configurationError } from "@/lib/site-config";
+import { inquiryStatuses } from "@/lib/inquiries";
 export const dynamic = "force-dynamic";
 async function handle(
   req: NextRequest,
@@ -157,6 +158,33 @@ async function handle(
           const error = configurationError(b.id || id || "", b.data);
           if (error) return NextResponse.json({ error }, { status: 400 });
         }
+        if (resource === "inquiries") {
+          if (
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.data.email || "")) ||
+            String(b.data.email).length > 254
+          )
+            return NextResponse.json(
+              { error: "请填写有效的客户邮箱" },
+              { status: 400 },
+            );
+          b.data.message = String(b.data.message || "").trim();
+          if (b.data.message.length < 10 || b.data.message.length > 5000)
+            return NextResponse.json(
+              { error: "客户需求需填写 10–5000 个字符" },
+              { status: 400 },
+            );
+          b.data.status ||= "new";
+          if (!Object.hasOwn(inquiryStatuses, b.data.status))
+            return NextResponse.json(
+              { error: "无效的跟进状态" },
+              { status: 400 },
+            );
+          if (String(b.data.notes || "").length > 10000)
+            return NextResponse.json(
+              { error: "内部记录请控制在 10000 字符以内" },
+              { status: 400 },
+            );
+        }
         if (b.enabled !== false) b.data = await publishMedia(b.data, db);
         const row = {
           data: b.data,
@@ -230,7 +258,7 @@ async function handle(
         },
         { status: 400 },
       );
-    if (req.method !== "GET") invalidatePublicData();
+    if (req.method !== "GET" && resource !== "inquiries") invalidatePublicData();
     return NextResponse.json(
       { data: result.data, total: result.count ?? result.data?.length ?? 0 },
       { headers: { "Cache-Control": "private, no-store" } },

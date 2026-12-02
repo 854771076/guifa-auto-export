@@ -275,5 +275,22 @@
   "All rights reserved": "Todos los derechos reservados",
   "Terms of Service": "Términos de servicio",
   "Privacy Policy": "Política de privacidad",
-  "Cookie Policy": "Política de cookies"
+  "Cookie Policy": "Política de cookies",
+  "Select a vehicle": "Elegir vehículo",
+  "Remove vehicle": "Quitar vehículo",
+  "Change vehicle": "Cambiar vehículo",
+  "Search vehicles": "Buscar vehículos",
+  "Brand, model or vehicle ID": "Marca, modelo o ID",
+  "Loading vehicles…": "Cargando vehículos…",
+  "Unable to load vehicles": "No se pudieron cargar los vehículos",
+  "Retry": "Reintentar",
+  "Search by model or ID to find a specific vehicle.": "Busca por modelo o ID para encontrar un vehículo.",
+  "Cancel": "Cancelar",
+  "Your contact details": "Tus datos de contacto",
+  "Leave your email and a short message. We will take it from there.": "Deja tu correo y un breve mensaje. Nos pondremos en contacto.",
+  "Ask about availability, shipping or a quote…": "Consulta disponibilidad, envío o precio…",
+  "At least 10 characters. Include your destination if you need shipping.": "Mínimo 10 caracteres. Indica el destino si necesitas envío.",
+  "Vehicle inquiry": "Consulta del vehículo",
+  "Close inquiry": "Cerrar consulta",
+  "This vehicle is no longer available. Please choose another vehicle.": "Este vehículo ya no está disponible. Elige otro."
 }

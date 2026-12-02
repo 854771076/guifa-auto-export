@@ -1,4 +1,6 @@
 "use client";
+import InquiryForm, { InquiryDialog } from "./inquiry-form";
+import { inquiryVehicle } from "@/lib/inquiries";
 import { configData, navigationItems } from "@/lib/site-config";
 import { SocialIcon } from "@/components/social-icons";
 import { LanguageContext, translator, useT, loadLocale } from "@/lib/i18n";
@@ -809,10 +811,20 @@ export default function PublicSite({
                     subtitle="Tell us what you need. Our team will help you find the right vehicle."
                   />
                   <section className="container section inquiry-layout">
-                    <Inquiry
-                      initialVehicle={searchParams.get("vehicle") || ""}
-                      carId={searchParams.get("carId") || ""}
-                      initialMessage={searchParams.get("message") || ""}
+                    <InquiryForm
+                      key={
+                        searchParams.get("carId") ||
+                        searchParams.get("vehicle") ||
+                        "general"
+                      }
+                      initialVehicle={inquiryVehicle(r.vehicles[0])}
+                      initialMessage={
+                        searchParams.get("message") ||
+                        (searchParams.get("vehicle") &&
+                        !searchParams.get("carId")
+                          ? `I am interested in ${searchParams.get("vehicle")}. Please send me more information.`
+                          : "")
+                      }
                     />
                     <aside className="contact-panel">
                       <h2>{t("Contact Us")}</h2>
@@ -1070,7 +1082,7 @@ function CarCard({ row }: { row: RecordRow }) {
         ) : (
           <div className="image-placeholder">{t("Vehicle image")}</div>
         )}
-        <span className="fuel-badge">{t(c.fuel)}</span>
+        {c.fuel && <span className="fuel-badge">{t(c.fuel)}</span>}
         {c.featured && <span className="featured-badge">{t("Featured")}</span>}
       </div>
       <div className="card-body">
@@ -1088,7 +1100,7 @@ function CarCard({ row }: { row: RecordRow }) {
           </span>
           <span>
             <Fuel size={13} />
-            {t(c.fuel)}
+            {c.fuel ? t(c.fuel) : "—"}
           </span>
         </div>
         <div className="price-row">
@@ -1112,6 +1124,7 @@ function CarDetail({
   const [photo, setPhoto] = useState(0);
   const [group, setGroup] = useState("all");
   const [lightbox, setLightbox] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
   useModalFocus(lightbox, ".lightbox");
   const [copied, setCopied] = useState(false);
   const images = (c.images || []).filter((x: any) => x.url);
@@ -1210,13 +1223,10 @@ function CarDetail({
               </div>
             ))}
           </div>
-          <Link
-            className="button full"
-            href={`/inquiry?carId=${row.id}&vehicle=${encodeURIComponent(name)}`}
-          >
-            {t("Place Order")}
+          <button className="button full" onClick={() => setInquiryOpen(true)}>
+            {t("Send an Inquiry")}
             <ArrowRight size={18} />
-          </Link>
+          </button>
           <div className="detail-contacts">{contacts}</div>
           <button
             className="text-button"
@@ -1305,8 +1315,17 @@ function CarDetail({
       </section>
       <section className="section">
         <h2>{t("Inquire About This Vehicle")}</h2>
-        <Inquiry initialVehicle={name} carId={row.id} />
+        <p>{t("Ask about availability, shipping or a quote…")}</p>
+        <button className="button" onClick={() => setInquiryOpen(true)}>
+          {t("Send an Inquiry")}
+          <ArrowRight size={17} />
+        </button>
       </section>
+      <InquiryDialog
+        vehicle={inquiryVehicle(row)!}
+        open={inquiryOpen}
+        onClose={() => setInquiryOpen(false)}
+      />
       {lightbox && (
         <div
           className="lightbox"
@@ -1342,162 +1361,5 @@ function CarDetail({
         </div>
       )}
     </section>
-  );
-}
-function Inquiry({
-  initialVehicle = "",
-  carId = "",
-  initialMessage = "",
-}: {
-  initialVehicle?: string;
-  carId?: string;
-  initialMessage?: string;
-}) {
-  const t = useT();
-  const naming = useContext(NamingContext);
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [key] = useState(() => crypto.randomUUID());
-  return (
-    <form
-      className="inquiry-form"
-      data-ready={ready}
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setBusy(true);
-        setResult("");
-        const form = new FormData(e.currentTarget);
-        try {
-          const res = await fetch("/api/inquiry", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              ...Object.fromEntries(form),
-              carId,
-              idempotencyKey: key,
-            }),
-          });
-          const j = await res.json();
-          if (!res.ok) throw Error(j.error);
-          setSuccess(true);
-          setResult(
-            "Thank you! Your inquiry has been received. Our team will contact you shortly.",
-          );
-        } catch (err) {
-          setResult(
-            err instanceof Error
-              ? err.message
-              : "Unable to send. Please try again.",
-          );
-        } finally {
-          setBusy(false);
-        }
-      }}
-    >
-      {success ? (
-        <div className="success-message" role="status">
-          <Check />
-          <h3>{t("Inquiry sent")}</h3>
-          <p>{t(result)}</p>
-        </div>
-      ) : (
-        <>
-          <div className="form-grid">
-            <label>
-              {t("Your Name")}
-              <input disabled={!ready} name="name" maxLength={120} />
-            </label>
-            <label>
-              {t("Email Address *")}
-              <input
-                disabled={!ready}
-                name="email"
-                type="email"
-                required
-                maxLength={254}
-              />
-            </label>
-            <label>
-              {t("Phone Number")}
-              <input disabled={!ready} name="phone" maxLength={100} />
-            </label>
-            <label>
-              {t("WhatsApp")}
-              <input disabled={!ready} name="whatsapp" maxLength={100} />
-            </label>
-            <label>
-              {t(naming.productSingular || "Vehicle")}
-              <input
-                disabled={!ready}
-                name="vehicle"
-                defaultValue={initialVehicle}
-                maxLength={300}
-              />
-            </label>
-            <label>
-              {t("WeChat")}
-              <input disabled={!ready} name="wechat" maxLength={100} />
-            </label>
-          </div>
-          <label>
-            {t("Your Message *")}
-            <textarea
-              disabled={!ready}
-              name="message"
-              defaultValue={initialMessage}
-              required
-              minLength={10}
-              maxLength={5000}
-              rows={5}
-              placeholder={t(
-                "Tell us your preferred model, quantity and destination...",
-              )}
-            />
-          </label>
-          <details>
-            <summary>{t("Additional information")}</summary>
-            <div className="form-grid">
-              <label>
-                {t("Country")}
-                <input disabled={!ready} name="country" maxLength={100} />
-              </label>
-              <label>
-                {t("Company")}
-                <input disabled={!ready} name="company" maxLength={150} />
-              </label>
-              <label>
-                {t("Budget")}
-                <input disabled={!ready} name="budget" maxLength={100} />
-              </label>
-            </div>
-          </details>
-          <label className="honeypot" aria-hidden>
-            {t("Website")}
-            <input
-              disabled={!ready}
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-            />
-          </label>
-          <p className="muted">
-            {t("By submitting, you agree to our")}
-            <Link href="/privacy">{t("Privacy Policy")}</Link>.
-          </p>
-          {result && (
-            <p className="error" role="alert">
-              {result}
-            </p>
-          )}
-          <button className="button" disabled={busy || !ready}>
-            {t(busy ? "Sending…" : "Send Inquiry")}
-            <ArrowRight size={17} />
-          </button>
-        </>
-      )}
-    </form>
   );
 }

@@ -114,6 +114,7 @@ const extra: Record<string, Record<string, string>> = {
 };
 export function translator(lang: string) {
   return (text: string): string => {
+    text = String(text ?? "");
     if (lang === "en") return text;
     const required = text.endsWith(" *");
     const base = required ? text.slice(0, -2) : text;

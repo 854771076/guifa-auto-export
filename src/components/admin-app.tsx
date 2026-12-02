@@ -1,4 +1,8 @@
 "use client";
+import InquiryWorkspace from "./inquiry-workspace";
+import VehiclePicker from "./vehicle-picker";
+import { inquiryStatuses } from "@/lib/inquiries";
+import { useQueryClient } from "@tanstack/react-query";
 import SiteSettingsEditor from "./site-settings-editor";
 import { useAdminBrand } from "./admin-brand";
 import { configDefaults } from "@/lib/site-config";
@@ -159,6 +163,7 @@ export default function AdminApp({ resource }: { resource: string }) {
   );
 }
 function Workspace({ resource }: { resource: string }) {
+  const queryClient = useQueryClient();
   const site = useAdminBrand();
   const [nav, setNav] = useState(false);
   const [email, setEmail] = useState("管理员");
@@ -175,9 +180,6 @@ function Workspace({ resource }: { resource: string }) {
   }, [keyword]);
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
-  const [inquiry, setInquiry] = useState<string | null>(null);
-  const [note, setNote] = useState("");
-  const [inquiryStatus, setInquiryStatus] = useState("new");
   const valid = resources.includes(resource as never);
   const title =
     resource === "dashboard" ? "工作台" : labels[resource] || "页面不存在";
@@ -245,21 +247,21 @@ function Workspace({ resource }: { resource: string }) {
       setToast(String(e));
     }
   }
-  const selected = rows.find((x) => x.id === inquiry) || rows[0];
-  useEffect(() => {
-    if (selected) {
-      setNote(selected.data.notes || "");
-      setInquiryStatus(selected.data.status || "new");
-    }
-  }, [selected?.id, selected?.updated_at]);
   function notify(m: string) {
     setToast(m);
   }
   function save(row: any) {
-    const onSuccess = () => {
+    const onSuccess = async () => {
       setEditor(null);
-      notify("保存成功，前台数据已更新");
-      query.query.refetch();
+      notify(
+        resource === "inquiries" ? "询盘已保存" : "保存成功，前台数据已更新",
+      );
+      // A list requested before the write may still be in flight on a slow connection.
+      await queryClient.cancelQueries({
+        predicate: (q) =>
+          q.queryKey.includes(resource) && q.queryKey.includes("list"),
+      });
+      await query.query.refetch();
       categoriesQuery.query.refetch();
     };
     const onError = (e: any) => notify("错误：" + e.message);
@@ -423,7 +425,9 @@ function Workspace({ resource }: { resource: string }) {
                     ? "车辆"
                     : resource === "contacts"
                       ? "联系方式"
-                      : ""}
+                      : resource === "inquiries"
+                        ? "询盘"
+                        : ""}
                 </button>
               </>
             )}
@@ -469,7 +473,9 @@ function Workspace({ resource }: { resource: string }) {
                     placeholder={
                       resource === "vehicles"
                         ? "搜索品牌、车型或车辆编号…"
-                        : "搜索名称、内容或编号…"
+                        : resource === "inquiries"
+                          ? "搜索客户、邮箱、车型或需求…"
+                          : "搜索名称、内容或编号…"
                     }
                     value={keyword}
                     onChange={(e) => {
@@ -479,7 +485,9 @@ function Workspace({ resource }: { resource: string }) {
                   />
                 </label>
                 <select
-                  aria-label="发布状态"
+                  aria-label={
+                    resource === "inquiries" ? "询盘状态筛选" : "发布状态"
+                  }
                   value={status}
                   onChange={(e) => {
                     setStatus(e.target.value);
@@ -487,8 +495,18 @@ function Workspace({ resource }: { resource: string }) {
                   }}
                 >
                   <option value="all">全部状态</option>
-                  <option value="enabled">已启用 / 已发布</option>
-                  <option value="disabled">未启用 / 草稿</option>
+                  {resource === "inquiries" ? (
+                    Object.entries(inquiryStatuses).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option value="enabled">已启用 / 已发布</option>
+                      <option value="disabled">未启用 / 草稿</option>
+                    </>
+                  )}
                 </select>
                 <button
                   className="icon-button"
@@ -515,126 +533,22 @@ function Workspace({ resource }: { resource: string }) {
                   <p>
                     {keyword
                       ? "试试其他关键字。"
-                      : "点击右上角新增，开始维护内容。"}
+                      : resource === "inquiries"
+                        ? "客户提交需求后会出现在这里，也可以手动录入询盘。"
+                        : "点击右上角新增，开始维护内容。"}
                   </p>
                 </div>
               ) : resource === "inquiries" ? (
-                <div className="inquiry-board">
-                  <div className="inquiry-list">
-                    {filtered.map((x) => (
-                      <button
-                        className={selected?.id === x.id ? "selected" : ""}
-                        key={x.id}
-                        onClick={() => setInquiry(x.id)}
-                      >
-                        <strong>{x.data.name || x.data.email}</strong>
-                        <small>{x.data.vehicle || "通用询盘"}</small>
-                        <small>
-                          {String(x.data.message || "").slice(0, 75)}
-                        </small>
-                        <small>
-                          {x.created_at?.slice(0, 16).replace("T", " ")} ·{" "}
-                          {inquiryLabels[x.data.status] || "新询盘"}
-                        </small>
-                      </button>
-                    ))}
-                  </div>
-                  {selected && (
-                    <div className="inquiry-detail">
-                      <span className="eyebrow">CUSTOMER INQUIRY</span>
-                      <h2>{selected.data.name || "未填写姓名"}</h2>
-                      <a
-                        className="social"
-                        href={"mailto:" + selected.data.email}
-                      >
-                        {selected.data.email}
-                      </a>
-                      <p>
-                        {selected.data.phone} {selected.data.country}{" "}
-                        {selected.data.company}
-                      </p>
-                      <p>
-                        <strong>{selected.data.vehicle}</strong>
-                      </p>
-                      <pre>{selected.data.message}</pre>
-                      <div className="form-grid">
-                        <label>
-                          跟进状态
-                          <select
-                            value={inquiryStatus}
-                            onChange={(e) => setInquiryStatus(e.target.value)}
-                          >
-                            {Object.entries(inquiryLabels).map(([k, v]) => (
-                              <option value={k} key={k}>
-                                {v}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <label>
-                          客户预算
-                          <input
-                            readOnly
-                            value={selected.data.budget || "未填写"}
-                          />
-                        </label>
-                      </div>
-                      <label>
-                        内部跟进记录
-                        <textarea
-                          rows={5}
-                          value={note}
-                          onChange={(e) => setNote(e.target.value)}
-                          placeholder="记录沟通结果、下一步安排…"
-                        />
-                      </label>
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          gap: 10,
-                        }}
-                      >
-                        <button
-                          className="text-button"
-                          onClick={() => setDeleting(selected)}
-                        >
-                          <Trash2 size={15} />
-                          删除询盘
-                        </button>
-                        <button
-                          className="button"
-                          disabled={busy}
-                          onClick={() =>
-                            update.mutate(
-                              {
-                                resource,
-                                id: selected.id,
-                                values: {
-                                  ...selected,
-                                  data: {
-                                    ...selected.data,
-                                    status: inquiryStatus,
-                                    notes: note,
-                                  },
-                                },
-                              },
-                              {
-                                onSuccess: () => {
-                                  notify("跟进记录已保存");
-                                  query.query.refetch();
-                                },
-                                onError: (e) => notify("错误：" + e.message),
-                              },
-                            )
-                          }
-                        >
-                          保存跟进
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <InquiryWorkspace
+                  rows={filtered}
+                  onEdit={editRow}
+                  onDelete={setDeleting}
+                  onSave={async (row) => {
+                    await request("inquiries", "PATCH", row.id, row);
+                    notify("跟进记录已保存");
+                    await query.query.refetch();
+                  }}
+                />
               ) : resource === "contacts" ? (
                 <div style={{ padding: 20 }} className="contact-cards">
                   {pageRows.map((x) => (
@@ -894,13 +808,7 @@ function Workspace({ resource }: { resource: string }) {
     </div>
   );
 }
-const inquiryLabels: Record<string, string> = {
-  new: "新询盘",
-  contacted: "已联系",
-  quoted: "已报价",
-  won: "已成交",
-  closed: "已关闭",
-};
+const inquiryLabels = inquiryStatuses;
 function rowTitle(x: RecordRow, resource: string) {
   const d = x.data;
   if (resource === "settings")
@@ -1148,7 +1056,9 @@ function Editor({
   const [privatePrice, setPrivatePrice] = useState<string | number>(
     row.privatePrice ?? "",
   );
-  const [enabled, setEnabled] = useState(row.enabled ?? false);
+  const [enabled, setEnabled] = useState(
+    row.enabled ?? resource === "inquiries",
+  );
   const [order, setOrder] = useState(row.sort_order || 0);
   const [category, setCategory] = useState(
     row.category_id || data.type || categories[0]?.id || "used",
@@ -1284,9 +1194,11 @@ function Editor({
               {labels[resource]}
             </h2>
             <small className="muted">
-              {isNew
-                ? "填写内容后保存，可选择是否发布。"
-                : "修改内容并保存，已发布记录会立即同步前台。"}
+              {resource === "inquiries"
+                ? "维护客户资料、需求和关联车辆；跟进记录仅后台可见。"
+                : isNew
+                  ? "填写内容后保存，可选择是否发布。"
+                  : "修改内容并保存，已发布记录会立即同步前台。"}
             </small>
           </div>
           <button
@@ -1330,6 +1242,12 @@ function Editor({
               }
               if (resource === "vehicles" && (!payload.brand || !payload.model))
                 throw Error("请填写品牌和车型");
+              if (
+                resource === "inquiries" &&
+                (String(payload.message || "").trim().length < 10 ||
+                  String(payload.message || "").length > 5000)
+              )
+                throw Error("客户需求需填写 10–5000 个字符");
               onSave({
                 ...(id ? { id } : {}),
                 originalId: row.id,
@@ -1656,17 +1574,49 @@ function Editor({
                 )}
               </section>
             ) : resource === "inquiries" ? (
-              <section className="editor-section">
-                <h3>客户询盘</h3>
-                <div className="form-grid">
-                  {field("name", "姓名")}
-                  {field("email", "邮箱", "email", true)}
-                  {field("phone", "电话")}
-                  {field("vehicle", "意向车辆")}
-                </div>
-                {field("message", "询盘内容", "textarea", true)}
-                {field("notes", "内部跟进记录", "textarea")}
-              </section>
+              <>
+                <section className="editor-section">
+                  <h3>客户联系方式</h3>
+                  <p className="muted">填写邮箱用于联系客户，其余信息选填。</p>
+                  <div className="form-grid">
+                    {field("name", "姓名")}
+                    {field("email", "邮箱", "email", true)}
+                    {field("whatsapp", "WhatsApp", "tel")}
+                    {field("phone", "电话", "tel")}
+                    {field("wechat", "微信")}
+                    {field("country", "国家 / 地区")}
+                    {field("company", "公司")}
+                    {field("budget", "预算")}
+                  </div>
+                </section>
+                <section className="editor-section">
+                  <VehiclePicker
+                    admin
+                    value={
+                      data.carId
+                        ? data.vehicleSnapshot || {
+                            id: data.carId,
+                            title: data.vehicle || data.carId,
+                            image: "",
+                          }
+                        : null
+                    }
+                    onChange={(vehicle) =>
+                      setData((d) => ({
+                        ...d,
+                        carId: vehicle?.id || "",
+                        vehicle: vehicle?.title || "",
+                        vehicleSnapshot: vehicle || undefined,
+                      }))
+                    }
+                  />
+                </section>
+                <section className="editor-section">
+                  <h3>客户需求</h3>
+                  {field("message", "询盘内容", "textarea", true)}
+                  <p className="muted">状态和内部跟进记录在询盘详情中维护。</p>
+                </section>
+              </>
             ) : knownSetting ? (
               <SiteSettingsEditor
                 id={id}
@@ -1716,36 +1666,38 @@ function Editor({
                   : field("title", "名称", "text", true)}
               </section>
             )}
-            <section className="editor-section">
-              <h3>发布与排序</h3>
-              {resource === "settings" && (
+            {resource !== "inquiries" && (
+              <section className="editor-section">
+                <h3>发布与排序</h3>
+                {resource === "settings" && (
+                  <label className="checkbox-field">
+                    <input
+                      type="checkbox"
+                      checked={isPublic}
+                      onChange={(e) => setIsPublic(e.target.checked)}
+                    />
+                    允许公开读取（关闭后仅后台可见）
+                  </label>
+                )}
                 <label className="checkbox-field">
                   <input
                     type="checkbox"
-                    checked={isPublic}
-                    onChange={(e) => setIsPublic(e.target.checked)}
+                    checked={enabled}
+                    onChange={(e) => setEnabled(e.target.checked)}
                   />
-                  允许公开读取（关闭后仅后台可见）
+                  启用 / 发布到前台
                 </label>
-              )}
-              <label className="checkbox-field">
-                <input
-                  type="checkbox"
-                  checked={enabled}
-                  onChange={(e) => setEnabled(e.target.checked)}
-                />
-                启用 / 发布到前台
-              </label>
-              <label>
-                排序权重（较小的优先）
-                <input
-                  type="number"
-                  value={order}
-                  onChange={(e) => setOrder(Number(e.target.value))}
-                />
-              </label>
-            </section>
-            {!isComplex && (
+                <label>
+                  排序权重（较小的优先）
+                  <input
+                    type="number"
+                    value={order}
+                    onChange={(e) => setOrder(Number(e.target.value))}
+                  />
+                </label>
+              </section>
+            )}
+            {!isComplex && resource !== "inquiries" && (
               <details>
                 <summary
                   onClick={() => {
@@ -1781,7 +1733,11 @@ function Editor({
               className="button"
               disabled={busy || uploading}
             >
-              {busy ? "正在保存…" : "保存" + (enabled ? "并发布" : "草稿")}
+              {busy
+                ? "正在保存…"
+                : resource === "inquiries"
+                  ? "保存询盘"
+                  : "保存" + (enabled ? "并发布" : "草稿")}
               <Check size={16} />
             </button>
           </footer>

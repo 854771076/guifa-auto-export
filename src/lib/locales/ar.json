@@ -283,5 +283,22 @@
   "All rights reserved": "جميع الحقوق محفوظة",
   "Terms of Service": "شروط الخدمة",
   "Privacy Policy": "سياسة الخصوصية",
-  "Cookie Policy": "سياسة ملفات تعريف الارتباط"
+  "Cookie Policy": "سياسة ملفات تعريف الارتباط",
+  "Select a vehicle": "اختر مركبة",
+  "Remove vehicle": "إزالة المركبة",
+  "Change vehicle": "تغيير المركبة",
+  "Search vehicles": "البحث عن مركبات",
+  "Brand, model or vehicle ID": "العلامة أو الطراز أو الرقم",
+  "Loading vehicles…": "جارٍ تحميل المركبات…",
+  "Unable to load vehicles": "تعذر تحميل المركبات",
+  "Retry": "إعادة المحاولة",
+  "Search by model or ID to find a specific vehicle.": "ابحث بالطراز أو الرقم للعثور على مركبة محددة.",
+  "Cancel": "إلغاء",
+  "Your contact details": "بيانات الاتصال",
+  "Leave your email and a short message. We will take it from there.": "اترك بريدك ورسالة قصيرة وسنتواصل معك.",
+  "Ask about availability, shipping or a quote…": "استفسر عن التوفر أو الشحن أو السعر…",
+  "At least 10 characters. Include your destination if you need shipping.": "10 أحرف على الأقل. أضف وجهة الشحن عند الحاجة.",
+  "Vehicle inquiry": "استفسار عن مركبة",
+  "Close inquiry": "إغلاق الاستفسار",
+  "This vehicle is no longer available. Please choose another vehicle.": "هذه المركبة لم تعد متاحة. اختر مركبة أخرى."
 }

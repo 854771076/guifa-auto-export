@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { inquiryDb } from "@/lib/server";
 import { z } from "zod";
 const input = z.object({
-  email: z.email().max(254),
-  message: z.string().min(10).max(5000),
+  email: z.string().trim().pipe(z.email().max(254)),
+  message: z.string().trim().min(10).max(5000),
   name: z.string().max(120).optional(),
   phone: z.string().max(100).optional(),
   whatsapp: z.string().max(100).optional(),
@@ -28,6 +28,23 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     const db = inquiryDb();
+    if (body.data.carId) {
+      const { data: vehicle, error } = await db
+        .from("vehicles")
+        .select("id")
+        .eq("id", body.data.carId)
+        .eq("enabled", true)
+        .maybeSingle();
+      if (error) throw error;
+      if (!vehicle)
+        return NextResponse.json(
+          {
+            error:
+              "This vehicle is no longer available. Please choose another vehicle.",
+          },
+          { status: 400 },
+        );
+    }
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown";
     const { createHash } = await import("node:crypto");
     const hash = createHash("sha256")
@@ -39,6 +56,14 @@ export async function POST(req: NextRequest) {
       p_data: body.data,
       p_secret: process.env.INQUIRY_RPC_TOKEN,
     });
+    if (error?.message.includes("Vehicle unavailable"))
+      return NextResponse.json(
+        {
+          error:
+            "This vehicle is no longer available. Please choose another vehicle.",
+        },
+        { status: 400 },
+      );
     if (error)
       return NextResponse.json(
         { error: "Unable to send. Please try again." },
