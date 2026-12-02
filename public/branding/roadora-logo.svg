@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="104" viewBox="0 0 420 104" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Roadora Auto</title>
+  <rect x="4" y="4" width="96" height="96" rx="23" fill="#002FA7"/>
+  <path d="M28 78V26h25c16 0 24 8 24 20 0 10-5 16-14 19l17 13H61L45 64h-4v14H28Zm13-27h11c8 0 12-2 12-7s-4-7-12-7H41v14Z" fill="white"/>
+  <path d="m48 74 5 5m5 6 5 6" stroke="#A9D5FF" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#132344" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="49" letter-spacing="-2"><text x="117" y="58">ROADORA</text></g>
+  <text x="120" y="84" fill="#002FA7" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="15" letter-spacing="7">AUTO · GO FURTHER</text>
+</svg>

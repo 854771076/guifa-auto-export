@@ -137,6 +137,7 @@ test("admin pagination, database search and cache invalidation reflect publicati
     expect(
       (await (await request.get("/api/catalog?q=" + brand)).json()).total,
     ).toBe(1);
+    expect(await (await request.get("/cars/" + id)).text()).toContain(brand);
     const search = await (
       await context.request.get("/api/admin/vehicles?limit=5&q=" + brand)
     ).json();
@@ -156,6 +157,9 @@ test("admin pagination, database search and cache invalidation reflect publicati
     expect(
       (await (await request.get("/api/catalog?q=" + brand)).json()).total,
     ).toBe(0);
+    expect(await (await request.get("/cars/" + id)).text()).not.toContain(
+      brand,
+    );
     await page.goto("/cars");
     await expect(page.locator(".car-grid .car-card")).toHaveCount(20);
     const next = page.waitForResponse(
@@ -670,4 +674,86 @@ test("social media contacts CRUD and actual public display", async ({
   } finally {
     if (id) await service.from("contacts").delete().eq("id", id);
   }
+});
+
+test("published website configuration updates branding, footer and metadata", async ({
+  context,
+  page,
+}) => {
+  await login(context);
+  const ids = ["site", "naming", "footer", "seo"];
+  const originals = await Promise.all(
+    ids.map(async (id) => {
+      const result = await context.request.get("/api/admin/settings?id=" + id);
+      const body = await result.json();
+      return { id, row: Array.isArray(body.data) ? body.data[0] : body.data };
+    }),
+  );
+  const marker = "Config " + Date.now();
+  try {
+    for (const { id, row } of originals) {
+      const data = { ...row.data };
+      if (id === "site") {
+        data.siteName = marker;
+        data.logo = "";
+        data.shortName = marker;
+        data.copyright = marker + " copyright";
+      }
+      if (id === "naming") data.parts = marker + " parts";
+      if (id === "footer") {
+        data.tagline = marker + " footer";
+        data.links = [{ label: marker + " policy", href: "/privacy" }];
+      }
+      if (id === "seo") {
+        data.pageTitle = marker + " home";
+        data.titleTemplate = "%s | " + marker;
+        data.description = marker + " description";
+      }
+      const result = await context.request.patch(
+        "/api/admin/settings?id=" + id,
+        { data: { id, originalId: id, data, enabled: true, is_public: true } },
+      );
+      expect(result.ok()).toBeTruthy();
+    }
+    await page.goto("/");
+    await expect(page.locator(".logo")).toHaveText(marker);
+    await expect(page.locator("footer")).toContainText(marker + " footer");
+    await expect(
+      page.getByRole("link", { name: marker + " policy", exact: true }),
+    ).toHaveAttribute("href", "/privacy");
+    await expect(page).toHaveTitle(new RegExp(marker + " home"));
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      marker + " description",
+    );
+    await page.goto("/parts");
+    await expect(page.locator("header nav")).toContainText(marker + " parts");
+    await expect(page).toHaveTitle(new RegExp(marker + " parts"));
+  } finally {
+    for (const { id, row } of originals) {
+      const result = await context.request.patch(
+        "/api/admin/settings?id=" + id,
+        { data: { ...row, id, originalId: id } },
+      );
+      expect(result.ok()).toBeTruthy();
+    }
+  }
+});
+
+test("navigation retains the same public header and footer", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .locator("header.site-header")
+    .evaluate((el) => el.setAttribute("data-persistent-test", "yes"));
+  await page.locator("header nav a[href='/faq']").click();
+  await expect(page).toHaveURL(/\/faq$/);
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator("header.site-header")).toHaveAttribute(
+    "data-persistent-test",
+    "yes",
+  );
+  await expect(page.locator("header.site-header")).toHaveCount(1);
+  await expect(page.locator("footer")).toHaveCount(1);
 });

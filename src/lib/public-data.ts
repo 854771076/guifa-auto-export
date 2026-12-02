@@ -37,7 +37,7 @@ export const publicRows = cache(
       if (error) throw new Error(`Unable to load ${name}`);
       return (data || []) as RecordRow[];
     },
-    ["public-rows-v2", schema],
+    ["public-rows-v3", schema],
     { revalidate: 300, tags: [publicTag] },
   ),
 );
@@ -123,5 +123,6 @@ export const catalogData = unstable_cache(
 
 export function invalidatePublicData() {
   revalidateTag(publicTag, { expire: 0 });
+  revalidatePath("/(public)", "layout");
   revalidatePath("/", "layout");
 }

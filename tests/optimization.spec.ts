@@ -89,6 +89,28 @@ test("Google button reaches the configured Google OAuth provider", async ({
   expect(target.searchParams.get("scope")).toContain("email");
 });
 
+test('an administrator password session cannot manage this application',async({context})=>{
+  const url=process.env.NEXT_PUBLIC_SUPABASE_URL!,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
+  const schema=process.env.SUPABASE_SCHEMA||'car_site_preview';
+  if(schema!=='car_site_preview')throw Error('Password isolation fixture requires Preview');
+  const service=createClient(url,process.env.SUPABASE_SERVICE_ROLE_KEY!,{db:{schema},auth:{persistSession:false}});
+  const email=`car-password-${Date.now()}@example.com`,password=crypto.randomUUID()+'Aa1!';
+  const user=await service.auth.admin.createUser({email,password,email_confirm:true});if(user.error)throw user.error;
+  try{
+    const member=await service.from('admin_members').insert({user_id:user.data.user.id,active:true});if(member.error)throw member.error;
+    const cookies:any[]=[];
+    const db=createServerClient(url,key,{db:{schema},cookieOptions:{name:'car-site-auth'},cookies:{getAll:()=>[],setAll:items=>{cookies.push(...items);}}});
+    const auth=await db.auth.signInWithPassword({email,password});expect(auth.error).toBeNull();
+    const base=new URL(process.env.TEST_BASE_URL||'http://localhost:3000');
+    await context.addCookies(cookies.map(c=>({name:c.name,value:c.value,domain:base.hostname,path:'/',sameSite:'Lax',secure:base.protocol==='https:'})));
+    expect((await context.request.get('/api/admin/session')).status()).toBe(403);
+    expect((await db.rpc('admin_session_allowed')).data).toBe(false);
+    expect((await db.from('contacts').insert({data:{title:'Password denied'}})).error).toBeTruthy();
+    expect((await db.storage.from('car-site-preview-drafts').upload('password-denied.png',Buffer.from('denied'))).error).toBeTruthy();
+    await db.auth.signOut({scope:'local'});
+  }finally{await service.auth.admin.deleteUser(user.data.user.id);}
+});
+
 test("public catalog returns distinct bounded pages with cover images only", async ({
   request,
 }) => {

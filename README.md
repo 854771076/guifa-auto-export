@@ -1,4 +1,4 @@
-# Guifa Auto Export
+# Roadora Auto · 路远汽车
 
 汽车出口展示站与运营后台。基于 **Next.js 16、React 19、TypeScript、Refine、Supabase 和 Vercel**，支持车辆检索、详情图库、多语言展示、买家询盘与后台管理。
 
@@ -161,3 +161,14 @@ tests/                  端到端流程与隔离验证
 ```
 
 规格见 [SPEC.md](SPEC.md)，后台设计见 [design/ADMIN-UI-UX.md](design/ADMIN-UI-UX.md)。`.env.local`、`.local/`、Vercel 凭据、原始导入数据和测试 trace 均不提交；公开仓库仅包含环境变量示例。
+
+## 品牌初始化
+
+SVG 标识源文件位于 `public/branding/`，道路与字母 R 组合，使用网站蓝色。以下命令将标识、favicon 和分享图片转存到所选环境 Storage，并设置 Roadora Auto 品牌、页脚和 SEO；会覆盖这些品牌字段，请勿用于保留自定义品牌的环境。车辆和联系人不受影响。
+
+```powershell
+npm run site:init -- --schema=car_site_preview
+npm run site:init -- --schema=car_site
+```
+
+使用 `.env.local` 中的服务端凭据。运行后重新部署以刷新缓存；之后可在后台「网站配置」继续修改。线上地址和仓库名称沿用现有名称。

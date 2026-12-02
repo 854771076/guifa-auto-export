@@ -2,37 +2,63 @@ import { publicData, publicRows } from "@/lib/public-data";
 import PublicSite from "@/components/public-site";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
+import { siteMetadata, siteUrl } from "./site-metadata";
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ path?: string[] }>;
 }): Promise<Metadata> {
   const { path = [] } = await params;
-  const settings = await publicRows("settings");
-  const seo = settings.find((x) => x.id === "seo")?.data || {};
+  const { site, seo, naming } = await siteMetadata();
   let title: string | undefined;
   if (path[0] === "cars" && path[1]) {
-    const [vehicle] = await publicRows("vehicles", path[1]);
-    if (vehicle)
-      title = `${vehicle.data.brand} ${vehicle.data.model} ${vehicle.data.year || ""}`;
+    const categories = await publicRows("categories");
+    const category = categories.find((x) => x.id === path[1]);
+    if (category) title = category.data.title;
+    else {
+      const [vehicle] = await publicRows("vehicles", path[1]);
+      if (vehicle)
+        title = `${vehicle.data.brand} ${vehicle.data.model} ${vehicle.data.year || ""}`;
+    }
   }
+  const pageTitle =
+    title ||
+    naming[path[0] || "home"] ||
+    {
+      cars: "Vehicles",
+      about: "About Us",
+      parts: "Auto Parts",
+      process: "How to Buy",
+      inquiry: "Inquiry",
+      faq: "FAQ",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      cookies: "Cookie Policy",
+    }[path[0] || ""] ||
+    seo.pageTitle ||
+    site.siteName;
+  const canonical = new URL("/" + path.join("/"), siteUrl()).toString();
   return {
-    title:
-      title ||
-      {
-        cars: "Vehicles",
-        about: "About Us",
-        parts: "Auto Parts",
-        process: "How to Buy",
-        inquiry: "Inquiry",
-        faq: "FAQ",
-      }[path[0] || ""] ||
-      seo.pageTitle ||
-      "Guifa Auto Export",
+    title: path.length ? pageTitle : { absolute: pageTitle },
     description:
       seo.description || "Quality new, used and special vehicles from China.",
     keywords: seo.keywords,
-    openGraph: { images: seo.ogImage ? [seo.ogImage] : [] },
+    alternates: { canonical },
+    openGraph: {
+      title: pageTitle,
+      description: seo.description,
+      siteName: site.siteName,
+      url: canonical,
+      type: "website",
+      images: seo.ogImage ? [seo.ogImage] : [],
+    },
+    twitter: {
+      card: seo.ogImage ? "summary_large_image" : "summary",
+      title: pageTitle,
+      description: seo.description,
+      site: seo.twitterSite || undefined,
+      images: seo.ogImage ? [seo.ogImage] : [],
+    },
   };
 }
 export async function PublicPage({
@@ -87,6 +113,7 @@ export async function PublicPage({
     notFound();
   return (
     <PublicSite
+      contentOnly
       key={route}
       route={route}
       records={data}

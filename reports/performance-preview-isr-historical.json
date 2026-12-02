@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/",
+    "ms": 4189,
+    "bytes": 67209,
+    "status": 200,
+    "cache": "MISS"
+  },
+  {
+    "path": "/",
+    "ms": 837,
+    "bytes": 67209,
+    "status": 200,
+    "cache": "HIT"
+  },
+  {
+    "path": "/about",
+    "ms": 1869,
+    "bytes": 65053,
+    "status": 200,
+    "cache": "MISS"
+  },
+  {
+    "path": "/about",
+    "ms": 493,
+    "bytes": 65053,
+    "status": 200,
+    "cache": "HIT"
+  },
+  {
+    "path": "/faq",
+    "ms": 1926,
+    "bytes": 80333,
+    "status": 200,
+    "cache": "MISS"
+  },
+  {
+    "path": "/faq",
+    "ms": 639,
+    "bytes": 80333,
+    "status": 200,
+    "cache": "HIT"
+  },
+  {
+    "path": "/cars/519",
+    "ms": 1204,
+    "bytes": 53818,
+    "status": 200,
+    "cache": "MISS"
+  },
+  {
+    "path": "/cars/519",
+    "ms": 940,
+    "bytes": 53818,
+    "status": 200,
+    "cache": "MISS"
+  }
+]

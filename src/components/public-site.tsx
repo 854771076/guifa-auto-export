@@ -1,7 +1,8 @@
 "use client";
+import { configData, navigationItems } from "@/lib/site-config";
 import { SocialIcon } from "@/components/social-icons";
 import { LanguageContext, translator, useT, loadLocale } from "@/lib/i18n";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext, createContext } from "react";
 import { useModalFocus } from "@/lib/use-modal-focus";
 import Link from "next/link";
 import IntentLink from "./intent-link";
@@ -25,6 +26,7 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import type { RecordRow } from "@/lib/resources";
+const NamingContext = createContext<Record<string, string>>({});
 type Data = Record<string, RecordRow[]>;
 const langs: Record<string, string> = {
   en: "English",
@@ -99,12 +101,17 @@ export default function PublicSite({
   records: r,
   initialCatalog,
   search,
+  children,
+  contentOnly = false,
 }: {
+  children?: React.ReactNode;
+  contentOnly?: boolean;
   route: string;
   search: Record<string, string>;
   records: Data;
   initialCatalog: { items: RecordRow[]; total: number } | null;
 }) {
+  const inheritedLanguage = useContext(LanguageContext);
   const searchParams = new URLSearchParams(search);
   const [lang, setLang] = useState("en");
   const [languageBusy, setLanguageBusy] = useState(false);
@@ -115,7 +122,9 @@ export default function PublicSite({
     try {
       const [, content] = await Promise.all([
         loadLocale(next),
-        next !== "en" && ["home", "about", "faq", "process"].includes(page)
+        !children &&
+        next !== "en" &&
+        ["home", "about", "faq", "process"].includes(page)
           ? fetch(
               "/api/content?" + new URLSearchParams({ lang: next, page }),
             ).then(async (r) => {
@@ -156,15 +165,17 @@ export default function PublicSite({
   const [catalogError, setCatalogError] = useState("");
   const [faqCategory, setFaqCategory] = useState("");
   useEffect(() => {
-    const l = localStorage.getItem("car-language");
+    const l = contentOnly
+      ? inheritedLanguage
+      : localStorage.getItem("car-language");
     if (l && langs[l]) void changeLanguage(l);
-  }, []);
+  }, [inheritedLanguage]);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
   useEffect(() => {
-    if (!route.startsWith("/cars")) return;
+    if (children || !route.startsWith("/cars")) return;
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries({
       q: keyword,
@@ -189,7 +200,14 @@ export default function PublicSite({
     return () => window.removeEventListener("keydown", fn);
   }, [qr, news]);
   const t = translator(lang);
-  const site = r.settings.find((x) => x.id === "site")?.data || {};
+  const site = configData(r.settings, "site");
+  const naming = configData(r.settings, "naming");
+  const footer = configData(r.settings, "footer");
+  const labels = paths.map((_, i) =>
+    naming[navigationItems[i].key]
+      ? t(naming[navigationItems[i].key])
+      : navText[lang][i],
+  );
   const contact = r.settings.find((x) => x.id === "contact")?.data || {};
   const translated = (name: string) =>
     localized[`${lang}-${name}`] ||
@@ -212,7 +230,7 @@ export default function PublicSite({
     : undefined;
   const category = r.categories.find((x) => x.id === carId);
   useEffect(() => {
-    if (!route.startsWith("/cars") || car) return;
+    if (children || !route.startsWith("/cars") || car) return;
     if (firstCatalogEffect.current && initialCatalog) {
       firstCatalogEffect.current = false;
       return;
@@ -264,8 +282,8 @@ export default function PublicSite({
   }, [keyword, brand, body, fuel, sort, limit, category?.id, route, car?.id]);
   const title =
     route === "/cars"
-      ? t("Vehicles")
-      : category?.data.title || navText[lang][paths.indexOf(route)] || "";
+      ? t(naming.cars || naming.productPlural || "Vehicles")
+      : category?.data.title || labels[paths.indexOf(route)] || "";
   let cars = r.vehicles.filter(
     (v) =>
       (!category || v.category_id === category.id) &&
@@ -354,616 +372,661 @@ export default function PublicSite({
       );
   return (
     <LanguageContext.Provider value={lang}>
-      <>
-        <a href="#main" className="skip">
-          {t("Skip to content")}
-        </a>
-        <header className="site-header">
-          <div className="container header-inner">
-            <Link className="logo" href="/">
-              {site.logo ? (
-                <img
-                  src={site.logo}
-                  alt={site.siteName || "Guifa Auto Export"}
-                />
-              ) : (
-                <b>{t("guifacar")}</b>
-              )}
-            </Link>
-            <button
-              className="mobile-menu icon-button"
-              aria-label="Toggle navigation"
-              onClick={() => setMenu(!menu)}
-            >
-              <Menu />
-            </button>
-            <div className="header-socials">{socials("header")}</div>
-            <nav className={menu ? "open" : ""}>
-              {paths.map((p, i) => (
-                <div className="nav-item" key={p}>
-                  <Link
-                    onClick={() => setMenu(false)}
-                    className={
-                      route === p || (p === "/cars" && route.startsWith(p))
-                        ? "active"
-                        : ""
-                    }
-                    prefetch={true}
-                    href={p}
-                  >
-                    {navText[lang][i]}
+      <NamingContext.Provider value={naming}>
+        <>
+          {!contentOnly && (
+            <>
+              <a href="#main" className="skip">
+                {t("Skip to content")}
+              </a>
+              <header className="site-header">
+                <div className="container header-inner">
+                  <Link className="logo" href="/">
+                    {site.logo ? (
+                      <img
+                        src={site.logo}
+                        alt={site.siteName || "Roadora Auto"}
+                      />
+                    ) : (
+                      <b>{site.shortName || site.siteName}</b>
+                    )}
                   </Link>
-                  {p === "/cars" && (
-                    <div className="nav-dropdown">
+                  <button
+                    className="mobile-menu icon-button"
+                    aria-label="Toggle navigation"
+                    onClick={() => setMenu(!menu)}
+                  >
+                    <Menu />
+                  </button>
+                  <div className="header-socials">{socials("header")}</div>
+                  <nav className={menu ? "open" : ""}>
+                    {paths.map((p, i) => (
+                      <div className="nav-item" key={p}>
+                        <Link
+                          onClick={() => setMenu(false)}
+                          className={
+                            route === p ||
+                            (p === "/cars" && route.startsWith(p))
+                              ? "active"
+                              : ""
+                          }
+                          prefetch={true}
+                          href={p}
+                        >
+                          {labels[i]}
+                        </Link>
+                        {p === "/cars" && (
+                          <div className="nav-dropdown">
+                            {r.categories.map((c) => (
+                              <Link
+                                prefetch={true}
+                                key={c.id}
+                                href={"/cars/" + c.id}
+                              >
+                                {t(c.data.title)}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </nav>
+                  <select
+                    aria-label="Language"
+                    className="language"
+                    value={lang}
+                    disabled={languageBusy}
+                    aria-busy={languageBusy}
+                    onChange={(e) => void changeLanguage(e.target.value)}
+                  >
+                    {Object.entries(langs).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </header>
+            </>
+          )}
+          {children || (
+            <main id="main" data-route={route}>
+              {route === "/" ? (
+                <>
+                  <section
+                    className="hero"
+                    style={{
+                      backgroundImage: `linear-gradient(90deg,rgba(6,17,35,.83),rgba(6,17,35,.15)),url(${home.hero?.bgImage || ""})`,
+                    }}
+                  >
+                    <div className="container">
+                      <span className="eyebrow">{site.siteName}</span>
+                      <h1>
+                        {home.hero?.title ||
+                          "Global exporters and dealers of new and used cars"}
+                      </h1>
+                      <p>{home.hero?.subtitle}</p>
+                      <Link className="button" href="/cars">
+                        {home.hero?.cta || "Explore vehicles"}
+                        <ArrowRight size={18} />
+                      </Link>
+                      <form action="/cars" className="hero-search">
+                        <Search />
+                        <input
+                          aria-label="Search vehicles"
+                          name="q"
+                          placeholder={t("Search brand, model...")}
+                        />
+                        <button>{t("Search")}</button>
+                      </form>
+                    </div>
+                  </section>
+                  <section className="container stats">
+                    {home.stats?.map((s: any) => (
+                      <div key={s.id}>
+                        <strong>{s.value}</strong>
+                        <span>{s.label}</span>
+                      </div>
+                    ))}
+                  </section>
+                  <section className="container section">
+                    <div className="section-head">
+                      <div>
+                        <span className="eyebrow">{t("OUR INVENTORY")}</span>
+                        <h2>
+                          {t(
+                            "Featured " + (naming.productPlural || "Vehicles"),
+                          )}
+                        </h2>
+                      </div>
+                      <Link href="/cars">
+                        {t("View all vehicles")}
+                        <ArrowRight size={16} />
+                      </Link>
+                    </div>
+                    <div className="car-grid">
+                      {r.vehicles
+                        .filter((x) => x.data.featured)
+                        .slice(0, 8)
+                        .map((x) => (
+                          <CarCard key={x.id} row={x} />
+                        ))}
+                    </div>
+                  </section>
+                  <section className="soft section">
+                    <div className="container">
+                      <h2>{t("One-stop Vehicle Export Services")}</h2>
+                      <div className="feature-grid">
+                        {home.features?.map((f: any, i: number) => (
+                          <article className="feature" key={f.id}>
+                            {
+                              [
+                                <Search key="s" />,
+                                <ShieldCheck key="q" />,
+                                <ClipboardCheck key="c" />,
+                                <Truck key="t" />,
+                              ][i % 4]
+                            }
+                            <h3>{f.title}</h3>
+                            <p>{f.description}</p>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                  <CTA />
+                </>
+              ) : car ? (
+                <CarDetail row={car} contacts={<>{socials("inquiry")}</>} />
+              ) : route.startsWith("/cars") ? (
+                <>
+                  <PageHead title={title || "Vehicles"} />
+                  <section className="container section inventory">
+                    <div className="category-tabs">
+                      <Link
+                        className={!category ? "selected" : ""}
+                        href="/cars"
+                      >
+                        {t("All Vehicles")}
+                      </Link>
                       {r.categories.map((c) => (
-                        <Link prefetch={true} key={c.id} href={"/cars/" + c.id}>
+                        <Link
+                          className={category?.id === c.id ? "selected" : ""}
+                          key={c.id}
+                          href={"/cars/" + c.id}
+                        >
                           {t(c.data.title)}
                         </Link>
                       ))}
                     </div>
-                  )}
-                </div>
-              ))}
-            </nav>
-            <select
-              aria-label="Language"
-              className="language"
-              value={lang}
-              disabled={languageBusy}
-              aria-busy={languageBusy}
-              onChange={(e) => void changeLanguage(e.target.value)}
-            >
-              {Object.entries(langs).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </div>
-        </header>
-        <main id="main">
-          {route === "/" ? (
-            <>
-              <section
-                className="hero"
-                style={{
-                  backgroundImage: `linear-gradient(90deg,rgba(6,17,35,.83),rgba(6,17,35,.15)),url(${home.hero?.bgImage || ""})`,
-                }}
-              >
-                <div className="container">
-                  <span className="eyebrow">GUIFA AUTO EXPORT</span>
-                  <h1>
-                    {home.hero?.title ||
-                      "Global exporters and dealers of new and used cars"}
-                  </h1>
-                  <p>{home.hero?.subtitle}</p>
-                  <Link className="button" href="/cars">
-                    {home.hero?.cta || "Explore vehicles"}
-                    <ArrowRight size={18} />
-                  </Link>
-                  <form action="/cars" className="hero-search">
-                    <Search />
-                    <input
-                      aria-label="Search vehicles"
-                      name="q"
-                      placeholder={t("Search brand, model...")}
-                    />
-                    <button>{t("Search")}</button>
-                  </form>
-                </div>
-              </section>
-              <section className="container stats">
-                {home.stats?.map((s: any) => (
-                  <div key={s.id}>
-                    <strong>{s.value}</strong>
-                    <span>{s.label}</span>
-                  </div>
-                ))}
-              </section>
-              <section className="container section">
-                <div className="section-head">
-                  <div>
-                    <span className="eyebrow">{t("OUR INVENTORY")}</span>
-                    <h2>{t("Featured Vehicles")}</h2>
-                  </div>
-                  <Link href="/cars">
-                    {t("View all vehicles")}
-                    <ArrowRight size={16} />
-                  </Link>
-                </div>
-                <div className="car-grid">
-                  {r.vehicles
-                    .filter((x) => x.data.featured)
-                    .slice(0, 8)
-                    .map((x) => (
-                      <CarCard key={x.id} row={x} />
-                    ))}
-                </div>
-              </section>
-              <section className="soft section">
-                <div className="container">
-                  <h2>{t("One-stop Vehicle Export Services")}</h2>
-                  <div className="feature-grid">
-                    {home.features?.map((f: any, i: number) => (
-                      <article className="feature" key={f.id}>
-                        {
+                    <div className="filter-panel">
+                      <div className="sort-row">
+                        <span>{t("Sort by")}</span>
+                        <select
+                          aria-label="Sort vehicles"
+                          value={sort}
+                          onChange={(e) => setSort(e.target.value)}
+                        >
+                          <option value="newest">{t("Newest")}</option>
+                          <option value="price-low">{t("Price ↑")}</option>
+                          <option value="price-high">{t("Price ↓")}</option>
+                          <option value="mileage">{t("Low Mileage")}</option>
+                        </select>
+                        <span className="result-count">
+                          {totalCars}
+                          {t("vehicles")}
+                        </span>
+                      </div>
+                      <div className="filters">
+                        <label className="search-field">
+                          <Search size={18} />
+                          <input
+                            aria-label="Search brand, model"
+                            placeholder={t("Search brand, model...")}
+                            value={keyword}
+                            onChange={(e) => setKeyword(e.target.value)}
+                          />
+                        </label>
+                        {[
                           [
-                            <Search key="s" />,
-                            <ShieldCheck key="q" />,
-                            <ClipboardCheck key="c" />,
-                            <Truck key="t" />,
-                          ][i % 4]
-                        }
-                        <h3>{f.title}</h3>
-                        <p>{f.description}</p>
+                            "All Brands",
+                            brand,
+                            setBrand,
+                            r.brands.map((x) => x.data.title),
+                          ],
+                          [
+                            "All Types",
+                            body,
+                            setBody,
+                            r.body_types.map((x) => x.data.title),
+                          ],
+                          [
+                            "All Fuel Types",
+                            fuel,
+                            setFuel,
+                            r.fuels.map((x) => x.data.title),
+                          ],
+                        ].map(([label, value, set, options]: any) => (
+                          <select
+                            key={label}
+                            aria-label={label}
+                            value={value}
+                            onChange={(e) => set(e.target.value)}
+                          >
+                            <option value="">{t(label)}</option>
+                            {options.map((x: string) => (
+                              <option key={x}>{t(x)}</option>
+                            ))}
+                          </select>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="car-grid">
+                      {cars.slice(0, limit).map((x) => (
+                        <CarCard key={x.id} row={x} />
+                      ))}
+                    </div>
+                    {!cars.length && (
+                      <div className="empty">
+                        <Search size={40} />
+                        <h2>{t("No vehicles found")}</h2>
+                        <p>{t("Try another brand or clear your filters.")}</p>
+                        <button
+                          onClick={() => {
+                            setKeyword("");
+                            setBrand("");
+                            setBody("");
+                            setFuel("");
+                          }}
+                        >
+                          {t("Clear filters")}
+                        </button>
+                      </div>
+                    )}
+                    {catalogError && (
+                      <p role="alert" className="error">
+                        {catalogError}
+                      </p>
+                    )}
+                    {limit < totalCars && (
+                      <div className="center">
+                        <button
+                          className="button"
+                          disabled={catalogBusy}
+                          onClick={() => setLimit(limit + 20)}
+                        >
+                          {t("Load more")}
+                        </button>
+                      </div>
+                    )}
+                  </section>
+                </>
+              ) : route === "/about" ? (
+                <>
+                  <PageHead title={navText[lang][3]} />
+                  <section className="container section">
+                    <div className="about-grid">
+                      <div>
+                        <span className="eyebrow">{site.siteName}</span>
+                        <h2>{about.about?.title}</h2>
+                        <p>{about.about?.description1}</p>
+                        <p>{about.about?.description2}</p>
+                      </div>
+                      <img
+                        className="rounded"
+                        width={720}
+                        height={480}
+                        src={about.about?.image}
+                        alt="Automotive export team"
+                      />
+                    </div>
+                    <h2 className="section-title">
+                      {about.about?.galleryTitle}
+                    </h2>
+                    <div className="gallery-grid">
+                      {["galleryImage1", "galleryImage2", "galleryImage3"].map(
+                        (k) =>
+                          about.about?.[k] && (
+                            <img
+                              key={k}
+                              src={about.about[k]}
+                              alt="Vehicle warehouse"
+                              loading="lazy"
+                            />
+                          ),
+                      )}
+                    </div>
+                    <h2 className="section-title">{t("Our Core Values")}</h2>
+                    <div className="feature-grid">
+                      {about.values?.map((v: any) => (
+                        <article className="feature" key={v.id}>
+                          <ShieldCheck />
+                          <h3>{v.title}</h3>
+                          <p>{v.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                    <h2 className="section-title">{t("Company News")}</h2>
+                    <div className="news-grid">
+                      {(lang === "en" && r.news.length
+                        ? r.news.map((x) => x.data)
+                        : about.news || about.records || []
+                      ).map((n: any, i: number) => (
+                        <button
+                          key={n.id || i}
+                          className="news-card"
+                          onClick={() => setNews(n)}
+                        >
+                          {(n.image || n.coverImage || n.images?.[0]?.url) && (
+                            <img
+                              src={
+                                n.image || n.coverImage || n.images?.[0]?.url
+                              }
+                              alt=""
+                              loading="lazy"
+                            />
+                          )}
+                          <small>
+                            {String(
+                              n.date || n.publishedAt || n.createdAt || "",
+                            ).slice(0, 10)}
+                          </small>
+                          <h3>{n.title}</h3>
+                          <p>{n.summary || n.description}</p>
+                          <span>{t("Read more →")}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                  <CTA />
+                </>
+              ) : route === "/process" ? (
+                <>
+                  <PageHead
+                    title={navText[lang][4]}
+                    subtitle="A simple, transparent process from selection to delivery."
+                  />
+                  <section className="container section process-list">
+                    {rows("process").map((x, i) => (
+                      <article key={x.id}>
+                        <span>{String(i + 1).padStart(2, "0")}</span>
+                        <div>
+                          <h2>{x.data.title}</h2>
+                          <p>{x.data.description}</p>
+                        </div>
+                        <Check />
                       </article>
                     ))}
-                  </div>
-                </div>
-              </section>
-              <CTA />
-            </>
-          ) : car ? (
-            <CarDetail row={car} contacts={<>{socials("inquiry")}</>} />
-          ) : route.startsWith("/cars") ? (
-            <>
-              <PageHead title={title || "Vehicles"} />
-              <section className="container section inventory">
-                <div className="category-tabs">
-                  <Link className={!category ? "selected" : ""} href="/cars">
-                    {t("All Vehicles")}
-                  </Link>
-                  {r.categories.map((c) => (
-                    <Link
-                      className={category?.id === c.id ? "selected" : ""}
-                      key={c.id}
-                      href={"/cars/" + c.id}
-                    >
-                      {t(c.data.title)}
-                    </Link>
-                  ))}
-                </div>
-                <div className="filter-panel">
-                  <div className="sort-row">
-                    <span>{t("Sort by")}</span>
-                    <select
-                      aria-label="Sort vehicles"
-                      value={sort}
-                      onChange={(e) => setSort(e.target.value)}
-                    >
-                      <option value="newest">{t("Newest")}</option>
-                      <option value="price-low">{t("Price ↑")}</option>
-                      <option value="price-high">{t("Price ↓")}</option>
-                      <option value="mileage">{t("Low Mileage")}</option>
-                    </select>
-                    <span className="result-count">
-                      {totalCars}
-                      {t("vehicles")}
-                    </span>
-                  </div>
-                  <div className="filters">
+                  </section>
+                  <CTA />
+                </>
+              ) : route === "/faq" ? (
+                <>
+                  <PageHead
+                    title={t("Frequently Asked Questions")}
+                    subtitle="Everything you need to know about buying and exporting vehicles."
+                  />
+                  <section className="container section faq-layout">
+                    <aside>
+                      <button
+                        className={!faqCategory ? "selected" : ""}
+                        onClick={() => setFaqCategory("")}
+                      >
+                        {t("All Questions")}
+                      </button>
+                      {[
+                        ...new Set(rows("faq").map((x) => x.data.category)),
+                      ].map((c) => (
+                        <button
+                          key={c}
+                          className={faqCategory === c ? "selected" : ""}
+                          onClick={() => setFaqCategory(c)}
+                        >
+                          {String(c).replaceAll("-", " ")}
+                        </button>
+                      ))}
+                    </aside>
+                    <div>
+                      {rows("faq")
+                        .filter(
+                          (x) =>
+                            !faqCategory || x.data.category === faqCategory,
+                        )
+                        .map((x) => (
+                          <details key={x.id}>
+                            <summary>{x.data.question}</summary>
+                            <p>{x.data.answer}</p>
+                          </details>
+                        ))}
+                    </div>
+                  </section>
+                  <CTA />
+                </>
+              ) : route === "/inquiry" ? (
+                <>
+                  <PageHead
+                    title={navText[lang][5]}
+                    subtitle="Tell us what you need. Our team will help you find the right vehicle."
+                  />
+                  <section className="container section inquiry-layout">
+                    <Inquiry
+                      initialVehicle={searchParams.get("vehicle") || ""}
+                      carId={searchParams.get("carId") || ""}
+                      initialMessage={searchParams.get("message") || ""}
+                    />
+                    <aside className="contact-panel">
+                      <h2>{t("Contact Us")}</h2>
+                      {socials("inquiry")}
+                      <p>
+                        <MapPin size={17} />
+                        {contact.address}
+                      </p>
+                      <h3>{t("Business Hours")}</h3>
+                      <p>{contact.workHoursWeekday}</p>
+                      <p>{contact.workHoursSaturday}</p>
+                      <p>{contact.workHoursSunday}</p>
+                    </aside>
+                  </section>
+                </>
+              ) : route === "/parts" ? (
+                <>
+                  <PageHead
+                    title={navText[lang][2]}
+                    subtitle="Quality parts for your vehicle. Search by product name or OEM number."
+                  />
+                  <section className="container section">
                     <label className="search-field">
-                      <Search size={18} />
+                      <Search />
                       <input
-                        aria-label="Search brand, model"
-                        placeholder={t("Search brand, model...")}
+                        aria-label="Search parts"
+                        placeholder={t("Search name, OEM number...")}
                         value={keyword}
                         onChange={(e) => setKeyword(e.target.value)}
                       />
                     </label>
-                    {[
-                      [
-                        "All Brands",
-                        brand,
-                        setBrand,
-                        r.brands.map((x) => x.data.title),
-                      ],
-                      [
-                        "All Types",
-                        body,
-                        setBody,
-                        r.body_types.map((x) => x.data.title),
-                      ],
-                      [
-                        "All Fuel Types",
-                        fuel,
-                        setFuel,
-                        r.fuels.map((x) => x.data.title),
-                      ],
-                    ].map(([label, value, set, options]: any) => (
-                      <select
-                        key={label}
-                        aria-label={label}
-                        value={value}
-                        onChange={(e) => set(e.target.value)}
-                      >
-                        <option value="">{t(label)}</option>
-                        {options.map((x: string) => (
-                          <option key={x}>{t(x)}</option>
-                        ))}
-                      </select>
-                    ))}
-                  </div>
-                </div>
-                <div className="car-grid">
-                  {cars.slice(0, limit).map((x) => (
-                    <CarCard key={x.id} row={x} />
-                  ))}
-                </div>
-                {!cars.length && (
-                  <div className="empty">
-                    <Search size={40} />
-                    <h2>{t("No vehicles found")}</h2>
-                    <p>{t("Try another brand or clear your filters.")}</p>
-                    <button
-                      onClick={() => {
-                        setKeyword("");
-                        setBrand("");
-                        setBody("");
-                        setFuel("");
-                      }}
-                    >
-                      {t("Clear filters")}
-                    </button>
-                  </div>
-                )}
-                {catalogError && (
-                  <p role="alert" className="error">
-                    {catalogError}
-                  </p>
-                )}
-                {limit < totalCars && (
-                  <div className="center">
-                    <button
-                      className="button"
-                      disabled={catalogBusy}
-                      onClick={() => setLimit(limit + 20)}
-                    >
-                      {t("Load more")}
-                    </button>
-                  </div>
-                )}
-              </section>
-            </>
-          ) : route === "/about" ? (
-            <>
-              <PageHead title={navText[lang][3]} />
-              <section className="container section">
-                <div className="about-grid">
-                  <div>
-                    <span className="eyebrow">GUIFA AUTO EXPORT</span>
-                    <h2>{about.about?.title}</h2>
-                    <p>{about.about?.description1}</p>
-                    <p>{about.about?.description2}</p>
-                  </div>
-                  <img
-                    className="rounded"
-                    width={720}
-                    height={480}
-                    src={about.about?.image}
-                    alt="Guifa automotive export team"
-                  />
-                </div>
-                <h2 className="section-title">{about.about?.galleryTitle}</h2>
-                <div className="gallery-grid">
-                  {["galleryImage1", "galleryImage2", "galleryImage3"].map(
-                    (k) =>
-                      about.about?.[k] && (
-                        <img
-                          key={k}
-                          src={about.about[k]}
-                          alt="Guifa warehouse"
-                          loading="lazy"
-                        />
-                      ),
-                  )}
-                </div>
-                <h2 className="section-title">{t("Our Core Values")}</h2>
-                <div className="feature-grid">
-                  {about.values?.map((v: any) => (
-                    <article className="feature" key={v.id}>
-                      <ShieldCheck />
-                      <h3>{v.title}</h3>
-                      <p>{v.description}</p>
-                    </article>
-                  ))}
-                </div>
-                <h2 className="section-title">{t("Company News")}</h2>
-                <div className="news-grid">
-                  {(lang === "en" && r.news.length
-                    ? r.news.map((x) => x.data)
-                    : about.news || about.records || []
-                  ).map((n: any, i: number) => (
-                    <button
-                      key={n.id || i}
-                      className="news-card"
-                      onClick={() => setNews(n)}
-                    >
-                      {(n.image || n.coverImage || n.images?.[0]?.url) && (
-                        <img
-                          src={n.image || n.coverImage || n.images?.[0]?.url}
-                          alt=""
-                          loading="lazy"
-                        />
-                      )}
-                      <small>
-                        {String(
-                          n.date || n.publishedAt || n.createdAt || "",
-                        ).slice(0, 10)}
-                      </small>
-                      <h3>{n.title}</h3>
-                      <p>{n.summary || n.description}</p>
-                      <span>{t("Read more →")}</span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-              <CTA />
-            </>
-          ) : route === "/process" ? (
-            <>
-              <PageHead
-                title={navText[lang][4]}
-                subtitle="A simple, transparent process from selection to delivery."
-              />
-              <section className="container section process-list">
-                {rows("process").map((x, i) => (
-                  <article key={x.id}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h2>{x.data.title}</h2>
-                      <p>{x.data.description}</p>
-                    </div>
-                    <Check />
-                  </article>
-                ))}
-              </section>
-              <CTA />
-            </>
-          ) : route === "/faq" ? (
-            <>
-              <PageHead
-                title={t("Frequently Asked Questions")}
-                subtitle="Everything you need to know about buying and exporting vehicles."
-              />
-              <section className="container section faq-layout">
-                <aside>
-                  <button
-                    className={!faqCategory ? "selected" : ""}
-                    onClick={() => setFaqCategory("")}
-                  >
-                    {t("All Questions")}
-                  </button>
-                  {[...new Set(rows("faq").map((x) => x.data.category))].map(
-                    (c) => (
-                      <button
-                        key={c}
-                        className={faqCategory === c ? "selected" : ""}
-                        onClick={() => setFaqCategory(c)}
-                      >
-                        {String(c).replaceAll("-", " ")}
-                      </button>
-                    ),
-                  )}
-                </aside>
-                <div>
-                  {rows("faq")
-                    .filter(
-                      (x) => !faqCategory || x.data.category === faqCategory,
-                    )
-                    .map((x) => (
-                      <details key={x.id}>
-                        <summary>{x.data.question}</summary>
-                        <p>{x.data.answer}</p>
-                      </details>
-                    ))}
-                </div>
-              </section>
-              <CTA />
-            </>
-          ) : route === "/inquiry" ? (
-            <>
-              <PageHead
-                title={navText[lang][5]}
-                subtitle="Tell us what you need. Our team will help you find the right vehicle."
-              />
-              <section className="container section inquiry-layout">
-                <Inquiry
-                  initialVehicle={searchParams.get("vehicle") || ""}
-                  carId={searchParams.get("carId") || ""}
-                  initialMessage={searchParams.get("message") || ""}
-                />
-                <aside className="contact-panel">
-                  <h2>{t("Contact Us")}</h2>
-                  {socials("inquiry")}
-                  <p>
-                    <MapPin size={17} />
-                    {contact.address}
-                  </p>
-                  <h3>{t("Business Hours")}</h3>
-                  <p>{contact.workHoursWeekday}</p>
-                  <p>{contact.workHoursSaturday}</p>
-                  <p>{contact.workHoursSunday}</p>
-                </aside>
-              </section>
-            </>
-          ) : route === "/parts" ? (
-            <>
-              <PageHead
-                title={navText[lang][2]}
-                subtitle="Quality parts for your vehicle. Search by product name or OEM number."
-              />
-              <section className="container section">
-                <label className="search-field">
-                  <Search />
-                  <input
-                    aria-label="Search parts"
-                    placeholder={t("Search name, OEM number...")}
-                    value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
-                  />
-                </label>
-                {r.parts.length ? (
-                  <div className="car-grid">
-                    {r.parts
-                      .filter((x) =>
-                        JSON.stringify(x.data)
-                          .toLowerCase()
-                          .includes(keyword.toLowerCase()),
-                      )
-                      .map((x) => (
-                        <article className="car-card" key={x.id}>
-                          {x.data.images?.[0]?.url && (
-                            <img src={x.data.images[0].url} alt={x.data.name} />
+                    {r.parts.length ? (
+                      <div className="car-grid">
+                        {r.parts
+                          .filter((x) =>
+                            JSON.stringify(x.data)
+                              .toLowerCase()
+                              .includes(keyword.toLowerCase()),
+                          )
+                          .map((x) => (
+                            <article className="car-card" key={x.id}>
+                              {x.data.images?.[0]?.url && (
+                                <img
+                                  src={x.data.images[0].url}
+                                  alt={x.data.name}
+                                />
+                              )}
+                              <div className="card-body">
+                                <h3>{x.data.name}</h3>
+                                <p>{x.data.oemNumber}</p>
+                                <Link
+                                  className="button"
+                                  href={
+                                    "/inquiry?vehicle=" +
+                                    encodeURIComponent(x.data.name)
+                                  }
+                                >
+                                  {t("Inquire")}
+                                </Link>
+                              </div>
+                            </article>
+                          ))}
+                      </div>
+                    ) : (
+                      <div className="empty">
+                        <ClipboardCheck size={44} />
+                        <h2>{t("No parts available")}</h2>
+                        <p>
+                          {t(
+                            "Send us your model or OEM number and we will help you source the right part.",
                           )}
-                          <div className="card-body">
-                            <h3>{x.data.name}</h3>
-                            <p>{x.data.oemNumber}</p>
-                            <Link
-                              className="button"
-                              href={
-                                "/inquiry?vehicle=" +
-                                encodeURIComponent(x.data.name)
-                              }
-                            >
-                              {t("Inquire")}
-                            </Link>
-                          </div>
-                        </article>
-                      ))}
-                  </div>
-                ) : (
-                  <div className="empty">
-                    <ClipboardCheck size={44} />
-                    <h2>{t("No parts available")}</h2>
-                    <p>
-                      {t(
-                        "Send us your model or OEM number and we will help you source the right part.",
-                      )}
-                    </p>
-                    <Link className="button" href="/inquiry">
-                      {t("Contact us")}
-                    </Link>
-                  </div>
-                )}
-              </section>
-            </>
-          ) : (
-            <>
-              <PageHead
-                title={
-                  r.pages.find((x) => x.id === route.slice(1))?.data.title ||
-                  "Page"
-                }
-              />
-              <article className="container section prose">
-                {r.pages.find((x) => x.id === route.slice(1))?.data.body}
-              </article>
-            </>
-          )}
-        </main>
-        <footer>
-          <div className="container footer-grid">
-            <div>
-              <Link className="footer-brand" href="/">
-                {site.siteName || "Guifa Auto Export"}
-              </Link>
-              <p>
-                {t("Quality vehicles. Trusted partnerships.")}
-                <br />
-                {t("From China to the world.")}
-              </p>
-            </div>
-            <div>
-              <h3>{t("Featured Used Vehicles")}</h3>
-              {r.categories.map((c) => (
-                <Link prefetch={true} key={c.id} href={"/cars/" + c.id}>
-                  {t(c.data.title)}
-                </Link>
-              ))}
-              <Link href="/parts">{t("Auto Parts")}</Link>
-            </div>
-            <div>
-              <h3>{t("Contact Us")}</h3>
-              {socials("footer")}
-              <p>{contact.address}</p>
-            </div>
-          </div>
-          <div className="container footer-bottom">
-            <span>{site.copyright || "© 2026 Guifa Auto Export"}</span>
-            <div>
-              <Link href="/terms">{t("Terms of Service")}</Link>
-              <Link href="/privacy">{t("Privacy Policy")}</Link>
-              <Link href="/cookies">{t("Cookie Policy")}</Link>
-            </div>
-          </div>
-        </footer>
-        <div className="floating-contacts">{socials("floating")}</div>
-        {(qr || news) && (
-          <div
-            className="modal-backdrop"
-            onClick={() => {
-              setQr(null);
-              setNews(null);
-            }}
-          >
-            <section
-              className="public-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-label={qr ? "WeChat contact" : news?.title}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                autoFocus
-                className="icon-button modal-close"
-                aria-label="Close dialog"
-                onClick={() => {
-                  setQr(null);
-                  setNews(null);
-                }}
-              >
-                <X />
-              </button>
-              {qr ? (
-                <>
-                  <h2>{qr.data.title || "WeChat"}</h2>
-                  {qr.data.qrCode && (
-                    <img
-                      className="qr"
-                      src={qr.data.qrCode}
-                      alt="WeChat QR code"
-                    />
-                  )}
-                  <p>{qr.data.value}</p>
+                        </p>
+                        <Link className="button" href="/inquiry">
+                          {t("Contact us")}
+                        </Link>
+                      </div>
+                    )}
+                  </section>
                 </>
               ) : (
                 <>
-                  <h2>{news.title}</h2>
-                  <p className="prose">
-                    {news.content ||
-                      news.body ||
-                      news.description ||
-                      news.summary}
-                  </p>
-                  {news.images?.map((im: any, i: number) => (
-                    <img
-                      key={i}
-                      src={typeof im === "string" ? im : im.url}
-                      alt={news.title}
-                    />
-                  ))}
+                  <PageHead
+                    title={
+                      r.pages.find((x) => x.id === route.slice(1))?.data
+                        .title || "Page"
+                    }
+                  />
+                  <article className="container section prose">
+                    {r.pages.find((x) => x.id === route.slice(1))?.data.body}
+                  </article>
                 </>
               )}
-            </section>
-          </div>
-        )}
-      </>
+            </main>
+          )}
+          {!contentOnly && (
+            <>
+              <footer>
+                <div className="container footer-grid">
+                  <div>
+                    <Link className="footer-brand" href="/">
+                      {site.siteName || "Roadora Auto"}
+                    </Link>
+                    <p>
+                      {t(footer.tagline)}
+                      <br />
+                      {t(footer.description)}
+                    </p>
+                  </div>
+                  <div>
+                    <h3>{t(footer.vehiclesHeading)}</h3>
+                    {r.categories.map((c) => (
+                      <Link prefetch={true} key={c.id} href={"/cars/" + c.id}>
+                        {t(c.data.title)}
+                      </Link>
+                    ))}
+                    <Link href="/parts">{labels[2]}</Link>
+                  </div>
+                  <div>
+                    <h3>{t(footer.contactHeading)}</h3>
+                    {socials("footer")}
+                    <p>{contact.address}</p>
+                  </div>
+                </div>
+                <div className="container footer-bottom">
+                  <span>{site.copyright || "© 2026 Roadora Auto"}</span>
+                  <div>
+                    {(footer.links || []).map(
+                      (link: { label: string; href: string }, i: number) => (
+                        <Link
+                          key={i}
+                          href={
+                            link.href.startsWith("/") &&
+                            !link.href.startsWith("//")
+                              ? link.href
+                              : safeUrl(link.href)
+                          }
+                        >
+                          {t(link.label)}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </footer>
+              <div className="floating-contacts">{socials("floating")}</div>
+            </>
+          )}
+          {(qr || news) && (
+            <div
+              className="modal-backdrop"
+              onClick={() => {
+                setQr(null);
+                setNews(null);
+              }}
+            >
+              <section
+                className="public-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-label={qr ? "WeChat contact" : news?.title}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  autoFocus
+                  className="icon-button modal-close"
+                  aria-label="Close dialog"
+                  onClick={() => {
+                    setQr(null);
+                    setNews(null);
+                  }}
+                >
+                  <X />
+                </button>
+                {qr ? (
+                  <>
+                    <h2>{qr.data.title || "WeChat"}</h2>
+                    {qr.data.qrCode && (
+                      <img
+                        className="qr"
+                        src={qr.data.qrCode}
+                        alt="WeChat QR code"
+                      />
+                    )}
+                    <p>{qr.data.value}</p>
+                  </>
+                ) : (
+                  <>
+                    <h2>{news.title}</h2>
+                    <p className="prose">
+                      {news.content ||
+                        news.body ||
+                        news.description ||
+                        news.summary}
+                    </p>
+                    {news.images?.map((im: any, i: number) => (
+                      <img
+                        key={i}
+                        src={typeof im === "string" ? im : im.url}
+                        alt={news.title}
+                      />
+                    ))}
+                  </>
+                )}
+              </section>
+            </div>
+          )}
+        </>
+      </NamingContext.Provider>
     </LanguageContext.Provider>
   );
 }
 function PageHead({ title, subtitle }: { title: string; subtitle?: string }) {
   const t = useT();
+  const naming = useContext(NamingContext);
   return (
     <section className="page-head">
       <div className="container">
@@ -975,6 +1038,7 @@ function PageHead({ title, subtitle }: { title: string; subtitle?: string }) {
 }
 function CTA() {
   const t = useT();
+  const naming = useContext(NamingContext);
   return (
     <section className="cta">
       <div className="container">
@@ -992,6 +1056,7 @@ function CTA() {
 }
 function CarCard({ row }: { row: RecordRow }) {
   const t = useT();
+  const naming = useContext(NamingContext);
   const c = row.data;
   return (
     <IntentLink className="car-card" href={"/cars/" + row.id}>
@@ -1042,6 +1107,7 @@ function CarDetail({
   contacts: React.ReactNode;
 }) {
   const t = useT();
+  const naming = useContext(NamingContext);
   const c = row.data;
   const [photo, setPhoto] = useState(0);
   const [group, setGroup] = useState("all");
@@ -1170,7 +1236,7 @@ function CarDetail({
         <a href="#gallery">{t("Gallery")}</a>
       </nav>
       <section id="overview">
-        <h2>{t("Vehicle Overview")}</h2>
+        <h2>{t((naming.productSingular || "Vehicle") + " Overview")}</h2>
         <p>{c.subtitle || name}</p>
         <p>
           {t(
@@ -1208,7 +1274,7 @@ function CarDetail({
       </section>
       <section id="gallery">
         <div className="section-head">
-          <h2>{t("Vehicle Gallery")}</h2>
+          <h2>{t((naming.productSingular || "Vehicle") + " Gallery")}</h2>
           <div className="category-tabs">
             {["all", "exterior", "interior"].map((x) => (
               <button
@@ -1288,6 +1354,7 @@ function Inquiry({
   initialMessage?: string;
 }) {
   const t = useT();
+  const naming = useContext(NamingContext);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
@@ -1362,7 +1429,7 @@ function Inquiry({
               <input disabled={!ready} name="whatsapp" maxLength={100} />
             </label>
             <label>
-              {t("Vehicle")}
+              {t(naming.productSingular || "Vehicle")}
               <input
                 disabled={!ready}
                 name="vehicle"

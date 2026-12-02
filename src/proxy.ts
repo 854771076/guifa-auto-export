@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/cars/")) {
     const slug = request.nextUrl.pathname.split("/")[2];
-    if (slug && !/^\d+$/.test(slug)) {
+    if (slug && !/^(\d+|[a-f0-9]{8}-[a-f0-9-]{27})$/.test(slug)) {
       const db = createClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
@@ -15,14 +15,20 @@ export async function proxy(request: NextRequest) {
       );
       const { data } = await db
         .from("categories")
-        .select("id")
-        .eq("enabled", true)
-        .contains("data", { aliases: [slug] })
-        .maybeSingle();
-      if (data) {
+        .select("id,data")
+        .eq("enabled", true);
+      const alias = data?.find((x) => x.data.aliases?.includes(slug));
+      if (alias) {
         const target = request.nextUrl.clone();
-        target.pathname = "/cars/" + data.id;
+        target.pathname = "/cars/" + alias.id;
         return NextResponse.redirect(target, 308);
+      }
+      const category = data?.find((x) => x.id === slug);
+      if (category) {
+        const target = request.nextUrl.clone();
+        target.pathname = "/cars";
+        target.searchParams.set("category", category.id);
+        return NextResponse.rewrite(target);
       }
     }
     return NextResponse.next();

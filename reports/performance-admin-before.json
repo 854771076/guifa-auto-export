@@ -1,0 +1,167 @@
+{
+  "capturedAt": "2026-12-02T09:37:31.975Z",
+  "base": "http://localhost:4179",
+  "environment": "Local production build, Preview trusted session fixture, no throttle",
+  "pages": [
+    {
+      "resource": "dashboard",
+      "status": 200,
+      "panelReadyMs": 2880,
+      "records": null,
+      "total": null,
+      "apiBytes": 304
+    },
+    {
+      "resource": "vehicles",
+      "status": 200,
+      "panelReadyMs": 1444,
+      "records": 20,
+      "total": 165,
+      "apiBytes": 19932
+    },
+    {
+      "resource": "categories",
+      "status": 200,
+      "panelReadyMs": 1715,
+      "records": 3,
+      "total": 3,
+      "apiBytes": 579
+    },
+    {
+      "resource": "body_types",
+      "status": 200,
+      "panelReadyMs": 1616,
+      "records": 3,
+      "total": 3,
+      "apiBytes": 502
+    },
+    {
+      "resource": "brands",
+      "status": 200,
+      "panelReadyMs": 1298,
+      "records": 20,
+      "total": 31,
+      "apiBytes": 3338
+    },
+    {
+      "resource": "fuels",
+      "status": 200,
+      "panelReadyMs": 1304,
+      "records": 4,
+      "total": 4,
+      "apiBytes": 676
+    },
+    {
+      "resource": "transmissions",
+      "status": 200,
+      "panelReadyMs": 1311,
+      "records": 5,
+      "total": 5,
+      "apiBytes": 1004
+    },
+    {
+      "resource": "drive_types",
+      "status": 200,
+      "panelReadyMs": 1297,
+      "records": 4,
+      "total": 4,
+      "apiBytes": 827
+    },
+    {
+      "resource": "parts",
+      "status": 200,
+      "panelReadyMs": 1338,
+      "records": 0,
+      "total": 0,
+      "apiBytes": 21
+    },
+    {
+      "resource": "part_categories",
+      "status": 200,
+      "panelReadyMs": 1348,
+      "records": 0,
+      "total": 0,
+      "apiBytes": 21
+    },
+    {
+      "resource": "inquiries",
+      "status": 200,
+      "panelReadyMs": 1279,
+      "records": 0,
+      "total": 0,
+      "apiBytes": 21
+    },
+    {
+      "resource": "pages",
+      "status": 200,
+      "panelReadyMs": 1322,
+      "records": 5,
+      "total": 5,
+      "apiBytes": 16385
+    },
+    {
+      "resource": "news",
+      "status": 200,
+      "panelReadyMs": 1314,
+      "records": 5,
+      "total": 5,
+      "apiBytes": 12178
+    },
+    {
+      "resource": "faq",
+      "status": 200,
+      "panelReadyMs": 1314,
+      "records": 20,
+      "total": 44,
+      "apiBytes": 10575
+    },
+    {
+      "resource": "faq_categories",
+      "status": 200,
+      "panelReadyMs": 1299,
+      "records": 5,
+      "total": 5,
+      "apiBytes": 969
+    },
+    {
+      "resource": "process",
+      "status": 200,
+      "panelReadyMs": 1334,
+      "records": 6,
+      "total": 6,
+      "apiBytes": 2031
+    },
+    {
+      "resource": "media",
+      "status": 200,
+      "panelReadyMs": 1830,
+      "records": 20,
+      "total": 1671,
+      "apiBytes": 10093
+    },
+    {
+      "resource": "contacts",
+      "status": 200,
+      "panelReadyMs": 1305,
+      "records": 6,
+      "total": 6,
+      "apiBytes": 2027
+    },
+    {
+      "resource": "settings",
+      "status": 200,
+      "panelReadyMs": 1321,
+      "records": 3,
+      "total": 3,
+      "apiBytes": 3400
+    },
+    {
+      "resource": "translations",
+      "status": 200,
+      "panelReadyMs": 2114,
+      "records": 20,
+      "total": 24,
+      "apiBytes": 231085
+    }
+  ]
+}

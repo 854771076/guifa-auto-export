@@ -44,7 +44,16 @@ grant execute on function car_site.submit_inquiry(uuid,text,jsonb) to service_ro
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('car-site-media','car-site-media',true,12582912,array['image/jpeg','image/png','image/webp','image/avif','image/gif','image/svg+xml']);
 create policy car_media_read on storage.objects for select to anon,authenticated using(bucket_id='car-site-media');
 create policy car_media_admin on storage.objects for all to authenticated using(bucket_id='car-site-media' and (select car_site_private.is_admin())) with check(bucket_id='car-site-media' and (select car_site_private.is_admin()));
-alter role authenticator set pgrst.db_schemas='public, storage, graphql_public, shotloom, shotloom_test, outfit, car_site';
+-- Preserve exposed schemas owned by other applications in the shared project.
+do $exposure$ declare exposed text; begin
+ select split_part(setting,'=',2) into exposed
+ from pg_db_role_setting cross join lateral unnest(setconfig) as setting
+ where setrole='authenticator'::regrole and setting like 'pgrst.db_schemas=%' limit 1;
+ exposed := coalesce(exposed,'public,storage,graphql_public');
+ if not 'car_site' = any(regexp_split_to_array(exposed,'\s*,\s*')) then
+ execute format('alter role authenticator set pgrst.db_schemas=%L', exposed || ',car_site');
+ end if;
+end $exposure$;
 notify pgrst,'reload config';
 notify pgrst,'reload schema';
 commit;

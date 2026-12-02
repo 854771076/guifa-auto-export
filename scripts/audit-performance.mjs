@@ -80,8 +80,8 @@ for (const [name, path] of [
   await page.waitForURL(base + path);
   await page.waitForFunction(
     (path) =>
-      document.querySelector("header nav a.active")?.getAttribute("href") ===
-      path,
+      document.querySelector("header nav a.active")?.getAttribute("href") === path &&
+      document.querySelector("main[data-route]")?.getAttribute("data-route") === path,
     path,
   );
   navigations.push({ path, ms: Date.now() - start });

@@ -3,6 +3,7 @@ import { adminDb, mediaBucket, draftBucket } from "@/lib/server";
 import { resources } from "@/lib/resources";
 import { publishMedia } from "@/lib/media";
 import { invalidatePublicData } from "@/lib/public-data";
+import { configurationError } from "@/lib/site-config";
 export const dynamic = "force-dynamic";
 async function handle(
   req: NextRequest,
@@ -151,6 +152,10 @@ async function handle(
               { error: "不支持的链接类型" },
               { status: 400 },
             );
+        }
+        if (resource === "settings") {
+          const error = configurationError(b.id || id || "", b.data);
+          if (error) return NextResponse.json({ error }, { status: 400 });
         }
         if (b.enabled !== false) b.data = await publishMedia(b.data, db);
         const row = {

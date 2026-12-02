@@ -1,4 +1,7 @@
 "use client";
+import SiteSettingsEditor from "./site-settings-editor";
+import { useAdminBrand } from "./admin-brand";
+import { configDefaults } from "@/lib/site-config";
 import { SocialIcon } from "@/components/social-icons";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -156,6 +159,7 @@ export default function AdminApp({ resource }: { resource: string }) {
   );
 }
 function Workspace({ resource }: { resource: string }) {
+  const site = useAdminBrand();
   const [nav, setNav] = useState(false);
   const [email, setEmail] = useState("管理员");
   const [toast, setToast] = useState("");
@@ -317,9 +321,18 @@ function Workspace({ resource }: { resource: string }) {
     <div className="admin-shell">
       <aside className={"admin-sidebar" + (nav ? " open" : "")}>
         <Link href="/admin" className="admin-brand">
-          <Car size={28} />
+          {site.logo ? (
+            <img
+              src={site.logo}
+              alt={site.siteName}
+              style={{ maxWidth: 48, maxHeight: 32, objectFit: "contain" }}
+            />
+          ) : (
+            <Car size={28} />
+          )}
           <span>
-            GUIFA<small>OPERATIONS CONSOLE</small>
+            {site.shortName || site.siteName}
+            <small>OPERATIONS CONSOLE</small>
           </span>
         </Link>
         {menuItems.map(([caption, items]) => (
@@ -890,6 +903,20 @@ const inquiryLabels: Record<string, string> = {
 };
 function rowTitle(x: RecordRow, resource: string) {
   const d = x.data;
+  if (resource === "settings")
+    return (
+      (
+        {
+          site: "品牌与标识",
+          naming: "导航与产品名称",
+          footer: "页脚内容与链接",
+          seo: "SEO 与网站元数据",
+          contact: "联系地址与营业时间",
+        } as Record<string, string>
+      )[x.id] ||
+      d.title ||
+      x.id
+    );
   return resource === "vehicles"
     ? `${d.brand || ""} ${d.model || ""}`
     : d.title ||
@@ -1110,7 +1137,11 @@ function Editor({
   const isNew = !row.id;
   useModalFocus(true, ".editor-panel");
   const [data, setData] = useState<Record<string, any>>(
-    structuredClone(row.data || {}),
+    structuredClone(
+      resource === "settings"
+        ? { ...configDefaults[row.id], ...row.data }
+        : row.data || {},
+    ),
   );
   const [id, setId] = useState(row.id || "");
   const [isPublic, setIsPublic] = useState(row.is_public ?? true);
@@ -1232,9 +1263,11 @@ function Editor({
       setUploading(false);
     }
   }
+  const knownSetting = resource === "settings" && Boolean(configDefaults[id]);
   const isComplex =
     ["pages", "translations"].includes(resource) ||
     (resource === "settings" &&
+      !knownSetting &&
       Object.values(data).some((v) => typeof v === "object" && v !== null));
   return (
     <div className="editor-backdrop">
@@ -1634,6 +1667,14 @@ function Editor({
                 {field("message", "询盘内容", "textarea", true)}
                 {field("notes", "内部跟进记录", "textarea")}
               </section>
+            ) : knownSetting ? (
+              <SiteSettingsEditor
+                id={id}
+                data={data}
+                set={set}
+                upload={upload}
+                uploading={uploading}
+              />
             ) : isComplex ? (
               <ContentEditor
                 data={data}

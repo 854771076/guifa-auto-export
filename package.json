@@ -12,7 +12,8 @@
     "data:init": "node scripts/init-data.mjs",
     "data:repair": "node scripts/repair-import.mjs",
     "data:media": "node scripts/register-media.mjs",
-    "admin:bootstrap": "node scripts/bootstrap-admin.mjs"
+    "admin:bootstrap": "node scripts/bootstrap-admin.mjs",
+    "site:init": "node scripts/init-site-config.mjs"
   },
   "dependencies": {
     "@refinedev/core": "5.0.12",

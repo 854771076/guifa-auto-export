@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useAdminBrand } from "@/components/admin-brand";
+import { useState, Suspense } from "react";
 import { browserDb } from "@/lib/supabase";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-export default function Login() {
+function LoginContent() {
+  const site = useAdminBrand();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const params = useSearchParams();
@@ -12,7 +14,7 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-art">
-        <span className="eyebrow">GUIFA · OPERATIONS</span>
+        <span className="eyebrow">{site.siteName} · OPERATIONS</span>
         <h1>
           连接世界，
           <br />
@@ -25,7 +27,9 @@ export default function Login() {
       </div>
       <div className="login-wrap">
         <div className="login-card">
-          <span className="eyebrow">GUIFA ADMIN</span>
+          <span className="eyebrow">
+            {site.shortName || site.siteName} ADMIN
+          </span>
           <h2>欢迎回来</h2>
           <p>使用已获授权的 Google 账号登录，管理车辆、内容和客户询盘。</p>
           {(message || error) && (
@@ -73,5 +77,13 @@ export default function Login() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={<div className="login-page" aria-busy="true" />}>
+      <LoginContent />
+    </Suspense>
   );
 }
