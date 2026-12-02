@@ -10,5 +10,6 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: node --test scripts/tests/import.test.mjs
       - run: npm run build
       - run: npm run typecheck

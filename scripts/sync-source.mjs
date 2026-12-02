@@ -1,23 +1,16 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
-import { env } from "./env.mjs";
-env();
-const db = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { db: { schema: "car_site" } },
-);
-const root = "https://www.guifacar.com";
-fs.mkdirSync(".local/import", { recursive: true });
+import { importContext } from "./import-context.mjs";
+const { db, root, schema, bucket, mapFile, sourceFile, reportFile } =
+  importContext();
 const get = async (path) => {
   const r = await fetch(root + path, { signal: AbortSignal.timeout(45000) });
   if (!r.ok) throw new Error(`${path} ${r.status}`);
   return (await r.json()).data;
 };
 const locales = ["en", "zh", "ru", "es", "ar", "fr"];
-const cache = fs.existsSync(".local/import/media-map.json")
-  ? JSON.parse(fs.readFileSync(".local/import/media-map.json", "utf8"))
+const cache = fs.existsSync(mapFile)
+  ? JSON.parse(fs.readFileSync(mapFile, "utf8"))
   : {};
 const errors = [];
 let uploaded = 0;
@@ -33,19 +26,15 @@ async function media(url) {
       "source/" +
       crypto.createHash("sha256").update(url).digest("hex").slice(0, 24) +
       (url.match(/\.[a-zA-Z]+$/)?.[0].toLowerCase() || ".jpg");
-    const { error } = await db.storage
-      .from("car-site-media")
-      .upload(path, bytes, {
-        contentType: r.headers.get("content-type") || "image/jpeg",
-        upsert: true,
-      });
+    const { error } = await db.storage.from(bucket).upload(path, bytes, {
+      contentType: r.headers.get("content-type") || "image/jpeg",
+      upsert: true,
+    });
     if (error) throw error;
-    cache[url] = db.storage
-      .from("car-site-media")
-      .getPublicUrl(path).data.publicUrl;
+    cache[url] = db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
     uploaded++;
     if (uploaded % 40 === 0) {
-      fs.writeFileSync(".local/import/media-map.json", JSON.stringify(cache));
+      fs.writeFileSync(mapFile, JSON.stringify(cache));
       console.log("media transferred", uploaded);
     }
     return cache[url];
@@ -67,19 +56,26 @@ async function transform(v) {
 async function insert(table, rows) {
   if (!rows.length) return;
   for (let i = 0; i < rows.length; i += 50) {
-    const { error } = await db
-      .from(table)
-      .upsert(rows.slice(i, i + 50), {
-        onConflict: table === "vehicle_prices" ? "vehicle_id" : "id",
-        ignoreDuplicates: true,
-      });
+    const { error } = await db.from(table).upsert(rows.slice(i, i + 50), {
+      onConflict: table === "vehicle_prices" ? "vehicle_id" : "id",
+      ignoreDuplicates: true,
+    });
     if (error) throw Error(table + ": " + error.message);
   }
 }
-const cars = await get("/api/public/cars?lang=en&page=1&limit=500&sort=newest");
-if (cars.pagination.total > cars.cars.length)
-  throw Error("Source pagination incomplete");
-fs.writeFileSync(".local/import/source-cars.json", JSON.stringify(cars));
+const cars = await get("/api/public/cars?lang=en&page=1&limit=100&sort=newest");
+const seen = new Set(cars.cars.map((x) => String(x.id)));
+for (let page = 2; cars.cars.length < cars.pagination.total; page++) {
+  const next = await get(
+    `/api/public/cars?lang=en&page=${page}&limit=100&sort=newest`,
+  );
+  const unique = next.cars.filter((x) => !seen.has(String(x.id)));
+  if (!unique.length)
+    throw Error("Source pagination stopped before reaching reported total");
+  for (const item of unique) seen.add(String(item.id));
+  cars.cars.push(...unique);
+}
+fs.writeFileSync(sourceFile, JSON.stringify(cars));
 await insert(
   "categories",
   [
@@ -132,6 +128,23 @@ await Promise.all(
   }),
 );
 await insert("vehicles", vehicleRows);
+for (const [table, key] of [
+  ["transmissions", "transmission"],
+  ["drive_types", "driveType"],
+]) {
+  await insert(
+    table,
+    [...new Set(vehicleRows.map((x) => x.data[key]).filter(Boolean))].map(
+      (title) => ({
+        id:
+          "source-" +
+          crypto.createHash("sha256").update(title).digest("hex").slice(0, 20),
+        data: { title },
+      }),
+    ),
+  );
+}
+
 await insert(
   "vehicle_prices",
   cars.cars
@@ -164,7 +177,13 @@ for (const [kind, key] of [
               ? "tel:" + c.number
               : "",
         positions: ["footer", "floating", "inquiry"],
-        qrCode: kind === "wechat" ? mapped.contact.wechatQrCode : null,
+        qrCode:
+          kind === "wechat"
+            ? c.qrCode ||
+              (String(c.id) === String(mapped.contact.wechatIds?.[0]?.id)
+                ? mapped.contact.wechatQrCode
+                : null)
+            : null,
       },
       sort_order: contacts.length,
     });
@@ -200,6 +219,18 @@ for (const lang of locales) {
           }
         }
       }
+      if (lang === "en" && name === "faq") {
+        const values = [
+          ...new Set(data.map((x) => x.category).filter(Boolean)),
+        ];
+        await insert(
+          "faq_categories",
+          values.map((value) => ({
+            id: value,
+            data: { title: value.replaceAll("-", " "), value },
+          })),
+        );
+      }
       await insert("translations", [
         { id: `${lang}-${name}`, data: { lang, page: name, content: data } },
       ]);
@@ -212,7 +243,12 @@ try {
   const parts = await get("/api/public/parts?lang=en&limit=500");
   await insert(
     "parts",
-    (parts.parts || []).map((x) => ({ id: String(x.id), data: x })),
+    await Promise.all(
+      (parts.parts || []).map(async (x) => ({
+        id: String(x.id),
+        data: await transform(x),
+      })),
+    ),
   );
 } catch (e) {
   errors.push({ page: "parts", error: e.message });
@@ -240,15 +276,26 @@ await insert("pages", [
     },
   },
 ]);
-fs.writeFileSync(".local/import/media-map.json", JSON.stringify(cache));
+fs.writeFileSync(mapFile, JSON.stringify(cache));
 const report = {
   syncedAt: new Date().toISOString(),
   source: root,
+  schema,
+  bucket,
   sourceTotal: cars.pagination.total,
   vehicles: vehicleRows.length,
   media: Object.keys(cache).length,
   errors,
 };
 fs.mkdirSync("reports", { recursive: true });
-fs.writeFileSync("reports/source-sync.json", JSON.stringify(report, null, 2));
+fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report));
+
+if (errors.length) {
+  console.error(
+    "Import has failures; inspect",
+    reportFile,
+    "and run data:repair before registering media.",
+  );
+  process.exitCode = 1;
+}

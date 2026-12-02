@@ -1,57 +1,163 @@
 # Guifa Auto Export
 
-Next.js + Refine 汽车出口网站，使用共享 Supabase 项目中的独立业务 schema、Auth 和 Storage，部署于 Vercel。
+汽车出口展示站与运营后台。基于 **Next.js 16、React 19、TypeScript、Refine、Supabase 和 Vercel**，支持车辆检索、详情图库、多语言展示、买家询盘与后台管理。
 
-- 网站：https://guifa-auto-export.vercel.app
-- 后台：https://guifa-auto-export.vercel.app/admin
-- 私有仓库：https://github.com/854771076/guifa-auto-export
-- 首位管理员：`fuyang854771076@gmail.com`，使用 Google 登录。
+[访问网站](https://guifa-auto-export.vercel.app) · [管理后台](https://guifa-auto-export.vercel.app/admin) · [公开仓库](https://github.com/854771076/guifa-auto-export)
 
-## 本地运行
+## 功能
 
-Node.js 24；执行 `npm ci`，复制 `.env.example` 为 `.env.local`，填写当前环境变量，再执行 `npm run dev`。
+- **车辆与配件**：分类、品牌等字典、车辆数据、推荐状态、图库与配件的增删改查；分类迁移与旧地址跳转。
+- **内容运营**：首页、关于我们、新闻、FAQ、购车流程、政策页面与六种语言内容，包含阿拉伯语 RTL。
+- **网站配置**：Logo、浏览器图标、站点名称、导航与产品名称、页脚文案/链接、SEO 标题模板、搜索摘要、分享图片与 Google 验证码。
+- **社交联系**：WhatsApp、Facebook、Instagram、TikTok、WeChat、电话、邮箱等渠道；独立图标、展示位置、排序、默认联系人和二维码。
+- **后台权限**：仅 Google 登录；本站管理员成员与真实 Google 会话双重校验，撤销权限后后续请求立即拒绝。
+- **询盘与媒体**：客户询盘跟进；图片先进入私有草稿桶，发布时复制到本站公开 Storage。
 
-`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 为浏览器公开配置。`SUPABASE_SCHEMA` 选择环境；`INQUIRY_RPC_TOKEN` 仅服务器使用，由对应独立 schema 的私有表校验哈希。运行时不使用 service role。`SUPABASE_SERVICE_ROLE_KEY` 仅本地导入和隔离测试需要，不部署到 Vercel。
+## 本地开发
 
-## 环境与权限
+需要 Node.js 24、npm，以及一个 Supabase 项目。
 
-| 环境 | 业务 schema | 私有 schema | 公开图片桶 | 草稿图片桶 |
-| --- | --- | --- | --- | --- |
-| Production | `car_site` | `car_site_private` | `car-site-media` | `car-site-drafts` |
-| Preview | `car_site_preview` | `car_site_preview_private` | `car-site-preview-media` | `car-site-preview-drafts` |
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+# 填写 .env.local 后启动
+npm run dev
+```
 
-Google OAuth 使用 PKCE。服务器在 `/auth/callback` 验证真实 Google provider token、Google identity 和管理员成员记录，然后登记绑定 Supabase `session_id` 的本站授权。API、数据表、私有价格和 Storage 管理写入都检查该会话登记及有效管理员成员资格。本站不接受密码、邮件链接或密码恢复登录；共享 Supabase 项目其他应用的 Auth 登录方式保持原样。
+| 环境变量                               | 用途                                                      |
+| -------------------------------------- | --------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Supabase 项目地址                                         |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | 浏览器公开密钥                                            |
+| `SUPABASE_SCHEMA`                      | `car_site` 或 `car_site_preview`                          |
+| `NEXT_PUBLIC_SITE_URL`                 | 本地/生产规范网址，用于 canonical、robots 与 sitemap      |
+| `INQUIRY_RPC_TOKEN`                    | 仅服务端使用的本站网关密钥，用于询盘及 Google 会话登记    |
+| `SUPABASE_SERVICE_ROLE_KEY`            | **仅本地初始化、数据导入和隔离测试使用，不部署到 Vercel** |
+| `SOURCE_SITE_URL`                      | 可选，初始化数据来源，默认 `https://www.guifacar.com`     |
 
-添加管理员时，由可信运维在目标 schema 的 `admin_members` 写入现有 Supabase 用户 UUID。用户仍必须通过本站 Google 登录；撤销时将 `active` 改为 false，现有会话也会被后续请求拒绝。不要将 `user_metadata` 当作管理员权限。
+## Supabase 初始化
 
-在 Supabase Auth URL allow list 添加部署域名下的 `/auth/callback`。Google provider 已启用，Google 控制台使用 Supabase 项目的标准回调地址。新预览域名也需要添加允许的回调；使用固定生产域名登录最方便。
+使用共享 Supabase 项目时，本站通过独立 schema、RLS 与命名桶隔离业务数据。不会全局关闭共享项目的密码登录。
 
-## 后台与数据
+| 环境       | 业务 schema        | 私有 schema                | 公开图片桶               | 草稿桶                    |
+| ---------- | ------------------ | -------------------------- | ------------------------ | ------------------------- |
+| Production | `car_site`         | `car_site_private`         | `car-site-media`         | `car-site-drafts`         |
+| Preview    | `car_site_preview` | `car_site_preview_private` | `car-site-preview-media` | `car-site-preview-drafts` |
 
-后台支持车辆、分类、车身类型、品牌、燃料、变速箱、驱动方式、配件分类、FAQ 分类、配件、询盘、联系方式、网站配置、页面、新闻、FAQ、流程、媒体及翻译的管理。车辆分类可迁移后删除；分类改名保留旧地址跳转。被引用的媒体和字典不能直接删除。
+1. 在尚未安装本站数据结构的项目中，按文件名顺序执行 `supabase/migrations/*.sql`。可通过 Supabase SQL Editor，或已登录的 Supabase CLI 执行单个文件：
 
-联系方式支持 WhatsApp、Facebook、Instagram、TikTok、WeChat、电话、邮箱、YouTube、Telegram、LinkedIn、X 和网站，并可设置展示位置、默认联系人、排序、启用状态和二维码。各渠道使用独立图标。
+   ```powershell
+   supabase db query --remote=YOUR_PROJECT_REF --file supabase/migrations/20261202054910_car_site_initial.sql --yes
+   ```
 
-上传图片进入私有草稿桶；发布时复制到公开桶并替换链接。公开 URL 适用于公开内容，已公开素材不能通过撤回页面来撤回外部既有副本。
+2. 继续执行后续迁移，直至全部完成。迁移创建两套 schema、表、RPC、RLS、桶和配置默认值；已应用的历史迁移不要重复执行。当前在线项目已完成迁移，无需重新初始化。历史迁移曾直接应用 SQL，不能未经核对就对在线项目执行 `db push`。
+3. 确认 Supabase Data API 暴露 `car_site`、`car_site_preview`，保留项目其他应用已有的暴露 schema；不要暴露两个私有 schema。
+4. 为每个环境生成并登记网关密钥：
 
-源站初始数据已导入：165 辆车辆、1,671 张转存图片、44 条 FAQ、6 个流程步骤、5 条新闻及多语言页面内容。配件源数据为空。`reports/source-sync.json` 记录导入结果。重新导入前应审查脚本，尤其修复脚本可能覆盖内容，不应作为定时同步使用。
+   ```powershell
+   node scripts/configure-inquiry.mjs --schema=car_site_preview
+   supabase db query --remote=YOUR_PROJECT_REF --file .local/inquiry-token-car_site_preview.sql --yes
+   ```
 
-## 分页与缓存
+   脚本复用本地已有密钥，不打印密钥。仅当 `.env.local` 的 schema 匹配时更新其中的 `INQUIRY_RPC_TOKEN`。Production 同理使用 `--schema=car_site`；将本地 token 文件中的对应值写入相应 Vercel 环境。不要提交生成文件。
 
-- `/api/catalog` 支持 `offset`、`limit`、`q`、`category`、`brand`、`body`、`fuel`、`sort`。默认 20、上限 100。返回 `{items,total}`，每辆车仅返回一张封面，完整图库由详情页单独读取。
-- `/api/admin/{resource}` 列表支持 `offset`、`limit`、`q`、`status`，默认 20、上限 100，返回 `{data,total}`。`id` 查询返回单条完整记录。列表搜索、筛选、排序和总数在数据库执行。
-- 前台列表首屏仅加载第一页；加载更多只拉下一批。首页只取最多 8 辆推荐车。后台编辑按需读取完整车辆；媒体和询盘也使用服务端分页。后台导出按钮导出当前页。
-- 库存查询服务器缓存 60 秒，公开配置和页面内容缓存 300 秒。缓存键和标签包含业务 schema；后台成功修改即让本站数据和页面缓存失效。公共 API 浏览器每次重新验证。主导航完整预取，车辆卡片在悬停、聚焦或触碰时预取；预取页面在浏览器保留最多 30 秒。
-- 翻译字典拆为按语言加载的独立代码块，FAQ/关于我们等正文翻译通过公开缓存接口按当前语言获取。管理接口、会话、草稿、私有配置、内部价格和询盘提交不进入共享公共缓存。概览直接返回数据库聚合与最近 5 条询盘，不下载完整库存。
+## 初始化数据与图片导入
 
-## 检查与部署
+初始化入口及配套脚本均在 `scripts/`。先完成数据库迁移并填写本地 service role，再按目标环境运行：
 
-执行 `npm run typecheck`、`npm run build` 和 `npm run test:e2e`。端到端测试仅针对 Preview schema，覆盖发布、公开检索、询盘跟进、社交配置、分类迁移、媒体发布、管理员撤销和跨应用隔离。
+```powershell
+# 先导入 Preview
+npm run data:init -- --schema=car_site_preview
 
-下游后台流程测试使用数据库注入的 Preview 专用可信会话夹具；这不等同于真实 Google OAuth 授权成功测试。另有测试确认普通邮件会话即使属于管理员，也无法访问后台 API、直接写表或上传草稿。真实 Google 账号授权需由账号持有人在浏览器完成。
+# Production 使用自己的 schema 与 Storage 桶
+npm run data:init -- --schema=car_site
+```
 
-SQL 变更保存在 `supabase/migrations`；仅影响本站 schema 和命名桶。迁移脚本按顺序执行，已应用的脚本不要重复执行。部署环境变量由 Vercel 项目管理。`scripts/deploy.ps1` 支持 Preview/Production 部署，`scripts/deployment-status.ps1` 检查状态。GitHub Actions 验证构建与类型。
+脚本逐页读取源站车辆，并导入分类/字典、车型、内部价格、站点配置、联系方式、页面、FAQ、流程、新闻、配件及正文翻译。图片下载后转存到所选环境的 Supabase Storage，再登记媒体库；不会向源站写入。
 
-凭据、原始导入数据、临时授权材料和测试 trace 均在 Git 忽略的本地目录。不要提交 `.env.local`、`.local/` 或 Vercel CLI 凭据。
+- 已存在的数据库记录按 ID 保留，缺失记录才插入；这是一套**初始化导入流程**，不会把源站修改持续覆盖到本站后台内容。
+- 图片映射与源数据按 Supabase 项目、schema、来源分别保存在忽略目录 `.local/import/`；再次运行可复用已成功转存的图片。
+- 汇总报告输出到 `reports/source-sync-car_site.json` 或 `reports/source-sync-car_site_preview.json`。有失败时退出码非零，先处理报告，不应将失败视为导入完成。
+- 重新导入会补回已删除的源站记录。站点开始运营后，按需执行，避免恢复后台有意删除的数据。
+- 导入直接写数据库，不调用后台缓存失效接口；导入后重启本地服务或重新部署线上站点。
 
-性能审计脚本为 `scripts/audit-performance.mjs`，需先运行生产构建及本地生产服务。报告记录每页 TTFB、FCP、观察窗口内 LCP/CLS、长任务、脚本体积与站内切换完成时间；本机无节流测量不能代替真实移动用户的现场指标。
+| 命令                                     | 作用                                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `npm run data:init -- --schema=...`      | 初始化导入，转存图片并登记媒体                                               |
+| `npm run sync:source -- --schema=...`    | 单独导入源站数据及图片                                                       |
+| `npm run data:repair -- --schema=...`    | 重试报告中的失败图片，修复缺图记录；仅初始化故障排查时使用，会更新受影响记录 |
+| `npm run data:media -- --schema=...`     | 根据本环境图片映射补登记媒体库                                               |
+| `node scripts/build-ui-dictionaries.mjs` | 从已提交的原始字典生成按语言加载的字典                                       |
+| `node scripts/sync-ui-translations.mjs`  | 从源站重新抓取 UI 翻译；源站资源路径变化时需更新脚本                         |
+
+失败图片的修复示例：
+
+```powershell
+npm run data:repair -- --schema=car_site_preview
+npm run data:media -- --schema=car_site_preview
+```
+
+在线初始数据为 165 辆车辆、1,671 张转存图片、44 条 FAQ、6 个流程步骤及 5 条新闻；源站配件初始为空。首次上线记录见 `reports/source-sync.json`。最新源站数量可能变化。
+
+## Google 登录与管理员
+
+1. 在 Supabase Auth 中启用 Google Provider，并填写 Google OAuth 凭据。Google 控制台回调使用该 Supabase 项目的标准 Auth callback。
+2. 在 Supabase Auth URL allow list 添加 `http://localhost:3000/auth/callback` 与生产域名的 `/auth/callback`；新增 Preview 域名也需配置。
+3. 管理员先用 Google 访问本站登录页，使账号存在于 Supabase Auth；尚未授权时会被拒绝进入后台。
+4. 在本地启用指定环境的管理员成员资格：
+
+   ```powershell
+   npm run admin:bootstrap -- admin@example.com car_site_preview
+   npm run admin:bootstrap -- admin@example.com car_site
+   ```
+
+5. 再次使用 Google 登录。脚本不会修改既有账号密码，也不会向其他用户发送邮件。
+
+授权以 `admin_members` 为准；撤销时将对应 `active` 改为 `false`。服务器验证真实 Google provider token 与 identity，登记绑定 Supabase `session_id` 的本站会话；普通密码、OTP 或邮件链接会话即使属于同一管理员，也不能访问本站管理 API、私有价格和草稿桶。`user_metadata` 不能用于授予权限。
+
+## 分页、缓存与加载
+
+- 公开库存与后台列表默认每页 20 条、上限 100 条，搜索/筛选/总数在数据库执行。前台加载更多只取下一批；后台导出当前页。
+- 首页最多读取 8 辆推荐车辆，列表只返回封面，详情才读取完整图库；后台编辑按需读取完整记录。
+- 公开库存服务器缓存 60 秒，配置与页面内容缓存 300 秒；键和标签包含 schema。页面按请求组装并复用这些数据缓存，避免整页缓存继续展示旧联系方式或配置；后台成功修改立即使本站数据缓存失效。
+- 主导航预取，车辆卡片在悬停、聚焦或触碰时预取；语言字典按语言加载。切换页面时导航和页脚保留，内容区域显示骨架屏。
+- 管理接口、会话、私有配置、内部价格、草稿及询盘提交不使用共享公开缓存。
+
+## 检查与性能审计
+
+```powershell
+npm run typecheck
+npm run build
+npm run start -- --port 4179
+# 另一个终端；测试只允许 Preview 数据环境
+$env:TEST_BASE_URL='http://localhost:4179'
+npm run test:e2e
+```
+
+端到端测试覆盖发布车辆 → 前台筛选/详情 → 买家询盘 → 后台跟进，并验证分页、网站配置、Google 登录入口、密码/OTP 拒绝、权限撤销、Storage 和共享项目隔离。下游后台测试使用 Preview 专用数据库会话夹具；真实 Google 账号授权仍由账号持有人在浏览器完成。
+
+测试需要本地 service role、已配置的测试管理员及 Supabase CLI 登录。当前受信任夹具通过 CLI 访问测试项目，迁移到其他项目时需修改测试中的项目引用；禁止对 Production 执行这些测试。
+
+```powershell
+node scripts/audit-performance.mjs
+node scripts/audit-admin.mjs
+```
+
+审计默认使用 `http://localhost:4179`，支持 `AUDIT_BASE_URL`。公开页面报告记录 TTFB、FCP、观察窗口内 LCP/CLS、脚本体积及站内切换时间；后台报告记录列表接口体积和就绪耗时。本机无节流数据不能替代真实移动用户现场指标。
+
+## 部署与项目目录
+
+GitHub `main` 已连接 Vercel 自动部署，GitHub Actions 执行类型检查与构建。Vercel Production/Preview 分别配置自己的 schema、网关密钥与公开站点网址，运行时不使用 service role。
+
+`scripts/deploy.ps1`、`deployment-status.ps1`、`vercel-settings.ps1`、`supabase-auth-config.ps1` 是**当前在线项目的运维脚本**，包含项目/团队标识；复用到自己的项目时先调整这些标识与凭据来源。数据导入脚本不依赖这些在线项目标识。
+
+```text
+src/app/                 Next.js 路由、API 与元数据
+src/components/          前台展示、共享布局与 Refine 后台
+src/lib/                 Supabase、权限、缓存、配置与多语言
+supabase/migrations/     数据结构、RPC、RLS 与 Storage 策略
+scripts/                 初始化、导入、修复、审计与部署
+reports/                 导入汇总与性能审计报告
+tests/                  端到端流程与隔离验证
+```
+
+规格见 [SPEC.md](SPEC.md)，后台设计见 [design/ADMIN-UI-UX.md](design/ADMIN-UI-UX.md)。`.env.local`、`.local/`、Vercel 凭据、原始导入数据和测试 trace 均不提交；公开仓库仅包含环境变量示例。

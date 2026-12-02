@@ -1,15 +1,9 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
-import { env } from "./env.mjs";
-env();
-const db = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { db: { schema: "car_site" } },
-);
-const map = JSON.parse(fs.readFileSync(".local/import/media-map.json", "utf8"));
-const report = JSON.parse(fs.readFileSync("reports/source-sync.json", "utf8"));
+import { importContext } from "./import-context.mjs";
+const { db, root, bucket, mapFile, sourceFile, reportFile } = importContext();
+const map = JSON.parse(fs.readFileSync(mapFile, "utf8"));
+const report = JSON.parse(fs.readFileSync(reportFile, "utf8"));
 const remaining = [];
 for (const item of report.errors) {
   if (!item.url) {
@@ -17,7 +11,7 @@ for (const item of report.errors) {
     continue;
   }
   try {
-    const r = await fetch("https://www.guifacar.com" + item.url, {
+    const r = await fetch(root + item.url, {
       signal: AbortSignal.timeout(90000),
     });
     if (!r.ok) throw Error(r.status);
@@ -26,15 +20,13 @@ for (const item of report.errors) {
       crypto.createHash("sha256").update(item.url).digest("hex").slice(0, 24) +
       (item.url.match(/\.[a-zA-Z]+$/)?.[0].toLowerCase() || ".jpg");
     const { error } = await db.storage
-      .from("car-site-media")
+      .from(bucket)
       .upload(key, Buffer.from(await r.arrayBuffer()), {
         upsert: true,
         contentType: r.headers.get("content-type") || "image/jpeg",
       });
     if (error) throw error;
-    map[item.url] = db.storage
-      .from("car-site-media")
-      .getPublicUrl(key).data.publicUrl;
+    map[item.url] = db.storage.from(bucket).getPublicUrl(key).data.publicUrl;
   } catch (e) {
     remaining.push({ ...item, error: e.message });
   }
@@ -49,9 +41,7 @@ function transform(v) {
     );
   return v;
 }
-const source = JSON.parse(
-  fs.readFileSync(".local/import/source-cars.json", "utf8"),
-);
+const source = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
 const { data: vehicles } = await db.from("vehicles").select("*");
 let repaired = 0;
 for (const row of vehicles) {
@@ -74,18 +64,14 @@ for (const table of ["pages", "news", "translations"]) {
     if (!JSON.stringify(row.data).includes(":null")) continue;
     let raw;
     if (table === "pages" && ["home", "about"].includes(row.id)) {
-      const r = await fetch(
-        "https://www.guifacar.com/api/public/" + row.id + "?lang=en",
-      );
+      const r = await fetch(root + "/api/public/" + row.id + "?lang=en");
       raw = (await r.json()).data;
     } else if (table === "news") {
-      const r = await fetch(
-        "https://www.guifacar.com/api/public/about?lang=en",
-      );
+      const r = await fetch(root + "/api/public/about?lang=en");
       raw = (await r.json()).data.news.find((x) => String(x.id) === row.id);
     } else if (table === "translations") {
       const r = await fetch(
-        `https://www.guifacar.com/api/public/${row.data.page}?lang=${row.data.lang}`,
+        `${root}/api/public/${row.data.page}?lang=${row.data.lang}`,
       );
       raw = { ...row.data, content: (await r.json()).data };
     }
@@ -98,13 +84,15 @@ for (const table of ["pages", "news", "translations"]) {
     }
   }
 }
-fs.writeFileSync(".local/import/media-map.json", JSON.stringify(map));
+fs.writeFileSync(mapFile, JSON.stringify(map));
 report.errors = remaining;
 report.media = Object.keys(map).length;
 report.repairedVehicles = repaired;
-fs.writeFileSync("reports/source-sync.json", JSON.stringify(report, null, 2));
+fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
 console.log({
   media: report.media,
   repairedVehicles: repaired,
   errors: remaining,
 });
+
+if (remaining.length) process.exitCode = 1;

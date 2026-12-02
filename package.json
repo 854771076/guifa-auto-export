@@ -8,7 +8,11 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "sync:source": "node scripts/sync-source.mjs"
+    "sync:source": "node scripts/sync-source.mjs",
+    "data:init": "node scripts/init-data.mjs",
+    "data:repair": "node scripts/repair-import.mjs",
+    "data:media": "node scripts/register-media.mjs",
+    "admin:bootstrap": "node scripts/bootstrap-admin.mjs"
   },
   "dependencies": {
     "@refinedev/core": "5.0.12",
