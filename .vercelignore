@@ -1,0 +1,11 @@
+.local
+.env*
+node_modules
+.next
+design
+design-system
+tests
+test-results
+playwright-report
+reports
+.git

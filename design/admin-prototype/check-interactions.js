@@ -1,0 +1,55 @@
+(async()=>{
+  const results=[];
+  const wait=()=>new Promise(resolve=>setTimeout(resolve,90));
+  const assert=(name,condition)=>{results.push({name,passed:!!condition});if(!condition)throw new Error(name);};
+  const route=async path=>{location.hash=path;await wait();};
+  const click=async selector=>{const el=document.querySelector(selector);if(!el)throw new Error('Missing '+selector);el.click();await wait();};
+  const fill=(name,value,root=document)=>{const el=root.querySelector(`[name="${name}"]`);if(!el)throw new Error('Missing field '+name);el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));};
+  const submit=async selector=>{const form=document.querySelector(selector);form.requestSubmit();await wait();};
+  try{
+    await route('categories');
+    await click('[data-action="create"][data-resource="categories"]');
+    fill('name','原型验收分类');fill('slug','prototype-check');fill('description','本次交互检查专用');
+    await submit('#resource-form');
+    assert('新增分类并回显',document.querySelector('main').textContent.includes('原型验收分类')&&!document.querySelector('#drawer').open);
+    let card=[...document.querySelectorAll('.resource-card')].find(c=>c.textContent.includes('原型验收分类'));
+    card.querySelector('[data-action="edit"]').click();await wait();fill('name','验收分类已编辑');await submit('#resource-form');
+    assert('编辑分类并持久化回显',document.querySelector('main').textContent.includes('验收分类已编辑'));
+    card=[...document.querySelectorAll('.resource-card')].find(c=>c.textContent.includes('验收分类已编辑'));
+    card.querySelector('[data-action="delete"]').click();await wait();await click('[data-action="confirm"]');
+    assert('删除无引用分类',!document.querySelector('main').textContent.includes('验收分类已编辑'));
+    await click('[data-action="delete"][data-resource="categories"][data-id="used"]');
+    assert('被引用类型阻止直接删除',document.querySelector('#modal').textContent.includes('仍在使用中')&&!!document.querySelector('#migration-target'));
+    await click('[data-action="close-modal"]');
+    await route('contacts');await click('[data-action="create"][data-resource="contacts"]');
+    fill('name','验收联系人');fill('person','Demo');fill('value','+86 186 0000 0099');fill('region','测试地区');await submit('#resource-form');
+    assert('新增联系方式',document.querySelector('main').textContent.includes('验收联系人'));
+    card=[...document.querySelectorAll('.contact-card')].find(c=>c.textContent.includes('验收联系人'));card.querySelector('[data-action="edit"]').click();await wait();fill('value','+86 186 0000 0088');await submit('#resource-form');
+    assert('修改联系值',document.querySelector('main').textContent.includes('+86 186 0000 0088'));
+    await route('site-preview');assert('公开预览同步联系配置',document.querySelector('main').textContent.includes('验收联系人'));
+    await route('contacts');card=[...document.querySelectorAll('.contact-card')].find(c=>c.textContent.includes('验收联系人'));card.querySelector('[data-action="delete"]').click();await wait();await click('[data-action="confirm"]');
+    assert('删除联系人',!document.querySelector('main').textContent.includes('验收联系人'));
+    await click('[data-action="delete"][data-resource="contacts"][data-id="c1"]');
+    assert('默认联系人删除提供替代或关闭入口',!!document.querySelector('#replacement-contact'));
+    await click('[data-action="close-modal"]');
+    await route('settings');await click('[data-action="create"][data-resource="settings"]');
+    fill('name','验收配置');fill('key','display.prototype_check');fill('value','测试配置值');await submit('#resource-form');
+    assert('新增配置',document.querySelector('main').textContent.includes('验收配置'));
+    const row=[...document.querySelectorAll('tbody tr')].find(r=>r.textContent.includes('验收配置'));row.querySelector('[data-action="delete"]').click();await wait();await click('[data-action="confirm"]');
+    assert('删除配置',!document.querySelector('main').textContent.includes('验收配置'));
+    await route('vehicle/new');fill('name','原型验收车辆');fill('price','12000');fill('variant','演示版本');
+    const vehicleForm=document.querySelector('#vehicle-form');vehicleForm.requestSubmit(vehicleForm.querySelector('button[value="draft"]'));await wait();
+    await route('vehicles?q='+encodeURIComponent('原型验收车辆'));
+    assert('新增车辆草稿并搜索',document.querySelector('tbody').textContent.includes('原型验收车辆')&&document.querySelector('tbody').textContent.includes('草稿'));
+    await click('tbody [data-action="delete"]');await click('[data-action="confirm"]');
+    assert('删除车辆并呈现空结果',document.querySelector('main').textContent.includes('没有找到车辆'));
+    await route('inquiries');const note='已完成原型交互验收';fill('note',note);fill('status','following');await submit('#inquiry-form');
+    assert('询盘跟进保存',document.querySelector('.timeline').textContent.includes(note)&&document.querySelector('.inbox-detail').textContent.includes('跟进中'));
+    await route('categories');await click('[data-action="create"]');fill('name','未保存的内容');await click('[data-action="close-drawer"]');
+    assert('未保存退出确认',document.querySelector('#modal').textContent.includes('放弃未保存'));
+    await click('[data-action="confirm"]');assert('确认放弃后关闭抽屉',!document.querySelector('#drawer').open);
+    await click('[data-action="search"]');assert('快速搜索弹窗',!!document.querySelector('#command-input'));await click('[data-action="close-modal"]');
+    await route('dashboard');
+    return {passed:results.every(r=>r.passed),checks:results};
+  }catch(error){return {passed:false,error:error.message,checks:results};}
+})()

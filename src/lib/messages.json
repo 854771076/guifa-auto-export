@@ -1,0 +1,2565 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home",
+      "cars": "Vehicles",
+      "allCars": "All Vehicles",
+      "usedCars": "Used Cars",
+      "newCars": "New Cars",
+      "specialCars": "Special Vehicles",
+      "about": "About Us",
+      "process": "How to Buy",
+      "inquiry": "Inquiry",
+      "news": "News",
+      "blog": "Blog",
+      "faq": "FAQ",
+      "parts": "Auto Parts"
+    },
+    "home": {
+      "hero": {
+        "title": "Quality Chinese Vehicles, Global Delivery",
+        "subtitle": "Complete one-stop service for global buyers, from vehicle sourcing, inspection, to export documentation, international logistics and after-sales support",
+        "cta": "View All Cars"
+      },
+      "services": {
+        "title": "Premium Services & Complete Solutions",
+        "subtitle": "We provide a complete one-stop service for global buyers, covering vehicle sourcing, inspection, export documentation, international logistics and after-sales support. Whether you are a dealer or importer, we help you significantly reduce time and costs."
+      },
+      "featured": {
+        "title": "Featured Used Vehicles",
+        "viewAll": "View All Inventory",
+        "allUsed": "All Used Cars"
+      },
+      "featuredNew": {
+        "title": "Featured New Vehicles",
+        "viewAll": "View All New Cars"
+      },
+      "featuredSpecial": {
+        "title": "Featured Special Vehicles",
+        "viewAll": "View All Special Vehicles"
+      },
+      "newCars": {
+        "subtitle": "Brand new vehicles, direct from China, competitive wholesale prices."
+      },
+      "specialCars": {
+        "subtitle": "Special-purpose vehicles for construction, rescue, logistics and other professional applications."
+      },
+      "usedCars": {
+        "subtitle": "Inspected quality used vehicles, transparent pricing, full export documentation support."
+      },
+      "stats": {
+        "vehicles": "Vehicles",
+        "countries": "Countries",
+        "brands": "Brands",
+        "dealers": "Dealers"
+      },
+      "howToBuy": {
+        "title": "How to Source",
+        "subtitle": "Key questions answered about importing cars from China"
+      },
+      "whyUs": {
+        "title": "Why Choose Us?",
+        "subtitle": "We provide a comprehensive service system covering sourcing, inspection, export documentation, logistics and after-sales support for global buyers.",
+        "inventory": {
+          "title": "Extensive New & Used Vehicle Selection",
+          "desc": "Large inventory of new and quality used vehicles from trusted sources, customizable to your market demands."
+        },
+        "export": {
+          "title": "Professional Export Team",
+          "desc": "Focused on vehicle export documentation and compliance, ensuring smooth customs clearance and global shipping stability."
+        },
+        "inspection": {
+          "title": "Rigorous Quality Inspection",
+          "desc": "Every used vehicle undergoes detailed inspection with transparent reports, ensuring reliable condition and performance."
+        },
+        "bulk": {
+          "title": "Bulk Sourcing, Customized",
+          "desc": "Whether 5 or 500 units, we handle bulk procurement to your exact specifications, saving time, labor and costs."
+        }
+      },
+      "trust": {
+        "title": "Trusted by 5,000+ Dealers",
+        "rating": "4.9/5 Average Rating"
+      },
+      "cta": {
+        "title": "Start Sourcing Now",
+        "desc": "Access a vast selection of quality vehicles and build a stable supply chain.",
+        "button": "Inquire Now"
+      }
+    },
+    "car": {
+      "year": "Year",
+      "mileage": "Mileage",
+      "fuel": "Fuel Type",
+      "transmission": "Transmission",
+      "engine": "Engine",
+      "color": "Color",
+      "inquiry": "Place Order",
+      "interested": "Interested",
+      "whatsapp": "WhatsApp",
+      "similar": "Similar Vehicles",
+      "specs": "Specifications",
+      "summary": "Summary",
+      "overview": "Overview",
+      "configParams": "Configuration",
+      "gallery": "Gallery",
+      "description": "Description",
+      "notFound": "Vehicle not found",
+      "quickInquiry": "Quick Inquiry",
+      "sendInquiry": "Send Inquiry",
+      "close": "Close",
+      "featured": "Featured",
+      "new": "New",
+      "used": "Used",
+      "special": "Special Vehicle",
+      "allBrands": "All Brands",
+      "allTypes": "All Types",
+      "allFuelTypes": "All Fuel Types",
+      "allTransmissions": "All Transmissions",
+      "allYears": "All Years",
+      "allMileage": "Any Mileage",
+      "sortBestMatch": "Best Match",
+      "sortNewest": "Newest",
+      "sortPriceLow": "Price ↑",
+      "sortPriceHigh": "Price ↓",
+      "sortLowMileage": "Low Mileage",
+      "noCarsFound": "No vehicles found matching your criteria.",
+      "searchPlaceholder": "Search brand, model...",
+      "search": "Search",
+      "filter": "Filter",
+      "showingResults": "Showing {from}-{to} of {total} vehicles",
+      "location": "Location",
+      "registrationDate": "Registration Date",
+      "steering": "Steering",
+      "leftHandDrive": "Left Hand Drive",
+      "rightHandDrive": "Right Hand Drive",
+      "driveType": "Drive Type",
+      "exteriorColor": "Exterior Color",
+      "interiorColor": "Interior Color",
+      "displacement": "Displacement",
+      "vehicleId": "Vehicle ID",
+      "vin": "VIN",
+      "bodyType": "Body Type",
+      "allPhotos": "All Photos",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "inquiryTitle": "Interested in this vehicle?",
+      "inquiryDesc": "Leave your contact details and we'll get back to you within 24 hours.",
+      "inquiryContent": "Inquiry Content",
+      "yourEmail": "Your Email",
+      "yourPhone": "Your Phone",
+      "yourName": "Your Name",
+      "yourWechat": "WeChat",
+      "yourWhatsapp": "WhatsApp",
+      "moreInfo": "More Information",
+      "selectCountry": "Select Country",
+      "companyName": "Company Name",
+      "budgetUsd": "Budget (USD)",
+      "expectedDelivery": "Expected Delivery Date",
+      "sendInquiryBtn": "Send Inquiry",
+      "privacyNote": "View our privacy policy for details",
+      "price": "EXW Price",
+      "addToCart": "Add to Cart",
+      "favorite": "Favorite",
+      "share": "Share",
+      "copyLink": "Copy Link",
+      "linkCopied": "Link copied",
+      "productionDate": "Production Date",
+      "modelSeries": "Model Series",
+      "modelVariant": "Model Variant",
+      "highlights": "Highlights",
+      "inquiryContentPlaceholder": "What would you like to know about this vehicle?",
+      "prevPage": "Previous",
+      "nextPage": "Next",
+      "bodyTypes": {
+        "sedan": "Sedan",
+        "suv": "SUV",
+        "truck": "Truck",
+        "van": "Van",
+        "mpv": "MPV",
+        "coupe": "Coupe",
+        "wagon": "Wagon",
+        "hatchback": "Hatchback",
+        "convertible": "Convertible",
+        "bus": "Bus"
+      },
+      "fuelTypes": {
+        "gasoline": "Gasoline",
+        "diesel": "Diesel",
+        "hybrid": "Hybrid",
+        "electric": "Electric"
+      }
+    },
+    "inquiry": {
+      "subtitle": "Fill out the form below and we'll get back to you within 24 hours.",
+      "inquiryContent": "Inquiry Content",
+      "yourEmail": "Your Email",
+      "yourPhone": "Your Phone",
+      "yourName": "Your Name",
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "country": "Country",
+      "companyName": "Company Name",
+      "budget": "Budget (USD)",
+      "deliveryDate": "Expected Delivery Date",
+      "vehicle": "Interested Vehicle",
+      "message": "Message",
+      "inquiryContentPlaceholder": "Describe your inquiry...",
+      "emailPlaceholder": "your{'@'}email.com",
+      "phonePlaceholder": "Optional",
+      "namePlaceholder": "Optional",
+      "wechatPlaceholder": "Optional",
+      "whatsappPlaceholder": "Optional",
+      "countryPlaceholder": "Select country",
+      "companyNamePlaceholder": "Optional",
+      "budgetPlaceholder": "Budget amount (USD)",
+      "deliveryDatePlaceholder": "Select date",
+      "vehiclePlaceholder": "e.g., 2024 Toyota Camry, Lexus LX600",
+      "messagePlaceholder": "Tell us more about your requirements...",
+      "quickContact": "Quick Contact",
+      "businessHours": "Business Hours",
+      "weekdays": "Monday - Friday: 9:00 - 18:00 (GMT+8)",
+      "saturday": "Saturday: 9:00 - 12:00 (GMT+8)",
+      "sunday": "Sunday: Closed",
+      "whatsappNote": "* WhatsApp messages are replied 24/7",
+      "sendInquiry": "Send Inquiry",
+      "privacyNote": "View our privacy policy for details"
+    },
+    "about": {
+      "partnerTitle": "Your Trusted Partner in Global Auto Trade",
+      "desc1": "With over 10 years of experience in vehicle export, we have established ourselves as a leading supplier of quality vehicles to customers worldwide. Our commitment to excellence, transparency, and customer satisfaction has earned us the trust of over 5,000 clients across more than 50 countries.",
+      "desc2": "From new energy sedans to rugged SUVs, from reliable Chinese brands to premium international models, we source and deliver the finest vehicles at competitive prices. Our professional team handles every step of the process, ensuring a smooth and hassle-free experience.",
+      "galleryTitle": "Our Gallery",
+      "recordTitle": "Partnerships & Records",
+      "statsYears": "Years Experience",
+      "statsCountries": "Countries Served",
+      "statsCustomers": "Happy Customers",
+      "statsCars": "Cars Exported",
+      "valuesTitle": "Our Core Values",
+      "newsTitle": "Company News",
+      "readMore": "Read more",
+      "qualityTitle": "Quality First",
+      "qualityDesc": "Every vehicle undergoes rigorous inspection before being offered to our customers.",
+      "efficiencyTitle": "Efficiency",
+      "efficiencyDesc": "We value your time and strive to deliver vehicles quickly and efficiently.",
+      "customerTitle": "Customer Focus",
+      "customerDesc": "Your satisfaction is our priority. We're here to support you every step of the way."
+    },
+    "process": {
+      "subtitle": "From selection to delivery, we handle every step to ensure a smooth and transparent experience.",
+      "step1Title": "Search",
+      "step1Desc": "Browse our extensive inventory of quality vehicles.",
+      "step2Title": "Inquiry",
+      "step2Desc": "Submit an inquiry to confirm stock and pricing details.",
+      "step3Title": "Negotiate & Confirm",
+      "step3Desc": "Discuss price and terms, confirm your final order.",
+      "step4Title": "Payment",
+      "step4Desc": "Complete secure payment and receive contract documentation.",
+      "step5Title": "Shipping",
+      "step5Desc": "Export customs clearance and international logistics.",
+      "step6Title": "Receive Vehicle",
+      "step6Desc": "Clear customs at destination port and take delivery.",
+      "ctaText": "Ready to start? Contact us today for a free quote."
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Find answers to common questions about purchasing, shipping, and quality assurance",
+      "noResults": "No questions found",
+      "category": {
+        "all": "All",
+        "quality": "Quality Inspection",
+        "documents": "Documents",
+        "payment": "Payment",
+        "pricing": "Pricing",
+        "shipping": "Shipping & Logistics",
+        "process": "Purchase Process"
+      },
+      "items": {
+        "q1": {
+          "question": "How do you ensure vehicle quality?",
+          "answer": "Every vehicle undergoes a rigorous inspection process before export, including exterior examination, mechanical performance testing, chassis inspection, and interior assessment. We provide detailed inspection reports to ensure transparent vehicle condition."
+        },
+        "q2": {
+          "question": "Can you provide third-party inspection reports?",
+          "answer": "Yes, we support cooperation with third-party inspection agencies such as SGS, TÜV, etc. If third-party inspection is required, please specify when placing your order. Related costs will be borne by the buyer."
+        },
+        "q3": {
+          "question": "How is the quality of used cars guaranteed?",
+          "answer": "Our used cars are comprehensively inspected and serviced by professional technicians. Key components such as engines, transmissions, and suspension systems undergo strict testing. We provide a quality guarantee period to ensure the vehicles you receive meet standards."
+        },
+        "q4": {
+          "question": "What is the Notify Party?",
+          "answer": "The Notify Party is the party on the bill of lading who will be notified when the cargo arrives at the destination port. This is usually the buyer or their designated freight forwarder/customs broker."
+        },
+        "q5": {
+          "question": "What is the Consignee?",
+          "answer": "The Consignee is the party designated on the bill of lading to receive the goods, typically the importer or buyer. The consignee is responsible for customs clearance at the destination port and picking up the cargo."
+        },
+        "q6": {
+          "question": "Why do I need to provide the recipient's full name and address?",
+          "answer": "International couriers like DHL require complete recipient information for customs clearance and delivery. This is a compliance requirement for international shipping to ensure documents are accurately delivered."
+        },
+        "q7": {
+          "question": "Why do I need to enter my full name and address in the DHL delivery address?",
+          "answer": "DHL requires accurate recipient information to complete customs clearance and delivery. Even if you choose self-pickup, complete information is needed for document processing."
+        },
+        "q8": {
+          "question": "What is the DHL delivery address?",
+          "answer": "The specific DHL delivery address will be provided after order confirmation. You can also choose self-pickup at the destination port or designate another delivery address."
+        },
+        "q9": {
+          "question": "What information is needed to book a shipping vessel for my vehicle?",
+          "answer": "We need the following information: vehicle brand, model, year, VIN, dimensions (length, width, height), weight, loading port, and destination port. This information is used to calculate shipping costs and arrange space."
+        },
+        "q10": {
+          "question": "How long does it take for the vessel to reach my port?",
+          "answer": "Transit time depends on the origin and destination ports. Generally: Southeast Asia 7-15 days, Middle East 20-30 days, Africa 30-45 days, South America 35-50 days, Europe 25-40 days. Specific times are confirmed at booking."
+        },
+        "q11": {
+          "question": "Can I track the vessel?",
+          "answer": "Yes, once the cargo is loaded, we will provide the bill of lading number and shipping company name. You can track the vessel's location and estimated arrival time in real-time through the shipping company's website or third-party vessel tracking sites."
+        },
+        "q12": {
+          "question": "How to start purchasing vehicles from UCC?",
+          "answer": "The purchase process is simple: 1) Browse our vehicle inventory and select your desired vehicle; 2) Submit an inquiry or place an order; 3) Our sales team will confirm vehicle condition and price with you; 4) Sign the contract and arrange payment; 5) We handle export procedures and shipping; 6) You pick up the vehicle at the destination port."
+        },
+        "q13": {
+          "question": "How to choose the right car shipping company?",
+          "answer": "We work with multiple reputable international shipping companies, including COSCO, MSK, CMA, etc. Our logistics team will recommend the optimal shipping solution based on your destination port, budget, and time requirements."
+        },
+        "q14": {
+          "question": "What should I pay attention to during the car buying process?",
+          "answer": "Please note the following: 1) Confirm the vehicle meets your country's import standards; 2) Understand the destination port's customs requirements and taxes; 3) Confirm payment method and timeline; 4) Keep all transaction documents and correspondence; 5) Contact our customer service team if you have any questions."
+        },
+        "q15": {
+          "question": "How to ensure my car is safe to drive?",
+          "answer": "All vehicles we export undergo strict safety inspections, including braking system, steering system, lighting system, tires, and other critical safety components. We recommend having the vehicle inspected and certified according to local regulations after receiving it."
+        },
+        "q16": {
+          "question": "How to make payment?",
+          "answer": "We accept bank wire transfer (T/T), letter of credit (L/C), and other payment methods. The most common is T/T, which transfers funds directly to our corporate account through the bank. Specific payment information will be provided after order confirmation."
+        },
+        "q17": {
+          "question": "What currencies do you accept?",
+          "answer": "We primarily accept US Dollar (USD) for settlement. Depending on the situation, we can also accept Euro (EUR), Chinese Yuan (CNY), and other currencies. Please confirm with us before placing your order."
+        },
+        "q18": {
+          "question": "When is the payment deadline?",
+          "answer": "Payment is typically required within 48 hours after order confirmation. If you need an extension due to special circumstances, please communicate with the sales team in advance, and we will try to accommodate."
+        },
+        "q19": {
+          "question": "Can I pay in installments?",
+          "answer": "For large orders, we can negotiate installment payment plans. Typically, a 30%-50% deposit is required, with the balance paid before shipment. Please discuss specific plans with the sales team."
+        },
+        "q20": {
+          "question": "What is a T/T copy? Where can I get it?",
+          "answer": "A T/T copy is the receipt issued by the bank after processing the transfer, proving the funds have been remitted. You can request it from the bank after making the transfer, or download it from your online banking system. Please send the copy to us so we can confirm receipt and arrange subsequent matters."
+        },
+        "q21": {
+          "question": "How long does it take for my bank wire transfer to reach your account?",
+          "answer": "International wire transfers typically take 2-5 business days to arrive, depending on the processing speed of the remitting and receiving banks. We recommend keeping the T/T copy after payment so we can confirm promptly."
+        },
+        "q22": {
+          "question": "Will you still hold the product for me after 48 hours?",
+          "answer": "Due to rapid inventory changes, we typically only hold vehicles for orders that have been paid or contracted. If payment is not completed within 48 hours, the vehicle may be purchased by other buyers. If you need to extend the holding time, please contact us."
+        },
+        "q23": {
+          "question": "What happens if I cannot pay before the deadline?",
+          "answer": "If you cannot make payment on time, please contact us as soon as possible. We can negotiate to extend the payment deadline or cancel the order. Failure to communicate promptly may result in the order being cancelled and the vehicle being released to other buyers."
+        }
+      }
+    },
+    "parts": {
+      "title": "Auto Parts",
+      "subtitle": "High-quality original and aftermarket auto parts, direct from China.",
+      "allCategories": "All Categories",
+      "searchPlaceholder": "Search part name, OEM number...",
+      "sortNewest": "Newest",
+      "sortPriceLow": "Price ↑",
+      "sortPriceHigh": "Price ↓",
+      "noPartsFound": "No parts found matching your criteria.",
+      "showingResults": "Showing {from}-{to} of {total} parts",
+      "oemNumber": "OEM Number",
+      "category": "Category",
+      "compatibleBrands": "Compatible Brands",
+      "stock": "In Stock",
+      "minOrder": "Min. Order",
+      "condition": "Condition",
+      "new": "New",
+      "used": "Used",
+      "refurbished": "Refurbished",
+      "weight": "Weight",
+      "material": "Material",
+      "description": "Description",
+      "featured": "Featured",
+      "featuredTitle": "Featured Parts",
+      "inStock": "In Stock",
+      "outOfStock": "Out of Stock",
+      "price": "Price",
+      "notFound": "Part not found",
+      "categories": {
+        "engine": "Engine Parts",
+        "body": "Body Parts",
+        "electrical": "Electrical Parts",
+        "brake": "Brake System",
+        "suspension": "Suspension & Steering",
+        "transmission": "Transmission Parts",
+        "cooling": "Cooling System",
+        "exhaust": "Exhaust System",
+        "interior": "Interior Parts",
+        "lighting": "Lighting",
+        "wheel": "Wheels & Tires",
+        "filter": "Filters",
+        "ac": "AC Parts"
+      }
+    },
+    "common": {
+      "loading": "Loading...",
+      "contact": "Contact Us",
+      "send": "Send",
+      "sending": "Sending...",
+      "back": "Back",
+      "success": "Thank you! We will contact you soon.",
+      "scanWechat": "Scan to add WeChat",
+      "wechatQR": "WeChat QR Code",
+      "allRightsReserved": "All rights reserved",
+      "termsOfService": "Terms of Service",
+      "privacyPolicy": "Privacy Policy",
+      "cookiePolicy": "Cookie Policy"
+    }
+  },
+  "zh": {
+    "nav": {
+      "home": "首页",
+      "cars": "车源",
+      "allCars": "全部车源",
+      "usedCars": "二手车",
+      "newCars": "新车",
+      "specialCars": "特种车",
+      "about": "关于我们",
+      "process": "如何采购",
+      "inquiry": "询价",
+      "news": "新闻",
+      "blog": "博客",
+      "faq": "常见问题",
+      "parts": "配件"
+    },
+    "home": {
+      "hero": {
+        "title": "中国优质车辆，全球配送",
+        "subtitle": "为全球买家提供完整的一站式服务，从车辆采购、检验，到出口单证、国际物流及售后支持一应俱全",
+        "cta": "查看全部车辆"
+      },
+      "services": {
+        "title": "我们提供优质服务与整体解决方案",
+        "subtitle": "为全球买家提供完整的一站式服务，从车辆采购、检验，到出口单证、国际物流及售后支持一应俱全。无论您是经销商还是进口商，我们都能帮助您大幅降低时间和成本。"
+      },
+      "featured": {
+        "title": "精选二手车",
+        "viewAll": "查看全部库存",
+        "allUsed": "全部二手车"
+      },
+      "featuredNew": { "title": "精选新车", "viewAll": "查看全部新车" },
+      "featuredSpecial": { "title": "精选特种车", "viewAll": "查看全部特种车" },
+      "newCars": { "subtitle": "全新车辆，中国直供，具有竞争力的批发价格。" },
+      "specialCars": {
+        "subtitle": "工程、救援、物流等专业用途特种车辆，中国直供。"
+      },
+      "usedCars": {
+        "subtitle": "经过检测的优质二手车辆，透明定价，提供完整出口单证支持。"
+      },
+      "stats": {
+        "vehicles": "车辆",
+        "countries": "国家",
+        "brands": "品牌",
+        "dealers": "经销商"
+      },
+      "howToBuy": {
+        "title": "如何采购",
+        "subtitle": "关于如何从中国进口汽车的关键问题解答"
+      },
+      "whyUs": {
+        "title": "为什么选择我们？",
+        "subtitle": "我们为全球买家提供覆盖采购、检测、出口单证、物流和售后的完整服务体系。无论您是经销商还是进口商，我们都能帮助您显著提升效率、降低整体成本。",
+        "inventory": {
+          "title": "丰富的新车与二手车选择",
+          "desc": "同时拥有大量新车与优质二手车资源，均来自可信渠道，并可根据您所在市场需求灵活定制。"
+        },
+        "export": {
+          "title": "专业的出口流程团队",
+          "desc": "专注车辆出口单证与合规操作，保障通关顺畅和全球发运的稳定性。"
+        },
+        "inspection": {
+          "title": "严格的质量检测报告",
+          "desc": "每一台二手车都经过详细检测，并附有透明报告，确保车况与性能可靠。"
+        },
+        "bulk": {
+          "title": "批量采购，按需定制",
+          "desc": "无论5台还是500台，我们都能根据您的具体配置需求进行批量采购，帮您节省时间、人力与采购成本。"
+        }
+      },
+      "trust": {
+        "title": "超过 5,000 家经销商的信赖之选",
+        "rating": "4.9/5 平均评分"
+      },
+      "cta": {
+        "title": "立即开始采购",
+        "desc": "获取海量优质车源，快速建立稳定供货通道。",
+        "button": "立即咨询车辆"
+      }
+    },
+    "car": {
+      "year": "年份",
+      "mileage": "里程",
+      "fuel": "燃料类型",
+      "transmission": "变速箱",
+      "engine": "发动机",
+      "color": "颜色",
+      "inquiry": "下意向单",
+      "interested": "感兴趣",
+      "whatsapp": "WhatsApp",
+      "similar": "相似车辆",
+      "specs": "规格参数",
+      "summary": "Summary",
+      "overview": "概览",
+      "configParams": "配置参数",
+      "gallery": "车辆图库",
+      "description": "车辆描述",
+      "notFound": "未找到车辆",
+      "quickInquiry": "快速询价",
+      "sendInquiry": "发送询价",
+      "close": "关闭",
+      "featured": "精选",
+      "new": "新车",
+      "used": "二手车",
+      "special": "特种车",
+      "allBrands": "所有品牌",
+      "allTypes": "所有类型",
+      "allFuelTypes": "全部燃料",
+      "allTransmissions": "全部变速箱",
+      "allYears": "全部年份",
+      "allMileage": "里程不限",
+      "sortBestMatch": "最佳匹配",
+      "sortNewest": "最新",
+      "sortPriceLow": "价格 ↑",
+      "sortPriceHigh": "价格 ↓",
+      "sortLowMileage": "低里程",
+      "noCarsFound": "未找到符合条件的车辆。",
+      "searchPlaceholder": "搜索品牌、车型...",
+      "search": "搜索",
+      "filter": "筛选",
+      "showingResults": "显示 {from}-{to} 共 {total} 辆车",
+      "location": "所在地",
+      "registrationDate": "上牌日期",
+      "steering": "方向盘位置",
+      "leftHandDrive": "左舵",
+      "rightHandDrive": "右舵",
+      "driveType": "驱动方式",
+      "exteriorColor": "外观颜色",
+      "interiorColor": "内饰颜色",
+      "displacement": "排量",
+      "vehicleId": "车辆编号",
+      "vin": "车架号",
+      "bodyType": "车身类型",
+      "allPhotos": "全部图片",
+      "exterior": "外观",
+      "interior": "内饰",
+      "inquiryTitle": "对这辆车感兴趣？",
+      "inquiryDesc": "留下您的联系方式，我们将在24小时内回复您。",
+      "inquiryContent": "询盘内容",
+      "yourEmail": "您的邮箱",
+      "yourPhone": "您的电话",
+      "yourName": "您的姓名",
+      "yourWechat": "微信",
+      "yourWhatsapp": "WhatsApp",
+      "moreInfo": "更多信息",
+      "selectCountry": "请选择国家",
+      "companyName": "公司名称",
+      "budgetUsd": "预算（美元）",
+      "expectedDelivery": "期望交付日期",
+      "sendInquiryBtn": "发送询价",
+      "privacyNote": "查看我们的隐私政策了解详情",
+      "price": "EXW价格",
+      "addToCart": "加入购物车",
+      "favorite": "收藏",
+      "share": "分享",
+      "copyLink": "复制链接",
+      "linkCopied": "链接已复制",
+      "productionDate": "出厂日期",
+      "modelSeries": "车系",
+      "modelVariant": "车型",
+      "highlights": "亮点",
+      "inquiryContentPlaceholder": "您想了解这辆车的什么信息？",
+      "prevPage": "上一页",
+      "nextPage": "下一页",
+      "bodyTypes": {
+        "sedan": "轿车",
+        "suv": "SUV",
+        "truck": "皮卡",
+        "van": "面包车",
+        "mpv": "MPV",
+        "coupe": "跑车",
+        "wagon": "旅行车",
+        "hatchback": "两厢车",
+        "convertible": "敞篷车",
+        "bus": "小巴"
+      },
+      "fuelTypes": {
+        "gasoline": "汽油",
+        "diesel": "柴油",
+        "hybrid": "混合动力",
+        "electric": "纯电动"
+      }
+    },
+    "inquiry": {
+      "subtitle": "填写以下表单，我们将在24小时内回复您。",
+      "inquiryContent": "询盘内容",
+      "yourEmail": "您的邮箱",
+      "yourPhone": "您的电话",
+      "yourName": "您的姓名",
+      "wechat": "微信",
+      "whatsapp": "WhatsApp",
+      "country": "国家",
+      "companyName": "公司名称",
+      "budget": "预算（美元）",
+      "deliveryDate": "期望交付日期",
+      "vehicle": "感兴趣的车辆",
+      "message": "留言",
+      "inquiryContentPlaceholder": "请描述您的询盘内容...",
+      "emailPlaceholder": "your{'@'}email.com",
+      "phonePlaceholder": "选填",
+      "namePlaceholder": "选填",
+      "wechatPlaceholder": "选填",
+      "whatsappPlaceholder": "选填",
+      "countryPlaceholder": "请选择国家",
+      "companyNamePlaceholder": "选填",
+      "budgetPlaceholder": "预算金额（美元）",
+      "deliveryDatePlaceholder": "选择日期",
+      "vehiclePlaceholder": "例如：2024 丰田凯美瑞、雷克萨斯LX600",
+      "messagePlaceholder": "请描述您的需求...",
+      "quickContact": "快速联系",
+      "businessHours": "营业时间",
+      "weekdays": "周一至周五：9:00 - 18:00 (GMT+8)",
+      "saturday": "周六：9:00 - 12:00 (GMT+8)",
+      "sunday": "周日：休息",
+      "whatsappNote": "* WhatsApp消息全天候回复",
+      "sendInquiry": "发送询价",
+      "privacyNote": "查看我们的隐私政策了解详情"
+    },
+    "about": {
+      "partnerTitle": "您值得信赖的全球汽车贸易伙伴",
+      "desc1": "凭借超过10年的车辆出口经验，我们已成为全球客户优质车辆的领先供应商。我们对卓越、透明和客户满意度的承诺赢得了50多个国家5000多名客户的信任。",
+      "desc2": "从新能源轿车到硬派SUV，从可靠的中国品牌到高端国际车型，我们以有竞争力的价格采购和交付最优质的车辆。我们的专业团队处理每一个步骤，确保客户获得顺畅无忧的体验。",
+      "galleryTitle": "公司展示",
+      "recordTitle": "合作记录",
+      "statsYears": "年经验",
+      "statsCountries": "个国家",
+      "statsCustomers": "位客户",
+      "statsCars": "辆出口",
+      "valuesTitle": "核心价值观",
+      "newsTitle": "公司动态",
+      "readMore": "阅读全文",
+      "qualityTitle": "品质第一",
+      "qualityDesc": "每辆车在提供给客户之前都经过严格检测。",
+      "efficiencyTitle": "高效服务",
+      "efficiencyDesc": "我们珍惜您的时间，致力于快速高效地交付车辆。",
+      "customerTitle": "客户至上",
+      "customerDesc": "您的满意是我们的首要任务。我们全程为您提供支持。"
+    },
+    "process": {
+      "subtitle": "从选车到交付，我们处理每一个步骤，确保顺畅透明的体验。",
+      "step1Title": "搜索",
+      "step1Desc": "在平台浏览海量优质车源。",
+      "step2Title": "询价",
+      "step2Desc": "提交询价，确认库存与报价详情。",
+      "step3Title": "议价与确认",
+      "step3Desc": "沟通价格条款，确认最终订单。",
+      "step4Title": "付款",
+      "step4Desc": "完成安全付款，获取合同凭证。",
+      "step5Title": "发运",
+      "step5Desc": "办理出口报关及国际物流运输。",
+      "step6Title": "收车",
+      "step6Desc": "目的港清关提车，轻松交付。",
+      "ctaText": "准备开始？立即联系我们获取免费报价。"
+    },
+    "faq": {
+      "title": "常见问题",
+      "subtitle": "查找关于购买、运输和质量保证的常见问题答案",
+      "noResults": "暂无相关问题",
+      "category": {
+        "all": "全部",
+        "quality": "质量检测",
+        "documents": "文档证件",
+        "payment": "支付",
+        "pricing": "定价",
+        "shipping": "运输物流",
+        "process": "购买流程"
+      },
+      "items": {
+        "q1": {
+          "question": "你们如何保证车辆质量？",
+          "answer": "每辆车在出口前都经过严格的检测流程，包括外观检查、机械性能测试、底盘检查和内饰评估。我们提供详细的检测报告，确保车辆状况透明。"
+        },
+        "q2": {
+          "question": "可以提供第三方检测报告吗？",
+          "answer": "是的，我们支持与第三方检测机构合作，如SGS、TÜV等。如需第三方检测，请在下单时注明，相关费用由买家承担。"
+        },
+        "q3": {
+          "question": "二手车的质量如何保证？",
+          "answer": "我们的二手车均经过专业技师全面检测和整备，关键部件如发动机、变速箱、悬挂系统等都经过严格测试。我们提供质量保证期，确保您收到的车辆符合标准。"
+        },
+        "q4": {
+          "question": "什么是通知方？",
+          "answer": "通知方（Notify Party）是提单上的一方，在货物到达目的港时会被通知。通常是买方或其指定的货代/清关代理。"
+        },
+        "q5": {
+          "question": "收货人是什么？",
+          "answer": "收货人（Consignee）是提单上指定的接收货物的一方，通常是进口商或买方。收货人负责在目的港办理清关手续并提取货物。"
+        },
+        "q6": {
+          "question": "为什么需要提供收件人的全名和地址？",
+          "answer": "DHL等国际快递要求提供完整的收件人信息用于清关和派送。这是国际运输的合规要求，确保文件能准确送达。"
+        },
+        "q7": {
+          "question": "为什么我需要在DHL送货地址中输入我的全名和地址？",
+          "answer": "DHL需要准确的收件人信息来完成清关和派送。即使您选择自提，也需要提供完整信息用于文件处理。"
+        },
+        "q8": {
+          "question": "DHL的收货地址是什么？",
+          "answer": "具体DHL收货地址会在订单确认后提供。您也可以选择在目的港自提或指定其他收货地址。"
+        },
+        "q9": {
+          "question": "为我的车辆预订运输船只需要什么信息？",
+          "answer": "我们需要以下信息：车辆的品牌、型号、年份、VIN码、尺寸（长宽高）、重量、装货港和目的港。这些信息用于计算运费和安排舱位。"
+        },
+        "q10": {
+          "question": "船只需要多长时间才能到达我的港口？",
+          "answer": "运输时间取决于起运港和目的港。一般来说：东南亚约7-15天，中东约20-30天，非洲约30-45天，南美约35-50天，欧洲约25-40天。具体时间在预订时确认。"
+        },
+        "q11": {
+          "question": "我可以追踪船只吗？",
+          "answer": "是的，一旦货物装船，我们会提供提单号和船公司名称，您可以通过船公司官网或第三方船舶追踪网站实时查看船舶位置和预计到达时间。"
+        },
+        "q12": {
+          "question": "如何开始从UCC购买车辆？",
+          "answer": "购买流程很简单：1) 浏览我们的车辆库存，选择心仪的车辆；2) 提交询价或下意向单；3) 我们的销售团队会与您确认车辆状况和价格；4) 签订合同并安排付款；5) 我们安排出口手续和运输；6) 您在目的港提车。"
+        },
+        "q13": {
+          "question": "如何选择合适的汽车运输公司？",
+          "answer": "我们与多家信誉良好的国际航运公司合作，包括COSCO、MSK、CMA等。我们的物流团队会根据您的目的港、预算和时间要求，为您推荐最优的运输方案。"
+        },
+        "q14": {
+          "question": "购车过程中需要注意哪些事项？",
+          "answer": "请注意以下几点：1) 确认车辆符合您国家的进口标准；2) 了解目的港的清关要求和税费；3) 确认付款方式和时间节点；4) 保留所有交易文件和通信记录；5) 如有疑问，随时联系我们的客服团队。"
+        },
+        "q15": {
+          "question": "如何确保我的汽车在行驶时是安全的？",
+          "answer": "我们出口的所有车辆都经过严格的安全检测，包括制动系统、转向系统、灯光系统、轮胎等关键安全部件。我们建议您在收到车辆后，根据当地法规进行必要的检查和认证。"
+        },
+        "q16": {
+          "question": "如何付款？",
+          "answer": "我们接受银行电汇（T/T）、信用证（L/C）等付款方式。最常用的是T/T，即通过银行将款项直接转入我们的对公账户。具体付款信息会在订单确认后提供。"
+        },
+        "q17": {
+          "question": "我们接受哪些货币？",
+          "answer": "我们主要接受美元（USD）结算。根据具体情况，也可以接受欧元（EUR）、人民币（CNY）等货币。请在下单前与我们确认。"
+        },
+        "q18": {
+          "question": "付款截止日期是什么时候？",
+          "answer": "通常在订单确认后48小时内需要完成付款。如特殊情况需要延期，请提前与销售团队沟通，我们会尽量协调。"
+        },
+        "q19": {
+          "question": "我可以分期付款吗？",
+          "answer": "对于大额订单，我们可以协商分期付款方案。通常需要支付30%-50%的定金，余款在发货前付清。具体方案请与销售团队协商。"
+        },
+        "q20": {
+          "question": "什么是电汇副本？在哪里可以获取？",
+          "answer": "电汇副本（T/T Copy）是银行处理完汇款后出具的凭证，证明款项已汇出。您可以在汇款后向银行索取，或从网银系统下载。请将副本发送给我们，以便我们确认收款并安排后续事宜。"
+        },
+        "q21": {
+          "question": "我的银行电汇需要多长时间才能转入你们的银行账户？",
+          "answer": "国际电汇通常需要2-5个工作日到账，具体取决于汇款银行和收款银行的处理速度。建议您在付款后保留电汇副本，以便我们及时确认。"
+        },
+        "q22": {
+          "question": "48小时后你们还会为我保留该产品吗？",
+          "answer": "由于车辆库存变动较快，我们通常只为已付款或已签订合同的订单保留车辆。如48小时内未完成付款，车辆可能会被其他买家购买。如需延长保留时间，请与我们联系。"
+        },
+        "q23": {
+          "question": "如果我无法在付款期限前付款会怎样？",
+          "answer": "如果您无法按时付款，请尽快与我们联系。我们可以协商延长付款期限或取消订单。未及时沟通可能导致订单被取消，车辆释放给其他买家。"
+        }
+      }
+    },
+    "parts": {
+      "title": "汽车配件",
+      "subtitle": "高品质原厂及售后汽车配件，中国直供，价格优惠。",
+      "allCategories": "全部分类",
+      "searchPlaceholder": "搜索配件名称、OEM编号...",
+      "sortNewest": "最新",
+      "sortPriceLow": "价格 ↑",
+      "sortPriceHigh": "价格 ↓",
+      "noPartsFound": "未找到符合条件的配件。",
+      "showingResults": "显示 {from}-{to} 共 {total} 个配件",
+      "oemNumber": "OEM编号",
+      "category": "分类",
+      "compatibleBrands": "适用品牌",
+      "stock": "库存",
+      "minOrder": "最小起订量",
+      "condition": "成色",
+      "new": "全新",
+      "used": "二手",
+      "refurbished": "翻新",
+      "weight": "重量",
+      "material": "材质",
+      "description": "描述",
+      "featured": "精选",
+      "featuredTitle": "精选配件",
+      "inStock": "有货",
+      "outOfStock": "缺货",
+      "price": "价格",
+      "notFound": "未找到配件",
+      "categories": {
+        "engine": "发动机配件",
+        "body": "车身配件",
+        "electrical": "电气配件",
+        "brake": "刹车系统",
+        "suspension": "悬挂与转向",
+        "transmission": "变速箱配件",
+        "cooling": "冷却系统",
+        "exhaust": "排气系统",
+        "interior": "内饰配件",
+        "lighting": "照明系统",
+        "wheel": "轮毂与轮胎",
+        "filter": "滤清器",
+        "ac": "空调配件"
+      }
+    },
+    "common": {
+      "loading": "加载中...",
+      "contact": "联系我们",
+      "send": "发送",
+      "sending": "发送中...",
+      "back": "返回",
+      "success": "感谢您的询价！我们将尽快联系您。",
+      "scanWechat": "扫码添加微信",
+      "wechatQR": "微信二维码",
+      "allRightsReserved": "保留所有权利",
+      "termsOfService": "服务条款",
+      "privacyPolicy": "隐私政策",
+      "cookiePolicy": "Cookie政策"
+    }
+  },
+  "ru": {
+    "nav": {
+      "home": "Главная",
+      "cars": "Автомобили",
+      "allCars": "Все автомобили",
+      "usedCars": "Б/у автомобили",
+      "newCars": "Новые авто",
+      "specialCars": "Спец. автомобили",
+      "about": "О нас",
+      "process": "Как купить",
+      "inquiry": "Запрос",
+      "news": "Новости",
+      "blog": "Блог",
+      "faq": "Вопросы",
+      "parts": "Запчасти"
+    },
+    "home": {
+      "hero": {
+        "title": "Качественные китайские автомобили, глобальная доставка",
+        "subtitle": "Полный комплекс услуг для глобальных покупателей: от подбора автомобилей, инспекции до экспортной документации и международной логистики",
+        "cta": "Начать закупки"
+      },
+      "services": {
+        "title": "Премиальные услуги и комплексные решения",
+        "subtitle": "Мы предоставляем полный комплекс услуг для глобальных покупателей, от подбора автомобилей до послепродажного обслуживания."
+      },
+      "featured": {
+        "title": "Избранные авто",
+        "viewAll": "Смотреть все",
+        "allUsed": "Все б/у авто"
+      },
+      "featuredNew": {
+        "title": "Избранные новые авто",
+        "viewAll": "Смотреть все новые авто"
+      },
+      "featuredSpecial": {
+        "title": "Избранные спец. автомобили",
+        "viewAll": "Смотреть все спец. автомобили"
+      },
+      "usedCars": {
+        "subtitle": "Проверенные качественные б/у автомобили, прозрачные цены, полная поддержка экспортных документов."
+      },
+      "newCars": {
+        "subtitle": "Совершенно новые автомобили напрямую из Китая, конкурентоспособные оптовые цены."
+      },
+      "specialCars": {
+        "subtitle": "Специальные автомобили для строительства, спасательных работ и логистики, напрямую из Китая."
+      },
+      "stats": {
+        "vehicles": "Автомобили",
+        "countries": "Страны",
+        "brands": "Марки",
+        "dealers": "Дилеры"
+      },
+      "howToBuy": {
+        "title": "Как покупать",
+        "subtitle": "Ответы на ключевые вопросы об импорте авто из Китая"
+      },
+      "whyUs": {
+        "title": "Почему мы?",
+        "subtitle": "Мы предоставляем комплексную систему обслуживания для глобальных покупателей.",
+        "inventory": {
+          "title": "Широкий выбор новых и б/у авто",
+          "desc": "Большой ассортимент новых и качественных б/у автомобилей от проверенных источников."
+        },
+        "export": {
+          "title": "Профессиональная экспортная команда",
+          "desc": "Специализируемся на экспортной документации и обеспечении бесперебойных поставок."
+        },
+        "inspection": {
+          "title": "Строгий контроль качества",
+          "desc": "Каждый б/у автомобиль проходит детальную проверку с прозрачными отчётами."
+        },
+        "bulk": {
+          "title": "Оптовые закупки на заказ",
+          "desc": "От 5 до 500 единиц — мы осуществляем оптовые закупки по вашим спецификациям."
+        }
+      },
+      "trust": {
+        "title": "Нам доверяют 5000+ дилеров",
+        "rating": "4.9/5 Средний рейтинг"
+      },
+      "cta": {
+        "title": "Начните закупки сейчас",
+        "desc": "Доступ к широкому выбору качественных автомобилей.",
+        "button": "Зарегистрироваться"
+      }
+    },
+    "car": {
+      "year": "Год",
+      "mileage": "Пробег",
+      "fuel": "Топливо",
+      "transmission": "КПП",
+      "engine": "Двигатель",
+      "color": "Цвет",
+      "inquiry": "Заказать",
+      "interested": "Интересно",
+      "whatsapp": "WhatsApp",
+      "similar": "Похожие авто",
+      "specs": "Характеристики",
+      "summary": "Обзор",
+      "overview": "Обзор",
+      "configParams": "Конфигурация",
+      "gallery": "Галерея",
+      "description": "Описание",
+      "notFound": "Авто не найдено",
+      "quickInquiry": "Быстрый запрос",
+      "sendInquiry": "Отправить запрос",
+      "close": "Закрыть",
+      "featured": "Избранное",
+      "new": "Новое",
+      "used": "Б/у",
+      "special": "Спец. авто",
+      "allBrands": "Все марки",
+      "allTypes": "Все типы",
+      "allFuelTypes": "Всё топливо",
+      "allTransmissions": "Все КПП",
+      "allYears": "Все годы",
+      "allMileage": "Любой пробег",
+      "sortBestMatch": "Лучшее совпадение",
+      "sortNewest": "Новые",
+      "sortPriceLow": "Цена ↑",
+      "sortPriceHigh": "Цена ↓",
+      "sortLowMileage": "Малый пробег",
+      "noCarsFound": "Авто не найдены.",
+      "searchPlaceholder": "Поиск марки, модели...",
+      "search": "Поиск",
+      "filter": "Фильтр",
+      "showingResults": "Показано {from}-{to} из {total} авто",
+      "location": "Местоположение",
+      "registrationDate": "Дата регистрации",
+      "steering": "Руль",
+      "leftHandDrive": "Левый руль",
+      "rightHandDrive": "Правый руль",
+      "driveType": "Привод",
+      "exteriorColor": "Цвет кузова",
+      "interiorColor": "Цвет салона",
+      "displacement": "Объём",
+      "vehicleId": "ID автомобиля",
+      "vin": "VIN",
+      "bodyType": "Тип кузова",
+      "allPhotos": "Все фото",
+      "exterior": "Экстерьер",
+      "interior": "Интерьер",
+      "inquiryTitle": "Заинтересовал этот автомобиль?",
+      "inquiryDesc": "Оставьте контакты, мы ответим в течение 24 часов.",
+      "inquiryContent": "Содержание запроса",
+      "yourEmail": "Ваш email",
+      "yourPhone": "Ваш телефон",
+      "yourName": "Ваше имя",
+      "yourWechat": "WeChat",
+      "yourWhatsapp": "WhatsApp",
+      "moreInfo": "Доп. информация",
+      "selectCountry": "Выберите страну",
+      "companyName": "Компания",
+      "budgetUsd": "Бюджет (USD)",
+      "expectedDelivery": "Ожидаемая дата доставки",
+      "sendInquiryBtn": "Отправить запрос",
+      "privacyNote": "Политика конфиденциальности",
+      "price": "Цена",
+      "addToCart": "В корзину",
+      "favorite": "Избранное",
+      "share": "Поделиться",
+      "copyLink": "Копировать ссылку",
+      "linkCopied": "Ссылка скопирована",
+      "productionDate": "Дата производства",
+      "modelSeries": "Серия модели",
+      "modelVariant": "Вариант модели",
+      "highlights": "Особенности",
+      "inquiryContentPlaceholder": "Что вы хотите узнать об этом авто?",
+      "prevPage": "Назад",
+      "nextPage": "Далее",
+      "bodyTypes": {
+        "sedan": "Седан",
+        "suv": "Внедорожник",
+        "truck": "Пикап",
+        "van": "Фургон",
+        "mpv": "Минивэн",
+        "coupe": "Купе",
+        "wagon": "Универсал",
+        "hatchback": "Хэтчбек",
+        "convertible": "Кабриолет",
+        "bus": "Микроавтобус"
+      },
+      "fuelTypes": {
+        "gasoline": "Бензин",
+        "diesel": "Дизель",
+        "hybrid": "Гибрид",
+        "electric": "Электро"
+      }
+    },
+    "inquiry": {
+      "subtitle": "Заполните форму, мы свяжемся с вами в течение 24 часов.",
+      "inquiryContent": "Содержание запроса",
+      "yourEmail": "Ваш email",
+      "yourPhone": "Ваш телефон",
+      "yourName": "Ваше имя",
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "country": "Страна",
+      "companyName": "Компания",
+      "budget": "Бюджет (USD)",
+      "deliveryDate": "Ожидаемая дата доставки",
+      "vehicle": "Интересующий авто",
+      "message": "Сообщение",
+      "inquiryContentPlaceholder": "Опишите ваш запрос...",
+      "emailPlaceholder": "your{'@'}email.com",
+      "phonePlaceholder": "Необязательно",
+      "namePlaceholder": "Необязательно",
+      "wechatPlaceholder": "Необязательно",
+      "whatsappPlaceholder": "Необязательно",
+      "countryPlaceholder": "Выберите страну",
+      "companyNamePlaceholder": "Необязательно",
+      "budgetPlaceholder": "Сумма бюджета (USD)",
+      "deliveryDatePlaceholder": "Выберите дату",
+      "vehiclePlaceholder": "Например, 2024 Toyota Camry",
+      "messagePlaceholder": "Расскажите о ваших требованиях...",
+      "quickContact": "Быстрый контакт",
+      "businessHours": "Часы работы",
+      "weekdays": "Пн - Пт: 9:00 - 18:00 (GMT+8)",
+      "saturday": "Сб: 9:00 - 12:00 (GMT+8)",
+      "sunday": "Вс: Выходной",
+      "whatsappNote": "* WhatsApp отвечаем 24/7",
+      "sendInquiry": "Отправить запрос",
+      "privacyNote": "Политика конфиденциальности"
+    },
+    "about": {
+      "partnerTitle": "Ваш надежный партнер в мировой торговле авто",
+      "desc1": "Более 10 лет опыта в экспорте автомобилей. Мы стали ведущим поставщиком качественных автомобилей для клиентов по всему миру.",
+      "desc2": "От новых энергетических седанов до внедорожников — мы поставляем лучшие автомобили по конкурентным ценам.",
+      "galleryTitle": "Галерея",
+      "recordTitle": "Партнерство и записи",
+      "statsYears": "Лет опыта",
+      "statsCountries": "Стран",
+      "statsCustomers": "Клиентов",
+      "statsCars": "Авто экспортировано",
+      "valuesTitle": "Наши ценности",
+      "newsTitle": "Новости компании",
+      "readMore": "Читать далее",
+      "qualityTitle": "Качество",
+      "qualityDesc": "Каждый автомобиль проходит тщательную проверку.",
+      "efficiencyTitle": "Эффективность",
+      "efficiencyDesc": "Мы ценим ваше время и стремимся к быстрой доставке.",
+      "customerTitle": "Клиент в приоритете",
+      "customerDesc": "Ваше удовлетворение — наш приоритет."
+    },
+    "process": {
+      "subtitle": "От выбора до доставки — мы контролируем каждый этап.",
+      "step1Title": "Поиск",
+      "step1Desc": "Просмотрите наш обширный каталог качественных авто.",
+      "step2Title": "Запрос",
+      "step2Desc": "Отправьте запрос для подтверждения наличия и цен.",
+      "step3Title": "Переговоры и подтверждение",
+      "step3Desc": "Обсудите цену и условия, подтвердите заказ.",
+      "step4Title": "Оплата",
+      "step4Desc": "Завершите безопасную оплату и получите договор.",
+      "step5Title": "Доставка",
+      "step5Desc": "Экспортная таможня и международная логистика.",
+      "step6Title": "Получение",
+      "step6Desc": "Получите авто в порту назначения.",
+      "ctaText": "Готовы начать? Свяжитесь с нами."
+    },
+    "faq": {
+      "title": "Часто задаваемые вопросы",
+      "subtitle": "Найдите ответы на вопросы о покупке, доставке и гарантиях качества",
+      "noResults": "Вопросы не найдены",
+      "category": {
+        "all": "Все",
+        "quality": "Контроль качества",
+        "documents": "Документы",
+        "payment": "Оплата",
+        "pricing": "Цены",
+        "shipping": "Доставка и логистика",
+        "process": "Процесс покупки"
+      },
+      "items": {
+        "q1": {
+          "question": "Как вы обеспечиваете качество автомобилей?",
+          "answer": "Каждый автомобиль проходит строгую проверку перед экспортом, включая осмотр кузова, тестирование механических характеристик, проверку шасси и оценку салона. Мы предоставляем подробные отчёты о состоянии."
+        },
+        "q2": {
+          "question": "Можно ли предоставить отчёты сторонней инспекции?",
+          "answer": "Да, мы сотрудничаем со сторонними инспекционными агентствами, такими как SGS, TÜV и др. Если требуется сторонняя проверка, укажите это при размещении заказа. Расходы несёт покупатель."
+        },
+        "q3": {
+          "question": "Как гарантируется качество подержанных автомобилей?",
+          "answer": "Наши подержанные автомобили проходят полную проверку и обслуживание профессиональными техниками. Ключевые компоненты — двигатель, коробка передач, подвеска — проходят строгое тестирование. Мы предоставляем гарантийный период."
+        },
+        "q4": {
+          "question": "Что такое Notify Party (сторона для уведомления)?",
+          "answer": "Notify Party — сторона в коносаменте, которая будет уведомлена о прибытии груза в порт назначения. Обычно это покупатель или его назначенный экспедитор/таможенный брокер."
+        },
+        "q5": {
+          "question": "Что такое Consignee (грузополучатель)?",
+          "answer": "Consignee — сторона, указанная в коносаменте для получения груза, обычно импортёр или покупатель. Грузополучатель отвечает за таможенное оформление и получение груза в порту назначения."
+        },
+        "q6": {
+          "question": "Зачем нужно указывать полное имя и адрес получателя?",
+          "answer": "Международные курьерские службы, такие как DHL, требуют полную информацию о получателе для таможенного оформления и доставки. Это требование международного законодательства."
+        },
+        "q7": {
+          "question": "Зачем вводить полное имя и адрес в адрес доставки DHL?",
+          "answer": "DHL требует точную информацию о получателе для таможенного оформления и доставки. Даже при самовывозе нужна полная информация для обработки документов."
+        },
+        "q8": {
+          "question": "Какой адрес доставки DHL?",
+          "answer": "Конкретный адрес доставки DHL будет предоставлен после подтверждения заказа. Вы также можете выбрать самовывоз в порту назначения или указать другой адрес."
+        },
+        "q9": {
+          "question": "Какая информация нужна для бронирования судна?",
+          "answer": "Нам нужна: марка, модель, год, VIN автомобиля, габариты (длина, ширина, высота), вес, порт погрузки и порт назначения. Эта информация используется для расчёта стоимости и размещения."
+        },
+        "q10": {
+          "question": "Сколько времени занимает доставка до моего порта?",
+          "answer": "Время доставки зависит от портов отправления и назначения. Обычно: Юго-Восточная Азия 7-15 дней, Ближний Восток 20-30 дней, Африка 30-45 дней, Южная Америка 35-50 дней, Европа 25-40 дней."
+        },
+        "q11": {
+          "question": "Могу ли я отслеживать судно?",
+          "answer": "Да, после погрузки мы предоставим номер коносамента и название судоходной компании. Вы сможете отслеживать местоположение судна и расчётное время прибытия в реальном времени."
+        },
+        "q12": {
+          "question": "Как начать покупку автомобилей в UCC?",
+          "answer": "Процесс прост: 1) Просмотрите наш каталог и выберите автомобиль; 2) Отправьте запрос или разместите заказ; 3) Наша команда подтвердит состояние и цену; 4) Подпишите контракт и организуйте оплату; 5) Мы оформим экспорт и доставку; 6) Вы заберёте автомобиль в порту назначения."
+        },
+        "q13": {
+          "question": "Как выбрать транспортную компанию?",
+          "answer": "Мы работаем с надёжными международными судоходными компаниями: COSCO, MSK, CMA и др. Наша логистическая команда порекомендует оптимальное решение с учётом порта назначения, бюджета и сроков."
+        },
+        "q14": {
+          "question": "На что обратить внимание при покупке автомобиля?",
+          "answer": "Обратите внимание: 1) Убедитесь, что автомобиль соответствует стандартам импорта вашей страны; 2) Изучите требования таможни и налоги; 3) Подтвердите способ и сроки оплаты; 4) Сохраняйте все документы; 5) Свяжитесь с нами при возникновении вопросов."
+        },
+        "q15": {
+          "question": "Как убедиться в безопасности автомобиля?",
+          "answer": "Все экспортируемые автомобили проходят строгие проверки безопасности: тормозная система, рулевое управление, освещение, шины. Рекомендуем после получения провести проверку и сертификацию по местным правилам."
+        },
+        "q16": {
+          "question": "Как произвести оплату?",
+          "answer": "Мы принимаем банковский перевод (T/T), аккредитив (L/C) и другие способы. Самый распространённый — T/T, прямой перевод на наш корпоративный счёт. Информация будет предоставлена после подтверждения заказа."
+        },
+        "q17": {
+          "question": "Какие валюты вы принимаете?",
+          "answer": "Основная валюта расчётов — доллар США (USD). Также можем принимать евро (EUR), китайский юань (CNY) и другие. Уточните перед размещением заказа."
+        },
+        "q18": {
+          "question": "Какой срок оплаты?",
+          "answer": "Обычно оплата требуется в течение 48 часов после подтверждения заказа. При необходимости продления свяжитесь с командой продаж заранее."
+        },
+        "q19": {
+          "question": "Можно ли оплатить частями?",
+          "answer": "Для крупных заказов возможна рассрочка. Обычно требуется депозит 30-50%, остаток — перед отправкой. Обсудите условия с командой продаж."
+        },
+        "q20": {
+          "question": "Что такое копия T/T? Где её получить?",
+          "answer": "Копия T/T — квитанция банка о переводе средств. Запросите её в банке после перевода или скачайте из интернет-банка. Отправьте копию нам для подтверждения получения."
+        },
+        "q21": {
+          "question": "Сколько времени идёт банковский перевод?",
+          "answer": "Международные переводы обычно занимают 2-5 рабочих дней в зависимости от скорости обработки банками. Сохраните копию T/T для своевременного подтверждения."
+        },
+        "q22": {
+          "question": "Будете ли вы держать товар для меня после 48 часов?",
+          "answer": "Из-за быстрых изменений в запасах мы обычно держим автомобили только для оплаченных или законтрактованных заказов. Если оплата не поступит в течение 48 часов, автомобиль может быть продан другому покупателю."
+        },
+        "q23": {
+          "question": "Что произойдёт, если я не смогу оплатить в срок?",
+          "answer": "Если вы не можете оплатить вовремя, свяжитесь с нами как можно скорее. Мы можем продлить срок оплаты или отменить заказ. Отсутствие связи может привести к отмене заказа."
+        }
+      }
+    },
+    "parts": {
+      "title": "Запчасти",
+      "subtitle": "Высококачественные оригинальные и неоригинальные запчасти, напрямую из Китая.",
+      "allCategories": "Все категории",
+      "searchPlaceholder": "Поиск по названию, номеру OEM...",
+      "sortNewest": "Новые",
+      "sortPriceLow": "Цена ↑",
+      "sortPriceHigh": "Цена ↓",
+      "noPartsFound": "Запчасти не найдены.",
+      "showingResults": "Показано {from}-{to} из {total} запчастей",
+      "oemNumber": "Номер OEM",
+      "category": "Категория",
+      "compatibleBrands": "Совместимые бренды",
+      "stock": "На складе",
+      "minOrder": "Мин. заказ",
+      "condition": "Состояние",
+      "new": "Новый",
+      "used": "Б/у",
+      "refurbished": "Восстановленный",
+      "weight": "Вес",
+      "material": "Материал",
+      "description": "Описание",
+      "featured": "Рекомендуемые",
+      "featuredTitle": "Рекомендуемые запчасти",
+      "inStock": "В наличии",
+      "outOfStock": "Нет в наличии",
+      "price": "Цена",
+      "notFound": "Запчасть не найдена",
+      "categories": {
+        "engine": "Детали двигателя",
+        "body": "Кузовные детали",
+        "electrical": "Электрооборудование",
+        "brake": "Тормозная система",
+        "suspension": "Подвеска и рулевое",
+        "transmission": "Трансмиссия",
+        "cooling": "Система охлаждения",
+        "exhaust": "Выхлопная система",
+        "interior": "Салон",
+        "lighting": "Освещение",
+        "wheel": "Колеса и шины",
+        "filter": "Фильтры",
+        "ac": "Кондиционер"
+      }
+    },
+    "common": {
+      "loading": "Загрузка...",
+      "contact": "Связаться",
+      "send": "Отправить",
+      "sending": "Отправка...",
+      "back": "Назад",
+      "success": "Спасибо! Мы свяжемся с вами.",
+      "scanWechat": "Сканируйте WeChat",
+      "wechatQR": "WeChat QR-код",
+      "allRightsReserved": "Все права защищены",
+      "termsOfService": "Условия использования",
+      "privacyPolicy": "Политика конфиденциальности",
+      "cookiePolicy": "Политика cookie"
+    }
+  },
+  "es": {
+    "nav": {
+      "home": "Inicio",
+      "cars": "Vehículos",
+      "allCars": "Todos los vehículos",
+      "usedCars": "Usados",
+      "newCars": "Nuevos",
+      "specialCars": "Vehículos especiales",
+      "about": "Sobre nosotros",
+      "process": "Cómo comprar",
+      "inquiry": "Consulta",
+      "news": "Noticias",
+      "blog": "Blog",
+      "faq": "Preguntas",
+      "parts": "Repuestos"
+    },
+    "home": {
+      "hero": {
+        "title": "Vehículos chinos de calidad, entrega global",
+        "subtitle": "Servicio integral para compradores globales, desde sourcing de vehículos, inspección, hasta documentación de exportación y logística internacional",
+        "cta": "Comenzar a comprar"
+      },
+      "services": {
+        "title": "Servicios premium y soluciones completas",
+        "subtitle": "Proporcionamos un servicio completo para compradores globales, desde el sourcing hasta el soporte postventa."
+      },
+      "featured": {
+        "title": "Vehículos destacados",
+        "viewAll": "Ver todo el inventario",
+        "allUsed": "Todos los usados"
+      },
+      "featuredNew": {
+        "title": "Vehículos nuevos destacados",
+        "viewAll": "Ver todos los nuevos"
+      },
+      "featuredSpecial": {
+        "title": "Vehículos especiales destacados",
+        "viewAll": "Ver todos los especiales"
+      },
+      "usedCars": {
+        "subtitle": "Vehículos usados de calidad inspeccionados, precios transparentes, soporte completo de documentación de exportación."
+      },
+      "newCars": {
+        "subtitle": "Vehículos nuevos directamente de China, precios mayoristas competitivos."
+      },
+      "specialCars": {
+        "subtitle": "Vehículos de uso especial para construcción, rescate y logística, directamente de China."
+      },
+      "stats": {
+        "vehicles": "Vehículos",
+        "countries": "Países",
+        "brands": "Marcas",
+        "dealers": "Concesionarios"
+      },
+      "howToBuy": {
+        "title": "Cómo comprar",
+        "subtitle": "Respuestas a preguntas clave sobre la importación de autos desde China"
+      },
+      "whyUs": {
+        "title": "¿Por qué elegirnos?",
+        "subtitle": "Proporcionamos un sistema de servicio completo para compradores globales.",
+        "inventory": {
+          "title": "Amplia selección de vehículos nuevos y usados",
+          "desc": "Gran inventario de vehículos nuevos y usados de fuentes confiables."
+        },
+        "export": {
+          "title": "Equipo de exportación profesional",
+          "desc": "Especializados en documentación de exportación y cumplimiento normativo."
+        },
+        "inspection": {
+          "title": "Inspección de calidad rigurosa",
+          "desc": "Cada vehículo usado pasa por una inspección detallada con informes transparentes."
+        },
+        "bulk": {
+          "title": "Compras al por mayor",
+          "desc": "De 5 a 500 unidades, gestionamos compras al por mayor según sus especificaciones."
+        }
+      },
+      "trust": {
+        "title": "Confianza de 5,000+ concesionarios",
+        "rating": "4.9/5 Calificación promedio"
+      },
+      "cta": {
+        "title": "Comience a comprar ahora",
+        "desc": "Acceda a una amplia selección de vehículos de calidad.",
+        "button": "Registrarse como comprador"
+      }
+    },
+    "car": {
+      "year": "Año",
+      "mileage": "Kilometraje",
+      "fuel": "Combustible",
+      "transmission": "Transmisión",
+      "engine": "Motor",
+      "color": "Color",
+      "inquiry": "Ordenar",
+      "interested": "Interesado",
+      "whatsapp": "WhatsApp",
+      "similar": "Vehículos similares",
+      "specs": "Especificaciones",
+      "summary": "Resumen",
+      "overview": "Resumen",
+      "configParams": "Configuración",
+      "gallery": "Galería",
+      "description": "Descripción",
+      "notFound": "Vehículo no encontrado",
+      "quickInquiry": "Consulta rápida",
+      "sendInquiry": "Enviar consulta",
+      "close": "Cerrar",
+      "featured": "Destacado",
+      "new": "Nuevo",
+      "used": "Usado",
+      "special": "Vehículo especial",
+      "allBrands": "Todas las marcas",
+      "allTypes": "Todos los tipos",
+      "allFuelTypes": "Todo combustible",
+      "allTransmissions": "Todas transmisiones",
+      "allYears": "Todos los años",
+      "allMileage": "Cualquier km",
+      "sortBestMatch": "Mejor coincidencia",
+      "sortNewest": "Más nuevos",
+      "sortPriceLow": "Precio ↑",
+      "sortPriceHigh": "Precio ↓",
+      "sortLowMileage": "Menos km",
+      "noCarsFound": "No se encontraron vehículos.",
+      "searchPlaceholder": "Buscar marca, modelo...",
+      "search": "Buscar",
+      "filter": "Filtrar",
+      "showingResults": "Mostrando {from}-{to} de {total} vehículos",
+      "location": "Ubicación",
+      "registrationDate": "Fecha de registro",
+      "steering": "Dirección",
+      "leftHandDrive": "Volante a la izquierda",
+      "rightHandDrive": "Volante a la derecha",
+      "driveType": "Tipo de tracción",
+      "exteriorColor": "Color exterior",
+      "interiorColor": "Color interior",
+      "displacement": "Cilindrada",
+      "vehicleId": "ID del vehículo",
+      "vin": "VIN",
+      "bodyType": "Tipo de carrocería",
+      "allPhotos": "Todas las fotos",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "inquiryTitle": "¿Interesado en este vehículo?",
+      "inquiryDesc": "Deje sus datos y le responderemos en 24 horas.",
+      "inquiryContent": "Contenido de la consulta",
+      "yourEmail": "Su email",
+      "yourPhone": "Su teléfono",
+      "yourName": "Su nombre",
+      "yourWechat": "WeChat",
+      "yourWhatsapp": "WhatsApp",
+      "moreInfo": "Más información",
+      "selectCountry": "Seleccionar país",
+      "companyName": "Empresa",
+      "budgetUsd": "Presupuesto (USD)",
+      "expectedDelivery": "Fecha de entrega esperada",
+      "sendInquiryBtn": "Enviar consulta",
+      "privacyNote": "Política de privacidad",
+      "price": "Precio",
+      "addToCart": "Añadir al carrito",
+      "favorite": "Favorito",
+      "share": "Compartir",
+      "copyLink": "Copiar enlace",
+      "linkCopied": "Enlace copiado",
+      "productionDate": "Fecha de producción",
+      "modelSeries": "Serie del modelo",
+      "modelVariant": "Variante del modelo",
+      "highlights": "Destacados",
+      "inquiryContentPlaceholder": "¿Qué le gustaría saber sobre este vehículo?",
+      "prevPage": "Anterior",
+      "nextPage": "Siguiente",
+      "bodyTypes": {
+        "sedan": "Sedán",
+        "suv": "SUV",
+        "truck": "Camioneta",
+        "van": "Furgoneta",
+        "mpv": "Monovolumen",
+        "coupe": "Coupé",
+        "wagon": "Familiar",
+        "hatchback": "Hatchback",
+        "convertible": "Cabrio",
+        "bus": "Microbús"
+      },
+      "fuelTypes": {
+        "gasolina": "Gasolina",
+        "diesel": "Diésel",
+        "hybrid": "Híbrido",
+        "electric": "Eléctrico"
+      }
+    },
+    "inquiry": {
+      "subtitle": "Complete el formulario y le responderemos en 24 horas.",
+      "inquiryContent": "Contenido de la consulta",
+      "yourEmail": "Su email",
+      "yourPhone": "Su teléfono",
+      "yourName": "Su nombre",
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "country": "País",
+      "companyName": "Empresa",
+      "budget": "Presupuesto (USD)",
+      "deliveryDate": "Fecha de entrega esperada",
+      "vehicle": "Vehículo de interés",
+      "message": "Mensaje",
+      "inquiryContentPlaceholder": "Describa su consulta...",
+      "emailPlaceholder": "su{'@'}correo.com",
+      "phonePlaceholder": "Opcional",
+      "namePlaceholder": "Opcional",
+      "wechatPlaceholder": "Opcional",
+      "whatsappPlaceholder": "Opcional",
+      "countryPlaceholder": "Seleccionar país",
+      "companyNamePlaceholder": "Opcional",
+      "budgetPlaceholder": "Monto del presupuesto (USD)",
+      "deliveryDatePlaceholder": "Seleccionar fecha",
+      "vehiclePlaceholder": "Ej: 2024 Toyota Camry",
+      "messagePlaceholder": "Cuéntenos sus requisitos...",
+      "quickContact": "Contacto rápido",
+      "businessHours": "Horario",
+      "weekdays": "Lunes - Viernes: 9:00 - 18:00 (GMT+8)",
+      "saturday": "Sábado: 9:00 - 12:00 (GMT+8)",
+      "sunday": "Domingo: Cerrado",
+      "whatsappNote": "* WhatsApp respondido 24/7",
+      "sendInquiry": "Enviar consulta",
+      "privacyNote": "Política de privacidad"
+    },
+    "about": {
+      "partnerTitle": "Su socio confiable en comercio automotriz global",
+      "desc1": "Con más de 10 años de experiencia en exportación de vehículos, somos proveedor líder de vehículos de calidad.",
+      "desc2": "Desde sedanes de nueva energía hasta SUVs resistentes, entregamos los mejores vehículos a precios competitivos.",
+      "galleryTitle": "Galería",
+      "recordTitle": "Asociaciones y registros",
+      "statsYears": "Años de experiencia",
+      "statsCountries": "Países",
+      "statsCustomers": "Clientes",
+      "statsCars": "Coches exportados",
+      "valuesTitle": "Nuestros valores",
+      "newsTitle": "Noticias de la empresa",
+      "readMore": "Leer más",
+      "qualityTitle": "Calidad primero",
+      "qualityDesc": "Cada vehículo pasa por una inspección rigurosa.",
+      "efficiencyTitle": "Eficiencia",
+      "efficiencyDesc": "Valoramos su tiempo y nos esforzamos por entregar rápidamente.",
+      "customerTitle": "Enfoque en el cliente",
+      "customerDesc": "Su satisfacción es nuestra prioridad."
+    },
+    "process": {
+      "subtitle": "Desde la selección hasta la entrega, gestionamos cada paso.",
+      "step1Title": "Buscar",
+      "step1Desc": "Explore nuestro extenso catálogo de vehículos de calidad.",
+      "step2Title": "Consulta",
+      "step2Desc": "Envíe una consulta para confirmar stock y precios.",
+      "step3Title": "Negociar y confirmar",
+      "step3Desc": "Discuta precio y términos, confirme su pedido.",
+      "step4Title": "Pago",
+      "step4Desc": "Complete el pago seguro y reciba el contrato.",
+      "step5Title": "Envío",
+      "step5Desc": "Aduana de exportación y logística internacional.",
+      "step6Title": "Recibir",
+      "step6Desc": "Reciba su vehículo en el puerto de destino.",
+      "ctaText": "¿Listo para empezar? Contáctenos."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "subtitle": "Encuentre respuestas a preguntas comunes sobre compras, envío y garantía de calidad",
+      "noResults": "No se encontraron preguntas",
+      "category": {
+        "all": "Todas",
+        "quality": "Inspección de calidad",
+        "documents": "Documentos",
+        "payment": "Pago",
+        "pricing": "Precios",
+        "shipping": "Envío y logística",
+        "process": "Proceso de compra"
+      },
+      "items": {
+        "q1": {
+          "question": "¿Cómo garantizan la calidad de los vehículos?",
+          "answer": "Cada vehículo pasa por un riguroso proceso de inspección antes de la exportación, incluyendo examen exterior, pruebas de rendimiento mecánico, inspección del chasis y evaluación del interior. Proporcionamos informes detallados de inspección."
+        },
+        "q2": {
+          "question": "¿Pueden proporcionar informes de inspección de terceros?",
+          "answer": "Sí, cooperamos con agencias de inspección de terceros como SGS, TÜV, etc. Si se requiere inspección de terceros, indíquelo al realizar el pedido. Los costos serán asumidos por el comprador."
+        },
+        "q3": {
+          "question": "¿Cómo se garantiza la calidad de los autos usados?",
+          "answer": "Nuestros autos usados son inspeccionados y reparados por técnicos profesionales. Componentes clave como motor, transmisión y suspensión pasan por pruebas rigurosas. Ofrecemos un período de garantía de calidad."
+        },
+        "q4": {
+          "question": "¿Qué es la Parte Notificable?",
+          "answer": "La Parte Notificable es la parte en el conocimiento de embarque que será notificada cuando la carga llegue al puerto de destino. Generalmente es el comprador o su agente de aduanas designado."
+        },
+        "q5": {
+          "question": "¿Qué es el Consignatario?",
+          "answer": "El Consignatario es la parte designada en el conocimiento de embarque para recibir la mercancía, generalmente el importador o comprador. El consignatario es responsable del despacho aduanero en el puerto de destino."
+        },
+        "q6": {
+          "question": "¿Por qué necesito proporcionar el nombre completo y dirección del destinatario?",
+          "answer": "Servicios de courier internacional como DHL requieren información completa del destinatario para el despacho aduanero y entrega. Es un requisito de cumplimiento para el envío internacional."
+        },
+        "q7": {
+          "question": "¿Por qué necesito ingresar mi nombre completo y dirección en la dirección de entrega de DHL?",
+          "answer": "DHL requiere información precisa del destinatario para completar el despacho aduanero y la entrega. Incluso si elige recogida personal, se necesita información completa para el procesamiento de documentos."
+        },
+        "q8": {
+          "question": "¿Cuál es la dirección de entrega de DHL?",
+          "answer": "La dirección específica de entrega de DHL se proporcionará después de la confirmación del pedido. También puede elegir recogida en el puerto de destino o designar otra dirección."
+        },
+        "q9": {
+          "question": "¿Qué información se necesita para reservar un buque para mi vehículo?",
+          "answer": "Necesitamos: marca, modelo, año, VIN del vehículo, dimensiones (largo, ancho, alto), peso, puerto de carga y puerto de destino. Esta información se usa para calcular costos de envío y asignar espacio."
+        },
+        "q10": {
+          "question": "¿Cuánto tiempo tarda el buque en llegar a mi puerto?",
+          "answer": "El tiempo de tránsito depende de los puertos de origen y destino. Generalmente: Sudeste Asiático 7-15 días, Medio Oriente 20-30 días, África 30-45 días, Sudamérica 35-50 días, Europa 25-40 días."
+        },
+        "q11": {
+          "question": "¿Puedo rastrear el buque?",
+          "answer": "Sí, una vez cargada la mercancía, proporcionaremos el número de conocimiento de embarque y nombre de la naviera. Puede rastrear la ubicación del buque y el tiempo estimado de llegada en tiempo real."
+        },
+        "q12": {
+          "question": "¿Cómo comenzar a comprar vehículos en UCC?",
+          "answer": "El proceso es simple: 1) Explore nuestro inventario y seleccione su vehículo deseado; 2) Envíe una consulta o realice un pedido; 3) Nuestro equipo de ventas confirmará condición y precio; 4) Firme el contrato y organice el pago; 5) Nosotros gestionamos exportación y envío; 6) Recoja el vehículo en el puerto de destino."
+        },
+        "q13": {
+          "question": "¿Cómo elegir la empresa de transporte adecuada?",
+          "answer": "Trabajamos con navieras internacionales de buena reputación: COSCO, MSK, CMA, etc. Nuestro equipo logístico recomendará la solución óptima según su puerto de destino, presupuesto y requisitos de tiempo."
+        },
+        "q14": {
+          "question": "¿Qué debo tener en cuenta durante el proceso de compra?",
+          "answer": "Tenga en cuenta: 1) Confirme que el vehículo cumple con los estándares de importación de su país; 2) Conozca los requisitos aduaneros e impuestos; 3) Confirme método y plazo de pago; 4) Guarde todos los documentos; 5) Contáctenos si tiene preguntas."
+        },
+        "q15": {
+          "question": "¿Cómo asegurar que mi auto sea seguro para conducir?",
+          "answer": "Todos los vehículos exportados pasan por inspecciones de seguridad rigurosas: sistema de frenos, dirección, iluminación, neumáticos. Recomendamos que después de recibirlo, realice inspección y certificación según regulaciones locales."
+        },
+        "q16": {
+          "question": "¿Cómo realizar el pago?",
+          "answer": "Aceptamos transferencia bancaria (T/T), carta de crédito (L/C) y otros métodos. El más común es T/T, transferencia directa a nuestra cuenta corporativa. La información se proporcionará después de confirmar el pedido."
+        },
+        "q17": {
+          "question": "¿Qué monedas aceptan?",
+          "answer": "Principalmente aceptamos Dólar Estadounidense (USD). Según la situación, también podemos aceptar Euro (EUR), Yuan Chino (CNY) y otras. Confirme con nosotros antes de realizar el pedido."
+        },
+        "q18": {
+          "question": "¿Cuál es el plazo de pago?",
+          "answer": "Generalmente se requiere pago dentro de las 48 horas posteriores a la confirmación del pedido. Si necesita extensión, comuníquese con el equipo de ventas con anticipación."
+        },
+        "q19": {
+          "question": "¿Puedo pagar en cuotas?",
+          "answer": "Para pedidos grandes, podemos negociar planes de pago a plazos. Típicamente se requiere un depósito del 30-50%, con el saldo pagado antes del envío. Discuta planes específicos con el equipo de ventas."
+        },
+        "q20": {
+          "question": "¿Qué es una copia T/T? ¿Dónde puedo obtenerla?",
+          "answer": "Una copia T/T es el recibo emitido por el banco después de procesar la transferencia, probando que los fondos han sido remitidos. Puede solicitarla al banco después de realizar la transferencia o descargarla de su banca en línea."
+        },
+        "q21": {
+          "question": "¿Cuánto tiempo tarda mi transferencia bancaria en llegar a su cuenta?",
+          "answer": "Las transferencias internacionales generalmente tardan 2-5 días hábiles en llegar, dependiendo de la velocidad de procesamiento de los bancos. Recomendamos guardar la copia T/T para confirmación oportuna."
+        },
+        "q22": {
+          "question": "¿Seguirán reservando el producto para mí después de 48 horas?",
+          "answer": "Debido a cambios rápidos en inventario, generalmente solo retenemos vehículos para pedidos pagados o contratados. Si el pago no se completa en 48 horas, el vehículo puede ser comprado por otros clientes."
+        },
+        "q23": {
+          "question": "¿Qué pasa si no puedo pagar antes de la fecha límite?",
+          "answer": "Si no puede pagar a tiempo, contáctenos lo antes posible. Podemos negociar extender el plazo de pago o cancelar el pedido. La falta de comunicación puede resultar en la cancelación del pedido."
+        }
+      }
+    },
+    "parts": {
+      "title": "Repuestos",
+      "subtitle": "Repuestos de automóviles originales y de posventa de alta calidad, directos de China.",
+      "allCategories": "Todas las categorías",
+      "searchPlaceholder": "Buscar nombre, número OEM...",
+      "sortNewest": "Más recientes",
+      "sortPriceLow": "Precio ↑",
+      "sortPriceHigh": "Precio ↓",
+      "noPartsFound": "No se encontraron repuestos que coincidan con sus criterios.",
+      "showingResults": "Mostrando {from}-{to} de {total} repuestos",
+      "oemNumber": "Número OEM",
+      "category": "Categoría",
+      "compatibleBrands": "Marcas compatibles",
+      "stock": "Stock",
+      "minOrder": "Pedido mínimo",
+      "condition": "Estado",
+      "new": "Nuevo",
+      "used": "Usado",
+      "refurbished": "Reacondicionado",
+      "weight": "Peso",
+      "material": "Material",
+      "description": "Descripción",
+      "featured": "Destacado",
+      "featuredTitle": "Repuestos destacados",
+      "inStock": "En stock",
+      "outOfStock": "Sin stock",
+      "price": "Precio",
+      "notFound": "Repuesto no encontrado",
+      "categories": {
+        "engine": "Partes del motor",
+        "body": "Partes de la carrocería",
+        "electrical": "Partes eléctricas",
+        "brake": "Sistema de frenos",
+        "suspension": "Suspensión y dirección",
+        "transmission": "Partes de transmisión",
+        "cooling": "Sistema de refrigeración",
+        "exhaust": "Sistema de escape",
+        "interior": "Partes interiores",
+        "lighting": "Iluminación",
+        "wheel": "Llantas y neumáticos",
+        "filter": "Filtros",
+        "ac": "Partes de aire acondicionado"
+      }
+    },
+    "common": {
+      "loading": "Cargando...",
+      "contact": "Contacto",
+      "send": "Enviar",
+      "sending": "Enviando...",
+      "back": "Volver",
+      "success": "¡Gracias! Nos pondremos en contacto pronto.",
+      "scanWechat": "Escanea WeChat",
+      "wechatQR": "Código QR WeChat",
+      "allRightsReserved": "Todos los derechos reservados",
+      "termsOfService": "Términos de servicio",
+      "privacyPolicy": "Política de privacidad",
+      "cookiePolicy": "Política de cookies"
+    }
+  },
+  "ar": {
+    "nav": {
+      "home": "الرئيسية",
+      "cars": "السيارات",
+      "allCars": "جميع السيارات",
+      "usedCars": "مستعملة",
+      "newCars": "جديدة",
+      "specialCars": "مركبات خاصة",
+      "about": "من نحن",
+      "process": "كيفية الشراء",
+      "inquiry": "استفسار",
+      "news": "أخبار",
+      "blog": "مدونة",
+      "faq": "أسئلة",
+      "parts": "قطع الغيار"
+    },
+    "home": {
+      "hero": {
+        "title": "سيارات صينية عالية الجودة، توصيل عالمي",
+        "subtitle": "خدمة شاملة للمشترين العالميين، من مصادر المركبات والفحص إلى وثائق التصدير واللوجستيات الدولية",
+        "cta": "ابدأ الشراء الآن"
+      },
+      "services": {
+        "title": "خدمات متميزة وحلول متكاملة",
+        "subtitle": "نقدم خدمة شاملة للمشترين العالميين، من مصادر المركبات إلى خدمة ما بعد البيع."
+      },
+      "featured": {
+        "title": "سيارات مميزة",
+        "viewAll": "عرض الكل",
+        "allUsed": "جميع المستعملة"
+      },
+      "featuredNew": {
+        "title": "سيارات جديدة مميزة",
+        "viewAll": "عرض جميع الجديدة"
+      },
+      "featuredSpecial": {
+        "title": "مركبات خاصة مميزة",
+        "viewAll": "عرض جميع المركبات الخاصة"
+      },
+      "usedCars": {
+        "subtitle": "سيارات مستعملة عالية الجودة ومفحوصة، أسعار شفافة، دعم كامل لوثائق التصدير."
+      },
+      "newCars": {
+        "subtitle": "سيارات جديدة بالكامل مباشرة من الصين، أسعار جملة تنافسية."
+      },
+      "specialCars": {
+        "subtitle": "مركبات للاستخدامات الخاصة في البناء والإنقاذ والخدمات اللوجستية، مباشرة من الصين."
+      },
+      "stats": {
+        "vehicles": "مركبات",
+        "countries": "دول",
+        "brands": "علامات تجارية",
+        "dealers": "وكلاء"
+      },
+      "howToBuy": {
+        "title": "كيفية الشراء",
+        "subtitle": "إجابات على الأسئلة الرئيسية حول استيراد السيارات من الصين"
+      },
+      "whyUs": {
+        "title": "لماذا تختارنا؟",
+        "subtitle": "نقدم نظام خدمة شامل للمشترين العالميين.",
+        "inventory": {
+          "title": "اختيار واسع من السيارات الجديدة والمستعملة",
+          "desc": "مخزون كبير من السيارات الجديدة والمستعملة من مصادر موثوقة."
+        },
+        "export": {
+          "title": "فريق تصدير محترف",
+          "desc": "متخصصون في وثائق التصدير والامتثال."
+        },
+        "inspection": {
+          "title": "فحص جودة صارم",
+          "desc": "كل سيارة مستعملة تخضع لفحص مفصل مع تقارير شفافة."
+        },
+        "bulk": {
+          "title": "شراء بالجملة حسب الطلب",
+          "desc": "من 5 إلى 500 وحدة، نتولى الشراء بالجملة حسب مواصفاتكم."
+        }
+      },
+      "trust": { "title": "ثقة 5000+ وكيل", "rating": "4.9/5 تقييم متوسط" },
+      "cta": {
+        "title": "ابدأ الشراء الآن",
+        "desc": "الوصول إلى مجموعة واسعة من السيارات عالية الجودة.",
+        "button": "التسجيل كمشتري"
+      }
+    },
+    "car": {
+      "year": "السنة",
+      "mileage": "المسافة",
+      "fuel": "الوقود",
+      "transmission": "ناقل الحركة",
+      "engine": "المحرك",
+      "color": "اللون",
+      "inquiry": "طلب",
+      "interested": "مهتم",
+      "whatsapp": "واتساب",
+      "similar": "سيارات مشابهة",
+      "specs": "المواصفات",
+      "summary": "ملخص",
+      "overview": "نظرة عامة",
+      "configParams": "التكوين",
+      "gallery": "معرض الصور",
+      "description": "الوصف",
+      "notFound": "السيارة غير موجودة",
+      "quickInquiry": "استفسار سريع",
+      "sendInquiry": "إرسال الاستفسار",
+      "close": "إغلاق",
+      "featured": "مميز",
+      "new": "جديد",
+      "used": "مستعمل",
+      "special": "مركبة خاصة",
+      "allBrands": "جميع العلامات",
+      "allTypes": "جميع الأنواع",
+      "allFuelTypes": "جميع أنواع الوقود",
+      "allTransmissions": "جميع ناقلات الحركة",
+      "allYears": "جميع السنوات",
+      "allMileage": "أي مسافة",
+      "sortBestMatch": "أفضل تطابق",
+      "sortNewest": "الأحدث",
+      "sortPriceLow": "السعر ↑",
+      "sortPriceHigh": "السعر ↓",
+      "sortLowMileage": "أقل مسافة",
+      "noCarsFound": "لم يتم العثور على سيارات.",
+      "searchPlaceholder": "ابحث عن العلامة، الموديل...",
+      "search": "بحث",
+      "filter": "تصفية",
+      "showingResults": "عرض {from}-{to} من {total} سيارة",
+      "location": "الموقع",
+      "registrationDate": "تاريخ التسجيل",
+      "steering": "المقود",
+      "leftHandDrive": "مقود أيسر",
+      "rightHandDrive": "مقود أيمن",
+      "driveType": "نوع القيادة",
+      "exteriorColor": "اللون الخارجي",
+      "interiorColor": "اللون الداخلي",
+      "displacement": "السعة",
+      "vehicleId": "معرف المركبة",
+      "vin": "رقم الهيكل",
+      "bodyType": "نوع الهيكل",
+      "allPhotos": "جميع الصور",
+      "exterior": "الخارج",
+      "interior": "الداخل",
+      "inquiryTitle": "مهتم بهذه السيارة؟",
+      "inquiryDesc": "اترك بياناتك وسنرد خلال 24 ساعة.",
+      "inquiryContent": "محتوى الاستفسار",
+      "yourEmail": "بريدك الإلكتروني",
+      "yourPhone": "هاتفك",
+      "yourName": "اسمك",
+      "yourWechat": "وي تشات",
+      "yourWhatsapp": "واتساب",
+      "moreInfo": "معلومات إضافية",
+      "selectCountry": "اختر الدولة",
+      "companyName": "اسم الشركة",
+      "budgetUsd": "الميزانية (دولار)",
+      "expectedDelivery": "تاريخ التسليم المتوقع",
+      "sendInquiryBtn": "إرسال الاستفسار",
+      "privacyNote": "سياسة الخصوصية",
+      "price": "السعر",
+      "addToCart": "أضف إلى السلة",
+      "favorite": "مفضل",
+      "share": "مشاركة",
+      "copyLink": "نسخ الرابط",
+      "linkCopied": "تم نسخ الرابط",
+      "productionDate": "تاريخ الإنتاج",
+      "modelSeries": "سلسلة الموديل",
+      "modelVariant": "متغير الموديل",
+      "highlights": "أبرز الميزات",
+      "inquiryContentPlaceholder": "ما الذي تريد معرفته عن هذه السيارة؟",
+      "prevPage": "السابق",
+      "nextPage": "التالي",
+      "bodyTypes": {
+        "sedan": "سيدان",
+        "suv": "SUV",
+        "truck": "شاحنة",
+        "van": "فان",
+        "mpv": "MPV",
+        "coupe": "كوبيه",
+        "wagon": "عربة",
+        "hatchback": "هاتشباك",
+        "convertible": "مكشوفة",
+        "bus": "حافلة صغيرة"
+      },
+      "fuelTypes": {
+        "gasoline": "بنزين",
+        "diesel": "ديزل",
+        "hybrid": "هجين",
+        "electric": "كهربائي"
+      }
+    },
+    "inquiry": {
+      "subtitle": "املأ النموذج وسنرد خلال 24 ساعة.",
+      "inquiryContent": "محتوى الاستفسار",
+      "yourEmail": "بريدك الإلكتروني",
+      "yourPhone": "هاتفك",
+      "yourName": "اسمك",
+      "wechat": "وي تشات",
+      "whatsapp": "واتساب",
+      "country": "الدولة",
+      "companyName": "اسم الشركة",
+      "budget": "الميزانية (دولار)",
+      "deliveryDate": "تاريخ التسليم المتوقع",
+      "vehicle": "السيارة المعنية",
+      "message": "رسالة",
+      "inquiryContentPlaceholder": "صف استفسارك...",
+      "emailPlaceholder": "your{'@'}email.com",
+      "phonePlaceholder": "اختياري",
+      "namePlaceholder": "اختياري",
+      "wechatPlaceholder": "اختياري",
+      "whatsappPlaceholder": "اختياري",
+      "countryPlaceholder": "اختر الدولة",
+      "companyNamePlaceholder": "اختياري",
+      "budgetPlaceholder": "مبلغ الميزانية (دولار)",
+      "deliveryDatePlaceholder": "اختر التاريخ",
+      "vehiclePlaceholder": "مثال: 2024 تويوتا كامري",
+      "messagePlaceholder": "أخبرنا عن متطلباتك...",
+      "quickContact": "اتصال سريع",
+      "businessHours": "ساعات العمل",
+      "weekdays": "الإثنين - الجمعة: 9:00 - 18:00 (GMT+8)",
+      "saturday": "السبت: 9:00 - 12:00 (GMT+8)",
+      "sunday": "الأحد: مغلق",
+      "whatsappNote": "* واتساب 24/7",
+      "sendInquiry": "إرسال الاستفسار",
+      "privacyNote": "سياسة الخصوصية"
+    },
+    "about": {
+      "partnerTitle": "شريكك الموثوق في تجارة السيارات العالمية",
+      "desc1": "بخبرة تزيد عن 10 سنوات في تصدير السيارات، أصبحنا مورداً رائداً للسيارات عالية الجودة.",
+      "desc2": "من سيدانات الطاقة الجديدة إلى سيارات الدفع الرباعي، نقدم أفضل السيارات بأسعار تنافسية.",
+      "galleryTitle": "معرض",
+      "recordTitle": "الشراكات والسجلات",
+      "statsYears": "سنوات خبرة",
+      "statsCountries": "دولة",
+      "statsCustomers": "عميل",
+      "statsCars": "سيارة مصدرة",
+      "valuesTitle": "قيمنا الأساسية",
+      "newsTitle": "أخبار الشركة",
+      "readMore": "اقرأ المزيد",
+      "qualityTitle": "الجودة أولاً",
+      "qualityDesc": "كل سيارة تخضع لفحص دقيق.",
+      "efficiencyTitle": "الكفاءة",
+      "efficiencyDesc": "نقدر وقتك ونسعى للتسليم السريع.",
+      "customerTitle": "التركيز على العميل",
+      "customerDesc": "رضاك هو أولويتنا."
+    },
+    "process": {
+      "subtitle": "من الاختيار إلى التسليم، نتولى كل خطوة.",
+      "step1Title": "البحث",
+      "step1Desc": "تصفح كتالوجنا الواسع من السيارات عالية الجودة.",
+      "step2Title": "الاستفسار",
+      "step2Desc": "أرسل استفساراً لتأكيد المخزون والأسعار.",
+      "step3Title": "التفاوض والتأكيد",
+      "step3Desc": "ناقش السعر والشروط، وأكد طلبك.",
+      "step4Title": "الدفع",
+      "step4Desc": "أكمل الدفع الآمن واحصل على العقد.",
+      "step5Title": "الشحن",
+      "step5Desc": "التخليص الجمركي واللوجستيات الدولية.",
+      "step6Title": "الاستلام",
+      "step6Desc": "استلم سيارتك في ميناء الوصول.",
+      "ctaText": "مستعد للبدء؟ تواصل معنا."
+    },
+    "faq": {
+      "title": "الأسئلة الشائعة",
+      "subtitle": "ابحث عن إجابات للأسئلة الشائعة حول الشراء والشحن وضمان الجودة",
+      "noResults": "لم يتم العثور على أسئلة",
+      "category": {
+        "all": "الكل",
+        "quality": "فحص الجودة",
+        "documents": "المستندات",
+        "payment": "الدفع",
+        "pricing": "التسعير",
+        "shipping": "الشحن والخدمات اللوجستية",
+        "process": "عملية الشراء"
+      },
+      "items": {
+        "q1": {
+          "question": "كيف تضمنون جودة المركبات؟",
+          "answer": "تخضع كل مركبة لعملية فحص صارمة قبل التصدير، تشمل الفحص الخارجي واختبار الأداء الميكانيكي وفحص الهيكل وتقييم interior. نقدم تقارير فحص مفصلة لضمان شفافية حالة المركبة."
+        },
+        "q2": {
+          "question": "هل يمكنكم تقديم تقارير فحص من طرف ثالث؟",
+          "answer": "نعم، نتعاون مع وكالات فحص من طرف ثالث مثل SGS وTÜV وغيرها. إذا كانت هناك حاجة لفحص من طرف ثالث، يرجى التحديد عند تقديم الطلب. ستكون التكاليف على عاتق المشتري."
+        },
+        "q3": {
+          "question": "كيف يتم ضمان جودة السيارات المستعملة؟",
+          "answer": "سياراتنا المستعملة تخضع لفحص وصيانة شاملة من قبل فنيين محترفين. المكونات الرئيسية مثل المحرك وناقل الحركة ونظام التعليق تخضع لاختبارات صارمة. نقدم فترة ضمان جودة."
+        },
+        "q4": {
+          "question": "ما هو الطرف المُبلَّغ؟",
+          "answer": "الطرف المُبلَّغ هو الطرف المذكور في بوليصة الشحن الذي سيتم إخطاره عند وصول الشحنة إلى ميناء الوصول. عادة ما يكون المشتري أو وكيل الشحن/الجمارك المعين."
+        },
+        "q5": {
+          "question": "ما هو المستلم؟",
+          "answer": "المستلم هو الطرف المعين في بوليصة الشحن لاستلام البضائع، عادة المستورد أو المشتري. المستلم مسؤول عن التخليص الجمركي واستلام البضائع في ميناء الوصول."
+        },
+        "q6": {
+          "question": "لماذا أحتاج إلى تقديم الاسم الكامل والعنوان للمستلم؟",
+          "answer": "تتطلب خدمات الشحن الدولية مثل DHL معلومات كاملة عن المستلم للتخليص الجمركي والتسليم. هذا متطلب امتثال للشحن الدولي لضمان تسليم المستندات بدقة."
+        },
+        "q7": {
+          "question": "لماذا أحتاج إلى إدخال اسمي الكامل وعنواني في عنوان تسليم DHL؟",
+          "answer": "يتطلب DHL معلومات دقيقة عن المستلم لإكمال التخليص الجمركي والتسليم. حتى إذا اخترت الاستلام الشخصي، تلزم معلومات كاملة لمعالجة المستندات."
+        },
+        "q8": {
+          "question": "ما هو عنوان تسليم DHL؟",
+          "answer": "سيتم توفير عنوان تسليم DHL المحدد بعد تأكيد الطلب. يمكنك أيضاً اختيار الاستلام في ميناء الوصول أو تعيين عنوان تسليم آخر."
+        },
+        "q9": {
+          "question": "ما المعلومات المطلوبة لحجز سفينة شحن لمركبتي؟",
+          "answer": "نحتاج إلى: ماركة المركبة، الطراز، السنة، رقم VIN، الأبعاد (الطول، العرض، الارتفاع)، الوزن، ميناء التحميل وميناء الوصول. تُستخدم هذه المعلومات لحساب تكاليف الشحن وتخصيص المساحة."
+        },
+        "q10": {
+          "question": "كم من الوقت تستغرق السفينة للوصول إلى مينائي؟",
+          "answer": "يعتمد وقت العبور على موانئ المنشأ والوجهة. عموماً: جنوب شرق آسيا 7-15 يوماً، الشرق الأوسط 20-30 يوماً، أفريقيا 30-45 يوماً، أمريكا الجنوبية 35-50 يوماً، أوروبا 25-40 يوماً."
+        },
+        "q11": {
+          "question": "هل يمكنني تتبع السفينة؟",
+          "answer": "نعم، بمجرد تحميل الشحنة، سنوفر رقم بوليصة الشحن واسم شركة الشحن. يمكنك تتبع موقع السفينة ووقت الوصول المقدّر في الوقت الحقيقي."
+        },
+        "q12": {
+          "question": "كيف أبدأ في شراء المركبات من UCC؟",
+          "answer": "العملية بسيطة: 1) تصفح مخزوننا واختر المركبة المطلوبة؛ 2) قدم استفساراً أو ضع طلباً؛ 3) سيؤكد فريق المبيعات لدينا الحالة والسعر؛ 4) وقّع العقد ونظم الدفع؛ 5) نتولى إجراءات التصدير والشحن؛ 6) استلم المركبة في ميناء الوصول."
+        },
+        "q13": {
+          "question": "كيف أختار شركة شحن السيارات المناسبة؟",
+          "answer": "نعمل مع شركات شحن دولية ذات سمعة طيبة: COSCO وMSK وCMA وغيرها. سيوصي فريق الخدمات اللوجستية لدينا بالحلول المثلى بناءً على ميناء الوصول والميزانية ومتطلبات الوقت."
+        },
+        "q14": {
+          "question": "ما الذي يجب أن أنتبه له أثناء عملية شراء السيارة؟",
+          "answer": "يرجى ملاحظة: 1) تأكد من أن المركبة تلبي معايير الاستيراد في بلدك؛ 2) افهم متطلبات الجمارك والضرائب؛ 3) أكد طريقة الدفع والجدول الزمني؛ 4) احتفظ بجميع المستندات؛ 5) تواصل معنا إذا كانت لديك أسئلة."
+        },
+        "q15": {
+          "question": "كيف أتأكد من أن سيارتي آمنة للقيادة؟",
+          "answer": "جميع المركبات التي نصدرها تخضع لفحوصات سلامة صارمة: نظام الفرامل، التوجيه، الإضاءة، الإطارات. نوصي بإجراء فحص وشهادة وفقاً للوائح المحلية بعد الاستلام."
+        },
+        "q16": {
+          "question": "كيف أقوم بالدفع؟",
+          "answer": "نقبل التحويل البنكي (T/T) والاعتماد المستندي (L/C) وطرق أخرى. الأكثر شيوعاً هو T/T، تحويل مباشر إلى حسابنا المؤسسي. سيتم توفير معلومات الدفع بعد تأكيد الطلب."
+        },
+        "q17": {
+          "question": "ما العملات التي تقبلونها؟",
+          "answer": "نقبل بشكل أساسي الدولار الأمريكي (USD) للتسوية. حسب الحالة، يمكننا أيضاً قبول اليورو (EUR) واليوان الصيني (CNY) وعملات أخرى. يرجى التأكيد معنا قبل تقديم الطلب."
+        },
+        "q18": {
+          "question": "ما هو الموعد النهائي للدفع؟",
+          "answer": "عادة ما يُطلب الدفع خلال 48 ساعة بعد تأكيد الطلب. إذا كنت بحاجة إلى تمديد، يرجى التواصل مع فريق المبيعات مسبقاً."
+        },
+        "q19": {
+          "question": "هل يمكنني الدفع على أقساط؟",
+          "answer": "للطلبات الكبيرة، يمكننا التفاوض على خطط دفع بالتقسيط. عادة ما يُطلب إيداع 30-50%، مع دفع الرصيد قبل الشحن. ناقش الخطط المحددة مع فريق المبيعات."
+        },
+        "q20": {
+          "question": "ما هي نسخة T/T؟ أين يمكنني الحصول عليها؟",
+          "answer": "نسخة T/T هي الإيصال الصادر عن البنك بعد معالجة التحويل، يثبت أن الأموال قد تم تحويلها. يمكنك طلبها من البنك بعد إجراء التحويل أو تنزيلها من الخدمات المصرفية عبر الإنترنت."
+        },
+        "q21": {
+          "question": "كم من الوقت يستغرق التحويل البنكي للوصول إلى حسابكم؟",
+          "answer": "عادة ما تستغرق التحويلات الدولية 2-5 أيام عمل للوصول، حسب سرعة معالجة البنوك. نوصي بالاحتفاظ بنسخة T/T للتأكيد في الوقت المناسب."
+        },
+        "q22": {
+          "question": "هل ستستمرون في حجز المنتج لي بعد 48 ساعة؟",
+          "answer": "بسبب التغيرات السريعة في المخزون، عادة ما نحتفظ بالمركبات فقط للطلبات المدفوعة أو المتعاقد عليها. إذا لم يكتمل الدفع خلال 48 ساعة، قد يتم شراء المركبة من قبل مشترين آخرين."
+        },
+        "q23": {
+          "question": "ماذا يحدث إذا لم أتمكن من الدفع قبل الموعد النهائي؟",
+          "answer": "إذا لم تتمكن من الدفع في الوقت المحدد، يرجى التواصل معنا في أقرب وقت ممكن. يمكننا التفاوض على تمديد مهلة الدفع أو إلغاء الطلب. عدم التواصل قد يؤدي إلى إلغاء الطلب."
+        }
+      }
+    },
+    "parts": {
+      "title": "قطع الغيار",
+      "subtitle": "قطع غيار سيارات أصلية وبديلة عالية الجودة، مباشرة من الصين.",
+      "allCategories": "جميع الفئات",
+      "searchPlaceholder": "ابحث عن اسم القطعة، رقم OEM...",
+      "sortNewest": "الأحدث",
+      "sortPriceLow": "السعر ↑",
+      "sortPriceHigh": "السعر ↓",
+      "noPartsFound": "لم يتم العثور على قطع غيار تطابق معاييرك.",
+      "showingResults": "عرض {from}-{to} من {total} قطعة",
+      "oemNumber": "رقم OEM",
+      "category": "الفئة",
+      "compatibleBrands": "العلامات التجارية المتوافقة",
+      "stock": "المخزون",
+      "minOrder": "الحد الأدنى للطلب",
+      "condition": "الحالة",
+      "new": "جديد",
+      "used": "مستعمل",
+      "refurbished": "مجدد",
+      "weight": "الوزن",
+      "material": "المادة",
+      "description": "الوصف",
+      "featured": "مميز",
+      "featuredTitle": "قطع غيار مميزة",
+      "inStock": "متوفر",
+      "outOfStock": "غير متوفر",
+      "price": "السعر",
+      "notFound": "القطعة غير موجودة",
+      "categories": {
+        "engine": "قطع المحرك",
+        "body": "قطع الهيكل",
+        "electrical": "قطع كهربائية",
+        "brake": "نظام الفرامل",
+        "suspension": "التعليق والتوجيه",
+        "transmission": "قطع ناقل الحركة",
+        "cooling": "نظام التبريد",
+        "exhaust": "نظام العادم",
+        "interior": "قطع داخلية",
+        "lighting": "الإضاءة",
+        "wheel": "العجلات والإطارات",
+        "filter": "المرشحات",
+        "ac": "قطع التكييف"
+      }
+    },
+    "common": {
+      "loading": "جاري التحميل...",
+      "contact": "اتصل بنا",
+      "send": "إرسال",
+      "sending": "جاري الإرسال...",
+      "back": "رجوع",
+      "success": "شكراً! سنتواصل معك قريباً.",
+      "scanWechat": "امسح WeChat",
+      "wechatQR": "رمز WeChat QR",
+      "allRightsReserved": "جميع الحقوق محفوظة",
+      "termsOfService": "شروط الخدمة",
+      "privacyPolicy": "سياسة الخصوصية",
+      "cookiePolicy": "سياسة ملفات تعريف الارتباط"
+    }
+  },
+  "fr": {
+    "nav": {
+      "home": "Accueil",
+      "cars": "Véhicules",
+      "allCars": "Tous les véhicules",
+      "usedCars": "Occasion",
+      "newCars": "Neufs",
+      "specialCars": "Véhicules spéciaux",
+      "about": "À propos",
+      "process": "Comment acheter",
+      "inquiry": "Demande",
+      "news": "Actualités",
+      "blog": "Blog",
+      "faq": "FAQ",
+      "parts": "Pièces détachées"
+    },
+    "home": {
+      "hero": {
+        "title": "Véhicules chinois de qualité, livraison mondiale",
+        "subtitle": "Service complet pour les acheteurs mondiaux, de l'approvisionnement en véhicules, l'inspection, à la documentation d'exportation et la logistique internationale",
+        "cta": "Commencer à acheter"
+      },
+      "services": {
+        "title": "Services premium et solutions complètes",
+        "subtitle": "Nous fournissons un service complet pour les acheteurs mondiaux, de l'approvisionnement au support après-vente."
+      },
+      "featured": {
+        "title": "Véhicules en vedette",
+        "viewAll": "Voir tout l'inventaire",
+        "allUsed": "Toutes les occasions"
+      },
+      "featuredNew": {
+        "title": "Véhicules neufs en vedette",
+        "viewAll": "Voir tous les neufs"
+      },
+      "featuredSpecial": {
+        "title": "Véhicules spéciaux en vedette",
+        "viewAll": "Voir tous les spéciaux"
+      },
+      "usedCars": {
+        "subtitle": "Véhicules d'occasion de qualité inspectés, prix transparents, support complet de la documentation d'exportation."
+      },
+      "newCars": {
+        "subtitle": "Véhicules neufs directement de Chine, prix de gros compétitifs."
+      },
+      "specialCars": {
+        "subtitle": "Véhicules à usage spécial pour la construction, le sauvetage et la logistique, directement de Chine."
+      },
+      "stats": {
+        "vehicles": "Véhicules",
+        "countries": "Pays",
+        "brands": "Marques",
+        "dealers": "Concessionnaires"
+      },
+      "howToBuy": {
+        "title": "Comment acheter",
+        "subtitle": "Réponses aux questions clés sur l'importation de voitures depuis la Chine"
+      },
+      "whyUs": {
+        "title": "Pourquoi nous choisir ?",
+        "subtitle": "Nous fournissons un système de service complet pour les acheteurs mondiaux.",
+        "inventory": {
+          "title": "Large sélection de véhicules neufs et d'occasion",
+          "desc": "Grand inventaire de véhicules neufs et d'occasion provenant de sources fiables."
+        },
+        "export": {
+          "title": "Équipe d'exportation professionnelle",
+          "desc": "Spécialisés dans la documentation d'exportation et la conformité."
+        },
+        "inspection": {
+          "title": "Inspection qualité rigoureuse",
+          "desc": "Chaque véhicule d'occasion subit une inspection détaillée avec des rapports transparents."
+        },
+        "bulk": {
+          "title": "Achats en gros personnalisés",
+          "desc": "De 5 à 500 unités, nous gérons les achats en gros selon vos spécifications."
+        }
+      },
+      "trust": {
+        "title": "La confiance de 5 000+ concessionnaires",
+        "rating": "4.9/5 Note moyenne"
+      },
+      "cta": {
+        "title": "Commencez à acheter maintenant",
+        "desc": "Accédez à une vaste sélection de véhicules de qualité.",
+        "button": "S'inscrire comme acheteur"
+      }
+    },
+    "car": {
+      "year": "Année",
+      "mileage": "Kilométrage",
+      "fuel": "Carburant",
+      "transmission": "Transmission",
+      "engine": "Moteur",
+      "color": "Couleur",
+      "inquiry": "Commander",
+      "interested": "Intéressé",
+      "whatsapp": "WhatsApp",
+      "similar": "Véhicules similaires",
+      "specs": "Spécifications",
+      "summary": "Résumé",
+      "overview": "Aperçu",
+      "configParams": "Configuration",
+      "gallery": "Galerie",
+      "description": "Description",
+      "notFound": "Véhicule non trouvé",
+      "quickInquiry": "Demande rapide",
+      "sendInquiry": "Envoyer la demande",
+      "close": "Fermer",
+      "featured": "En vedette",
+      "new": "Neuf",
+      "used": "Occasion",
+      "special": "Véhicule spécial",
+      "allBrands": "Toutes les marques",
+      "allTypes": "Tous les types",
+      "allFuelTypes": "Tous carburants",
+      "allTransmissions": "Toutes transmissions",
+      "allYears": "Toutes années",
+      "allMileage": "Tout kilométrage",
+      "sortBestMatch": "Meilleure correspondance",
+      "sortNewest": "Plus récents",
+      "sortPriceLow": "Prix ↑",
+      "sortPriceHigh": "Prix ↓",
+      "sortLowMileage": "Faible km",
+      "noCarsFound": "Aucun véhicule trouvé.",
+      "searchPlaceholder": "Rechercher marque, modèle...",
+      "search": "Rechercher",
+      "filter": "Filtrer",
+      "showingResults": "Affichage {from}-{to} sur {total} véhicules",
+      "location": "Localisation",
+      "registrationDate": "Date d'immatriculation",
+      "steering": "Direction",
+      "leftHandDrive": "Conduite à gauche",
+      "rightHandDrive": "Conduite à droite",
+      "driveType": "Type de transmission",
+      "exteriorColor": "Couleur extérieure",
+      "interiorColor": "Couleur intérieure",
+      "displacement": "Cylindrée",
+      "vehicleId": "ID du véhicule",
+      "vin": "VIN",
+      "bodyType": "Type de carrosserie",
+      "allPhotos": "Toutes les photos",
+      "exterior": "Extérieur",
+      "interior": "Intérieur",
+      "inquiryTitle": "Intéressé par ce véhicule ?",
+      "inquiryDesc": "Laissez vos coordonnées, nous vous répondrons sous 24h.",
+      "inquiryContent": "Contenu de la demande",
+      "yourEmail": "Votre email",
+      "yourPhone": "Votre téléphone",
+      "yourName": "Votre nom",
+      "yourWechat": "WeChat",
+      "yourWhatsapp": "WhatsApp",
+      "moreInfo": "Plus d'informations",
+      "selectCountry": "Sélectionner le pays",
+      "companyName": "Entreprise",
+      "budgetUsd": "Budget (USD)",
+      "expectedDelivery": "Date de livraison prévue",
+      "sendInquiryBtn": "Envoyer la demande",
+      "privacyNote": "Politique de confidentialité",
+      "price": "Prix",
+      "addToCart": "Ajouter au panier",
+      "favorite": "Favori",
+      "share": "Partager",
+      "copyLink": "Copier le lien",
+      "linkCopied": "Lien copié",
+      "productionDate": "Date de production",
+      "modelSeries": "Série du modèle",
+      "modelVariant": "Variante du modèle",
+      "highlights": "Points forts",
+      "inquiryContentPlaceholder": "Que souhaitez-vous savoir sur ce véhicule ?",
+      "prevPage": "Précédent",
+      "nextPage": "Suivant",
+      "bodyTypes": {
+        "sedan": "Berline",
+        "suv": "SUV",
+        "truck": "Pick-up",
+        "van": "Fourgon",
+        "mpv": "Monospace",
+        "coupe": "Coupé",
+        "wagon": "Break",
+        "hatchback": "Hayon",
+        "convertible": "Cabriolet",
+        "bus": "Minibus"
+      },
+      "fuelTypes": {
+        "gasoline": "Essence",
+        "diesel": "Diesel",
+        "hybrid": "Hybride",
+        "electric": "Électrique"
+      }
+    },
+    "inquiry": {
+      "subtitle": "Remplissez le formulaire, nous vous répondrons sous 24h.",
+      "inquiryContent": "Contenu de la demande",
+      "yourEmail": "Votre email",
+      "yourPhone": "Votre téléphone",
+      "yourName": "Votre nom",
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "country": "Pays",
+      "companyName": "Entreprise",
+      "budget": "Budget (USD)",
+      "deliveryDate": "Date de livraison prévue",
+      "vehicle": "Véhicule d'intérêt",
+      "message": "Message",
+      "inquiryContentPlaceholder": "Décrivez votre demande...",
+      "emailPlaceholder": "votre{'@'}email.com",
+      "phonePlaceholder": "Facultatif",
+      "namePlaceholder": "Facultatif",
+      "wechatPlaceholder": "Facultatif",
+      "whatsappPlaceholder": "Facultatif",
+      "countryPlaceholder": "Sélectionner le pays",
+      "companyNamePlaceholder": "Facultatif",
+      "budgetPlaceholder": "Montant du budget (USD)",
+      "deliveryDatePlaceholder": "Sélectionner la date",
+      "vehiclePlaceholder": "Ex: 2024 Toyota Camry",
+      "messagePlaceholder": "Décrivez vos besoins...",
+      "quickContact": "Contact rapide",
+      "businessHours": "Heures d'ouverture",
+      "weekdays": "Lundi - Vendredi: 9:00 - 18:00 (GMT+8)",
+      "saturday": "Samedi: 9:00 - 12:00 (GMT+8)",
+      "sunday": "Dimanche: Fermé",
+      "whatsappNote": "* WhatsApp répondu 24/7",
+      "sendInquiry": "Envoyer la demande",
+      "privacyNote": "Politique de confidentialité"
+    },
+    "about": {
+      "partnerTitle": "Votre partenaire de confiance dans le commerce automobile mondial",
+      "desc1": "Avec plus de 10 ans d'expérience dans l'exportation de véhicules, nous sommes devenus un fournisseur leader de véhicules de qualité.",
+      "desc2": "Des berlines nouvelles énergies aux SUV robustes, nous livrons les meilleurs véhicules à des prix compétitifs.",
+      "galleryTitle": "Galerie",
+      "recordTitle": "Partenariats et réalisations",
+      "statsYears": "Ans d'expérience",
+      "statsCountries": "Pays",
+      "statsCustomers": "Clients",
+      "statsCars": "Voitures exportées",
+      "valuesTitle": "Nos valeurs",
+      "newsTitle": "Actualités de l'entreprise",
+      "readMore": "En savoir plus",
+      "qualityTitle": "Qualité d'abord",
+      "qualityDesc": "Chaque véhicule subit une inspection rigoureuse.",
+      "efficiencyTitle": "Efficacité",
+      "efficiencyDesc": "Nous valorisons votre temps et nous efforçons de livrer rapidement.",
+      "customerTitle": "Client au centre",
+      "customerDesc": "Votre satisfaction est notre priorité."
+    },
+    "process": {
+      "subtitle": "De la sélection à la livraison, nous gérons chaque étape.",
+      "step1Title": "Rechercher",
+      "step1Desc": "Parcourez notre vaste catalogue de véhicules de qualité.",
+      "step2Title": "Demande",
+      "step2Desc": "Soumettez une demande pour confirmer le stock et les prix.",
+      "step3Title": "Négocier et confirmer",
+      "step3Desc": "Discutez du prix et des conditions, confirmez votre commande.",
+      "step4Title": "Paiement",
+      "step4Desc": "Effectuez le paiement sécurisé et recevez le contrat.",
+      "step5Title": "Expédition",
+      "step5Desc": "Dédouanement export et logistique internationale.",
+      "step6Title": "Réception",
+      "step6Desc": "Recevez votre véhicule au port de destination.",
+      "ctaText": "Prêt à commencer? Contactez-nous."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "subtitle": "Trouvez des réponses aux questions courantes sur l'achat, l'expédition et la garantie de qualité",
+      "noResults": "Aucune question trouvée",
+      "category": {
+        "all": "Toutes",
+        "quality": "Inspection qualité",
+        "documents": "Documents",
+        "payment": "Paiement",
+        "pricing": "Tarification",
+        "shipping": "Expédition et logistique",
+        "process": "Processus d'achat"
+      },
+      "items": {
+        "q1": {
+          "question": "Comment garantissez-vous la qualité des véhicules?",
+          "answer": "Chaque véhicule subit un processus d'inspection rigoureux avant l'exportation, comprenant un examen extérieur, des tests de performance mécanique, une inspection du châssis et une évaluation de l'intérieur. Nous fournissons des rapports d'inspection détaillés."
+        },
+        "q2": {
+          "question": "Pouvez-vous fournir des rapports d'inspection tiers?",
+          "answer": "Oui, nous collaborons avec des agences d'inspection tierces telles que SGS, TÜV, etc. Si une inspection tierce est requise, veuillez le préciser lors de la commande. Les frais seront à la charge de l'acheteur."
+        },
+        "q3": {
+          "question": "Comment la qualité des voitures d'occasion est-elle garantie?",
+          "answer": "Nos voitures d'occasion sont inspectées et révisées par des techniciens professionnels. Les composants clés tels que le moteur, la transmission et la suspension subissent des tests rigoureux. Nous offrons une période de garantie de qualité."
+        },
+        "q4": {
+          "question": "Qu'est-ce que la Partie Notifiée?",
+          "answer": "La Partie Notifiée est la partie mentionnée sur le connaissement qui sera informée de l'arrivée de la cargaison au port de destination. Il s'agit généralement de l'acheteur ou de son transitaire/courtier en douane désigné."
+        },
+        "q5": {
+          "question": "Qu'est-ce que le Destinataire?",
+          "answer": "Le Destinataire est la partie désignée sur le connaissement pour recevoir les marchandises, généralement l'importateur ou l'acheteur. Le destinataire est responsable du dédouanement au port de destination."
+        },
+        "q6": {
+          "question": "Pourquoi dois-je fournir le nom complet et l'adresse du destinataire?",
+          "answer": "Les services de courier international comme DHL exigent des informations complètes sur le destinataire pour le dédouanement et la livraison. C'est une exigence de conformité pour l'expédition internationale."
+        },
+        "q7": {
+          "question": "Pourquoi dois-je saisir mon nom complet et mon adresse dans l'adresse de livraison DHL?",
+          "answer": "DHL exige des informations précises sur le destinataire pour compléter le dédouanement et la livraison. Même si vous choisissez l'auto-retrait, des informations complètes sont nécessaires pour le traitement des documents."
+        },
+        "q8": {
+          "question": "Quelle est l'adresse de livraison DHL?",
+          "answer": "L'adresse de livraison DHL spécifique sera fournie après confirmation de la commande. Vous pouvez également choisir l'auto-retrait au port de destination ou désigner une autre adresse."
+        },
+        "q9": {
+          "question": "Quelles informations sont nécessaires pour réserver un navire pour mon véhicule?",
+          "answer": "Nous avons besoin de: marque, modèle, année, VIN du véhicule, dimensions (longueur, largeur, hauteur), poids, port de chargement et port de destination. Ces informations servent à calculer les coûts d'expédition et à allouer l'espace."
+        },
+        "q10": {
+          "question": "Combien de temps le navire met-il pour atteindre mon port?",
+          "answer": "Le temps de transit dépend des ports d'origine et de destination. Généralement: Asie du Sud-Est 7-15 jours, Moyen-Orient 20-30 jours, Afrique 30-45 jours, Amérique du Sud 35-50 jours, Europe 25-40 jours."
+        },
+        "q11": {
+          "question": "Puis-je suivre le navire?",
+          "answer": "Oui, une fois la cargaison chargée, nous fournirons le numéro de connaissement et le nom de la compagnie maritime. Vous pouvez suivre la position du navire et l'heure d'arrivée estimée en temps réel."
+        },
+        "q12": {
+          "question": "Comment commencer à acheter des véhicules chez UCC?",
+          "answer": "Le processus est simple: 1) Parcourez notre inventaire et sélectionnez votre véhicule; 2) Soumettez une demande ou passez commande; 3) Notre équipe commerciale confirmera l'état et le prix; 4) Signez le contrat et organisez le paiement; 5) Nous gérons l'exportation et l'expédition; 6) Retirez le véhicule au port de destination."
+        },
+        "q13": {
+          "question": "Comment choisir la bonne compagnie de transport automobile?",
+          "answer": "Nous travaillons avec des compagnies maritimes internationales réputées: COSCO, MSK, CMA, etc. Notre équipe logistique recommandera la solution optimale en fonction de votre port de destination, de votre budget et de vos délais."
+        },
+        "q14": {
+          "question": "À quoi dois-je faire attention lors du processus d'achat?",
+          "answer": "Veuillez noter: 1) Confirmez que le véhicule répond aux normes d'importation de votre pays; 2) Comprenez les exigences douanières et les taxes; 3) Confirmez la méthode et le délai de paiement; 4) Conservez tous les documents; 5) Contactez-nous si vous avez des questions."
+        },
+        "q15": {
+          "question": "Comment m'assurer que ma voiture est sûre à conduire?",
+          "answer": "Tous les véhicules exportés subissent des inspections de sécurité rigoureuses: système de freinage, direction, éclairage, pneus. Nous recommandons de faire inspecter et certifier le véhicule selon les réglementations locales après réception."
+        },
+        "q16": {
+          "question": "Comment effectuer le paiement?",
+          "answer": "Nous acceptons le virement bancaire (T/T), la lettre de crédit (L/C) et d'autres méthodes. Le plus courant est le T/T, virement direct sur notre compte corporate. Les informations de paiement seront fournies après confirmation de la commande."
+        },
+        "q17": {
+          "question": "Quelles devises acceptez-vous?",
+          "answer": "Nous acceptons principalement le Dollar Américain (USD) pour le règlement. Selon la situation, nous pouvons aussi accepter l'Euro (EUR), le Yuan Chinois (CNY) et d'autres devises. Veuillez confirmer avec nous avant de commander."
+        },
+        "q18": {
+          "question": "Quelle est la date limite de paiement?",
+          "answer": "Le paiement est généralement requis dans les 48 heures suivant la confirmation de la commande. Si vous avez besoin d'une extension, veuillez communiquer avec l'équipe commerciale à l'avance."
+        },
+        "q19": {
+          "question": "Puis-je payer en plusieurs fois?",
+          "answer": "Pour les commandes importantes, nous pouvons négocier des plans de paiement échelonné. Un acompte de 30-50% est généralement requis, le solde étant payé avant l'expédition. Discutez des plans spécifiques avec l'équipe commerciale."
+        },
+        "q20": {
+          "question": "Qu'est-ce qu'une copie T/T? Où puis-je l'obtenir?",
+          "answer": "Une copie T/T est le reçu émis par la banque après le traitement du virement, prouvant que les fonds ont été transférés. Vous pouvez la demander à la banque après le virement ou la télécharger depuis votre banque en ligne."
+        },
+        "q21": {
+          "question": "Combien de temps faut-il pour que mon virement bancaire arrive sur votre compte?",
+          "answer": "Les virements internationaux prennent généralement 2-5 jours ouvrables pour arriver, selon la vitesse de traitement des banques. Nous recommandons de conserver la copie T/T pour confirmation rapide."
+        },
+        "q22": {
+          "question": "Continuerez-vous à réserver le produit pour moi après 48 heures?",
+          "answer": "En raison des changements rapides d'inventaire, nous ne retenons généralement les véhicules que pour les commandes payées ou contractées. Si le paiement n'est pas effectué dans les 48 heures, le véhicule peut être acheté par d'autres acheteurs."
+        },
+        "q23": {
+          "question": "Que se passe-t-il si je ne peux pas payer avant la date limite?",
+          "answer": "Si vous ne pouvez pas payer à temps, veuillez nous contacter dès que possible. Nous pouvons négocier une extension du délai de paiement ou annuler la commande. L'absence de communication peut entraîner l'annulation de la commande."
+        }
+      }
+    },
+    "parts": {
+      "title": "Pièces détachées",
+      "subtitle": "Pièces automobiles d'origine et de rechange de haute qualité, directement de Chine.",
+      "allCategories": "Toutes les catégories",
+      "searchPlaceholder": "Rechercher nom, numéro OEM...",
+      "sortNewest": "Plus récentes",
+      "sortPriceLow": "Prix ↑",
+      "sortPriceHigh": "Prix ↓",
+      "noPartsFound": "Aucune pièce trouvée correspondant à vos critères.",
+      "showingResults": "Affichage {from}-{to} sur {total} pièces",
+      "oemNumber": "Numéro OEM",
+      "category": "Catégorie",
+      "compatibleBrands": "Marques compatibles",
+      "stock": "Stock",
+      "minOrder": "Commande minimum",
+      "condition": "État",
+      "new": "Neuf",
+      "used": "Occasion",
+      "refurbished": "Reconditionné",
+      "weight": "Poids",
+      "material": "Matière",
+      "description": "Description",
+      "featured": "En vedette",
+      "featuredTitle": "Pièces en vedette",
+      "inStock": "En stock",
+      "outOfStock": "Rupture de stock",
+      "price": "Prix",
+      "notFound": "Pièce non trouvée",
+      "categories": {
+        "engine": "Pièces moteur",
+        "body": "Pièces de carrosserie",
+        "electrical": "Pièces électriques",
+        "brake": "Système de freinage",
+        "suspension": "Suspension et direction",
+        "transmission": "Pièces de transmission",
+        "cooling": "Système de refroidissement",
+        "exhaust": "Système d'échappement",
+        "interior": "Pièces intérieures",
+        "lighting": "Éclairage",
+        "wheel": "Roues et pneus",
+        "filter": "Filtres",
+        "ac": "Pièces de climatisation"
+      }
+    },
+    "common": {
+      "loading": "Chargement...",
+      "contact": "Contact",
+      "send": "Envoyer",
+      "sending": "Envoi...",
+      "back": "Retour",
+      "success": "Merci! Nous vous contacterons bientôt.",
+      "scanWechat": "Scannez WeChat",
+      "wechatQR": "Code QR WeChat",
+      "allRightsReserved": "Tous droits réservés",
+      "termsOfService": "Conditions d'utilisation",
+      "privacyPolicy": "Politique de confidentialité",
+      "cookiePolicy": "Politique de cookies"
+    }
+  }
+}

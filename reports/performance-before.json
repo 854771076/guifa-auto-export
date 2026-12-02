@@ -1,0 +1,228 @@
+{
+  "capturedAt": "2026-12-02T09:17:24.293Z",
+  "base": "http://localhost:4179",
+  "environment": "Desktop Chromium, no CPU/network throttle; 1.2s observation per page, remote images may load later",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "ttfb": 10,
+      "domContentLoaded": 191.80000001192093,
+      "htmlBytes": 79073,
+      "fcp": 176,
+      "lcp": 1140,
+      "cls": 0.0012329467396677276,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 28
+    },
+    {
+      "path": "/cars",
+      "status": 200,
+      "ttfb": 8.599999964237213,
+      "domContentLoaded": 24.899999976158142,
+      "htmlBytes": 93821,
+      "fcp": 56,
+      "lcp": 56,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 32
+    },
+    {
+      "path": "/cars/used",
+      "status": 200,
+      "ttfb": 1016.3000000119209,
+      "domContentLoaded": 1030.4000000357628,
+      "htmlBytes": 93397,
+      "fcp": 1056,
+      "lcp": 1056,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 23
+    },
+    {
+      "path": "/cars/new",
+      "status": 200,
+      "ttfb": 646.6000000238419,
+      "domContentLoaded": 660.6999999880791,
+      "htmlBytes": 92452,
+      "fcp": 692,
+      "lcp": 692,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 23
+    },
+    {
+      "path": "/cars/special",
+      "status": 200,
+      "ttfb": 454.7999999523163,
+      "domContentLoaded": 469,
+      "htmlBytes": 94298,
+      "fcp": 496,
+      "lcp": 496,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 43
+    },
+    {
+      "path": "/cars/519",
+      "status": 200,
+      "ttfb": 7.099999964237213,
+      "domContentLoaded": 19.299999952316284,
+      "htmlBytes": 52108,
+      "fcp": 44,
+      "lcp": 44,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 27
+    },
+    {
+      "path": "/parts",
+      "status": 200,
+      "ttfb": 4.199999988079071,
+      "domContentLoaded": 13.600000023841858,
+      "htmlBytes": 29695,
+      "fcp": 28,
+      "lcp": 28,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 25
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "ttfb": 8.300000011920929,
+      "domContentLoaded": 17.900000035762787,
+      "htmlBytes": 161640,
+      "fcp": 32,
+      "lcp": 920,
+      "cls": 0.034235,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 25
+    },
+    {
+      "path": "/process",
+      "status": 200,
+      "ttfb": 4.600000023841858,
+      "domContentLoaded": 13.400000035762787,
+      "htmlBytes": 44041,
+      "fcp": 28,
+      "lcp": 28,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 19
+    },
+    {
+      "path": "/inquiry",
+      "status": 200,
+      "ttfb": 6.199999988079071,
+      "domContentLoaded": 15,
+      "htmlBytes": 35998,
+      "fcp": 28,
+      "lcp": 28,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 23
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "ttfb": 7.599999964237213,
+      "domContentLoaded": 19.099999964237213,
+      "htmlBytes": 236281,
+      "fcp": 32,
+      "lcp": 32,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 19
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "ttfb": 6.299999952316284,
+      "domContentLoaded": 15.299999952316284,
+      "htmlBytes": 29489,
+      "fcp": 28,
+      "lcp": 28,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 25
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "ttfb": 5.199999988079071,
+      "domContentLoaded": 12.800000011920929,
+      "htmlBytes": 29399,
+      "fcp": 24,
+      "lcp": 24,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 25
+    },
+    {
+      "path": "/cookies",
+      "status": 200,
+      "ttfb": 6.899999976158142,
+      "domContentLoaded": 14.5,
+      "htmlBytes": 29311,
+      "fcp": 28,
+      "lcp": 28,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 598596,
+      "requests": 25
+    },
+    {
+      "path": "/admin/login",
+      "status": 200,
+      "ttfb": 4,
+      "domContentLoaded": 11.400000035762787,
+      "htmlBytes": 7843,
+      "fcp": 32,
+      "lcp": 40,
+      "cls": 0,
+      "longTasks": 0,
+      "jsBytes": 711332,
+      "requests": 14
+    }
+  ],
+  "navigations": [
+    {
+      "path": "/about",
+      "ms": 52
+    },
+    {
+      "path": "/process",
+      "ms": 41
+    },
+    {
+      "path": "/faq",
+      "ms": 35
+    },
+    {
+      "path": "/cars",
+      "ms": 31
+    },
+    {
+      "path": "/inquiry",
+      "ms": 36
+    },
+    {
+      "path": "/",
+      "ms": 30
+    }
+  ]
+}

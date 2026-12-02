@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/cars/519",
+    "ms": 3564,
+    "bytes": 53221,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/cars/519",
+    "ms": 792,
+    "bytes": 53221,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/cars/519",
+    "ms": 682,
+    "bytes": 53221,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/cars/519",
+    "ms": 891,
+    "bytes": 53221,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/api/catalog?limit=20",
+    "ms": 1973,
+    "bytes": 18013,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/api/catalog?limit=20",
+    "ms": 598,
+    "bytes": 18013,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/api/catalog?limit=20",
+    "ms": 817,
+    "bytes": 18013,
+    "status": 200
+  },
+  {
+    "url": "https://guifa-auto-export-3b4yelodc-awsless-projects.vercel.app/api/catalog?limit=20",
+    "ms": 618,
+    "bytes": 18013,
+    "status": 200
+  }
+]

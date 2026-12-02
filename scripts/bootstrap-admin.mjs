@@ -1,0 +1,5 @@
+import {createClient} from '@supabase/supabase-js';import {env} from './env.mjs';env();
+const email=process.argv[2];if(!email)throw Error('Usage: node scripts/bootstrap-admin.mjs admin@example.com [schema]');
+const schema=process.argv[3]||process.env.SUPABASE_SCHEMA||'car_site_preview';if(!['car_site','car_site_preview'].includes(schema))throw Error('Invalid app schema');const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{db:{schema}});
+let found;for(let page=1;page<=100&&!found;page++){const {data,error}=await db.auth.admin.listUsers({page,perPage:100});if(error)throw error;found=data.users.find(u=>u.email?.toLowerCase()===email.toLowerCase());if(data.users.length<100)break;}
+if(!found)throw Error('Register the user in Supabase Auth first. No existing user password will be changed.');const {error}=await db.from('admin_members').upsert({user_id:found.id,active:true});if(error)throw error;console.log('Administrator membership enabled in',schema);
