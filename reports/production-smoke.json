@@ -1,0 +1,104 @@
+[
+  {
+    "ms": 1572,
+    "path": "/",
+    "bytes": 68520,
+    "status": 200
+  },
+  {
+    "ms": 1152,
+    "path": "/cars",
+    "bytes": 95923,
+    "status": 200
+  },
+  {
+    "ms": 1729,
+    "path": "/cars/used",
+    "bytes": 95574,
+    "status": 200
+  },
+  {
+    "ms": 1661,
+    "path": "/cars/new",
+    "bytes": 94616,
+    "status": 200
+  },
+  {
+    "ms": 1585,
+    "path": "/cars/special",
+    "bytes": 96538,
+    "status": 200
+  },
+  {
+    "ms": 873,
+    "path": "/cars/519",
+    "bytes": 55228,
+    "status": 200
+  },
+  {
+    "ms": 962,
+    "path": "/about",
+    "bytes": 66513,
+    "status": 200
+  },
+  {
+    "ms": 781,
+    "path": "/parts",
+    "bytes": 30731,
+    "status": 200
+  },
+  {
+    "ms": 899,
+    "path": "/faq",
+    "bytes": 81462,
+    "status": 200
+  },
+  {
+    "ms": 895,
+    "path": "/process",
+    "bytes": 35248,
+    "status": 200
+  },
+  {
+    "ms": 692,
+    "path": "/inquiry",
+    "bytes": 37789,
+    "status": 200
+  },
+  {
+    "ms": 682,
+    "path": "/privacy",
+    "bytes": 32551,
+    "status": 200
+  },
+  {
+    "ms": 685,
+    "path": "/terms",
+    "bytes": 32463,
+    "status": 200
+  },
+  {
+    "ms": 664,
+    "path": "/cookies",
+    "bytes": 30093,
+    "status": 200
+  },
+  {
+    "ms": 1003,
+    "path": "/admin/login",
+    "bytes": 11698,
+    "status": 200
+  },
+  {
+    "ms": 1449,
+    "path": "/robots.txt",
+    "bytes": 130,
+    "status": 200
+  },
+  {
+    "ms": 755,
+    "path": "/sitemap.xml",
+    "bytes": 21281,
+    "status": 200
+  }
+]
