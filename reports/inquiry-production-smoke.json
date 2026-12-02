@@ -1,0 +1,29 @@
+{
+  "searchPageSize": 1,
+  "idSearchFound519": true,
+  "invalidVehicleStatus": 400,
+  "anonymousAdminStatus": 401,
+  "linkedInquiry": true,
+  "checkedAt": "2026-12-02T16:00:20.4240484Z",
+  "detailDialog": true,
+  "routes": [
+    {
+      "path": "/cars/519",
+      "status": 200
+    },
+    {
+      "path": "/inquiry",
+      "status": 200
+    },
+    {
+      "path": "/inquiry?carId=519",
+      "status": 200
+    },
+    {
+      "path": "/admin/login",
+      "status": 200
+    }
+  ],
+  "invalidRequestCreatedNoInquiry": true,
+  "base": "https://guifa-auto-export.vercel.app"
+}
